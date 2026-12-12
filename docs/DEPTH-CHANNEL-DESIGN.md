@@ -52,6 +52,8 @@ The simulation uses 50,000 fixed-seed Gaussian noise pairs reused across 30 cond
 
 ## Proposed validation sequence
 
+The [follow-up pilot plan](DEPTH-CHANNEL-PILOT-PLAN.md) specifies how to reuse the current simulator and which controls to freeze.
+
 1. Reproduce C7 at a = 0 and use the exact ambiguous C2 pair as the rank-one control at a = 1.
 2. Keep the existing one-column and four-channel exposure accounting. Declare any selection or calibration exposure in the budget.
 3. Score height and transverse detail on new held-out fields with independently varied contrast. Pass only channel readings and declared calibration to inference.
