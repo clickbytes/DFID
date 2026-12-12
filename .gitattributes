@@ -5,3 +5,4 @@ sim/evidence/**/*.gz binary
 sim/tests/**/*.sha256 text eol=lf
 sim/*.sh text eol=lf
 sim/dfid text eol=lf
+sim/tests/Planes/*.txt text eol=lf

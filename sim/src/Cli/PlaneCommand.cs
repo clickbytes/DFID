@@ -28,6 +28,16 @@ internal static class PlaneCommand
     internal static void Run(string source, string destination)
     {
         byte[] raw = File.ReadAllBytes(source);
+        RunDirectory.Stage(destination, folder =>
+        {
+            Export(raw, folder);
+            VolumeArtifacts.Seal(folder);
+        });
+        Console.WriteLine(Files.Json(new { directory = destination }));
+    }
+
+    internal static void Export(byte[] raw, string folder)
+    {
         var p = Files.Parse<PlaneSettings>(raw);
         p.Validate();
         var budget = new ObservationBudget(p.ReferenceSd, p.SetupPerReading, p.ReadVarianceFraction);
@@ -35,36 +45,31 @@ internal static class PlaneCommand
         var four = budget.Allocate(4, p.BudgetPerRay);
         if (column.NoiseSd is < .025 or > .25 || four.NoiseSd is < .025 or > .25)
             throw new ArgumentException("Choose a budget giving both reading SDs in [0.025,0.25].");
-        RunDirectory.Stage(destination, folder =>
+        var output = new RunDirectory(folder);
+        var results = new List<PlaneRow>();
+        var times = new List<PlaneTimes>();
+        foreach (string scene in p.Scenes)
         {
-            var output = new RunDirectory(folder);
-            var results = new List<PlaneRow>();
-            var times = new List<PlaneTimes>();
-            foreach (string scene in p.Scenes)
-            {
-                var (row, timing) = Measure(p, scene, column, four);
-                results.Add(row);
-                times.Add(timing);
-            }
-            long denseBytes = 8L * p.Side * p.Side * p.Side;
-            bool? allocationPassed = p.Side == 256 ? times.All(t => t.ProjectionBytes < denseBytes/4) : null;
-            bool identitiesPassed = results.All(r => r.DensitySha256 == r.ReplaySha256 &&
-                r.Four.Result.OracleMse <= r.Column.Result.OracleMse + 1e-10);
-            bool passed = identitiesPassed && allocationPassed != false;
-            using var process = Process.GetCurrentProcess();
-            output.Save("performance", new
-            {
-                peakBytes = process.PeakWorkingSet64, scenes = times, denseBytes,
-                scope = "host peak through scene evaluation. Projection bytes count current thread allocations from source setup to noiseless means including density hash. Inference includes observations, hashes, posterior and mean scoring. Validation includes replay and voxel scoring."
-            });
-            output.Save("experiment", new { protocol = p, protocolSha256 = Convert.ToHexStringLower(SHA256.HashData(raw)),
-                provenance = VolumeProvenance.Capture(), column, four });
-            output.Save("scores", results);
-            output.Save("validation", new { identitiesPassed, allocationPassed, passed });
-            File.WriteAllLines(Path.Combine(folder, "REPORT.md"), PlaneReport.Lines(p, results, times, passed));
-            VolumeArtifacts.Seal(folder);
+            var (row, timing) = Measure(p, scene, column, four);
+            results.Add(row);
+            times.Add(timing);
+        }
+        long denseBytes = 8L * p.Side * p.Side * p.Side;
+        bool? allocationPassed = p.Side == 256 ? times.All(t => t.ProjectionBytes < denseBytes/4) : null;
+        bool identitiesPassed = results.All(r => r.DensitySha256 == r.ReplaySha256 &&
+            r.Four.Result.OracleMse <= r.Column.Result.OracleMse + 1e-10);
+        bool passed = identitiesPassed && allocationPassed != false;
+        using var process = Process.GetCurrentProcess();
+        output.Save("performance", new
+        {
+            peakBytes = process.PeakWorkingSet64, scenes = times, denseBytes,
+            scope = "host peak through scene evaluation. Projection bytes count current thread allocations from source setup to noiseless means including density hash. Inference includes observations, hashes, posterior and mean scoring. Validation includes replay and voxel scoring."
         });
-        Console.WriteLine(Files.Json(new { directory = destination }));
+        output.Save("experiment", new { protocol = p, protocolSha256 = Convert.ToHexStringLower(SHA256.HashData(raw)),
+            provenance = VolumeProvenance.Capture(), column, four });
+        output.Save("scores", results);
+        output.Save("validation", new { identitiesPassed, allocationPassed, passed });
+        File.WriteAllLines(Path.Combine(folder, "REPORT.md"), PlaneReport.Lines(p, results, times, passed));
     }
 
     private sealed record Channel(string Digest, double Weight, int Iterations, PlaneAudit Audit)

@@ -10,6 +10,9 @@ internal static class ExperimentCommands
             [--noise 0.05] [--missing 0] [--machine cpu-reference|gpu-model|local-model]
             [--repetitions 1] [--seed 42] [--reception-year 0] [--output results]
         Scenes: uniform, gaussian-cloud, filaments, overlapping-clouds, moving-cloud, multi-component
+        dfid experiment compare [--universe SCENE|all] [--grid 16|32|64|128|256] [--distance 1000ly]
+            [--reference-sd 0.05] [--setup 0] [--read-fraction 0] [--budget 1]
+            [--seed 42] [--reception-year 0] [--bank-bytes 65536] [--output results]
         dfid experiment planes CONFIG NEW_DIRECTORY
         dfid experiment sparse OBSERVATIONS
         dfid experiment allocation REFERENCE_SD SETUP READ_FRACTION BUDGET
@@ -30,6 +33,7 @@ internal static class ExperimentCommands
     {
         switch (args)
         {
+            case ["experiment","compare", .. var comparison]: ComparisonCommand.Run(comparison); break;
             case ["experiment","planes", var settings, var planeDir]: PlaneCommand.Run(settings, planeDir); break;
             case ["experiment","sparse", var readings]: Sparse(readings); break;
             case ["experiment","allocation", var sd, var setup, var fraction, var budget]:
