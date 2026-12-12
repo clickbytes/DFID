@@ -76,6 +76,7 @@ These entries backfill the earlier studies. The [concept revision](docs/REVISION
 | F042 | Exact blank model | For the F038 pair the original screen suffices at 6400 blank events per path. Changing both cutoffs allows 500 with ≤4.874% false alarms and ≥81.50% matched power. One 400-event rule fails. | [Exact screen](docs/BLANK-TRANSFER.md#what-the-exact-blank-distribution-saves) |
 | F043 | Composite null | With aligned symmetric templates, 102400 science and 30000 blank events per aperture suffice to certify ≥80% power at two specified alternatives and ≤5% false declarations across the model null. Lower tested budgets remain unresolved. | [Intrinsic recovery](docs/INTRINSIC-RECOVERY.md#a-sufficient-count-budget) |
 | F044 | Count forecast | At 102400 science events per path the first certified contrast difference on a 0.01 grid fell from 0.42 to 0.19 when blanks increased from 3000 to 30000. This bound assumes stable calibration. | [Contrast curve](docs/INTRINSIC-RECOVERY.md#contrast-against-science-and-blank-counts) |
+| F045 | Elapsed-time model | At illustrative science rates of 100 events/s, four sequential exposures in one hour certified a difference of 0.18 at 25–40% blank time on a five-point grid, versus 0.19 for equal time. | [Time split](docs/SCIENCE-BLANK-TIME.md#results) |
 
 ## Recording and reuse
 
