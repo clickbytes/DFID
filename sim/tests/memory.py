@@ -1,5 +1,8 @@
 """A1 deterministic checks. No hardware timings or new holdout exposures in CI."""
+import hashlib
 import json
+import math
+import statistics
 from pathlib import Path
 import subprocess
 import tempfile
@@ -72,3 +75,62 @@ with tempfile.TemporaryDirectory() as work:
     run('matrix', 129, code=2)
     run('matrix', 1, code=2)
 print('PASS A1 scalar parity, trace accounting, LRU, dirty eviction, banks, synchronization and NUMA')
+
+# Recompute the decision from the saved 2952 wall samples. Never retime holdouts.
+archive = root / 'evidence/memory-a1'
+protocol = root / 'protocols/memory-v1.json'
+capture = json.loads((archive / 'capture.json').read_text())
+assert hashlib.sha256((archive / 'capture.json').read_bytes()).hexdigest() == \
+    '05ca5ac3fb2a7fc4434f654a0a8e3b62ab5349bb08c6e6fd94f9e520a69f0066'
+assert hashlib.sha256(protocol.read_bytes()).hexdigest() == capture['protocol_sha256']
+assert capture['protocol'] == json.loads(protocol.read_text())
+assert capture['tiering'] == '0' and capture['ranking'] is None
+assert len(capture['screens']) == 6
+sums = {}
+failures = []
+for screen in capture['screens']:
+    train = screen['training']
+    held = screen['holdout']
+    assert [r['side'] for r in train] == [16, 20, 24, 32, 64, 80, 112, 124, 128]
+    assert [r['run']['side'] for r in held] == [40, 72, 104]
+    for r in train + [item['run'] for item in held]:
+        side = r['side']
+        assert sums.setdefault(side, r['image_sum']) == r['image_sum']
+        assert r['batch'] == math.ceil(65536 / side**3)
+        w = r['wall']
+        values = sorted(w['ns'])
+        assert len(values) == 41 and min(values) > 0
+        assert (w['p10'],w['median'],w['p90']) == (values[4],values[20],values[36])
+        assert math.isclose(r['ns_per_voxel'], values[20] / side**3)
+    speeds = {r['side']: r['ns_per_voxel'] for r in train}
+    baseline = statistics.median(speeds.values())
+    passed = True
+    for test in held:
+        n = test['run']['side']
+        lo = max(k for k in speeds if k < n)
+        hi = min(k for k in speeds if k > n)
+        rate = (speeds[lo] * (hi-n) + speeds[hi] * (n-lo)) / (hi-lo)
+        for expected, predicted, error in [(rate, 'interpolated_ns', 'median_absolute_percentage_error'),
+                                           (baseline, 'baseline_ns', 'baseline_error')]:
+            ns = expected * n**3
+            assert math.isclose(test[predicted], ns)
+            mape = statistics.median(100*abs(t-ns)/t for t in test['run']['wall']['ns'])
+            assert math.isclose(test[error], mape)
+        passed &= test['median_absolute_percentage_error'] <= 20
+    reversed_order = any(a['run']['wall']['p90'] < b['run']['wall']['p10'] and
+                         a['interpolated_ns'] > b['interpolated_ns'] for a in held for b in held)
+    assert reversed_order == screen['reversed']
+    assert (passed and not reversed_order) == screen['passed']
+    if not screen['passed']:
+        failures.append((screen['order'], screen['layout']))
+assert failures == [('column', 'aos')] and not capture['passed']
+
+# Compare all cold summaries and the primary warm stride diagnostic with the archived controls.
+with tempfile.TemporaryDirectory() as work:
+    cache = json.loads((archive / 'cache.json').read_text())
+    assert set(cache) == {'16','20','124','128'}
+    for n, result in cache.items():
+        matrix = run('matrix', n)
+        assert matrix['verified_image_sum'] == sums[int(n)] and matrix['rows'] == result['cold']
+        assert inspect(n, warm=True) == result['warm'][0]
+print('PASS A1 recorded raw timings, split, fit, negative result and stride replay')
