@@ -142,3 +142,42 @@ for separation, total in ((1, 27160), (2, 4668)):
         power = tail(probability(.25, -.025))[k]
         print(separation, target, reference, k, f"{null[k]:.2%}", f"{power:.2%}")
 ```
+
+## Two unknown spectra
+
+A two-sample control can test equality of **detected spectral fractions** without a known reference fraction. Condition on each aperture total and the combined number of right-bin counts. Under equal right-bin probabilities and independent binomial observations, each allocation of those right-bin labels among detections is equally likely. The target right count has a hypergeometric distribution. Use the one-sided Fisher exact test for an excess in the target at level 0.05.
+
+This model permits different total counts. The numerical examples below use equal aperture totals for comparison with F020. Both lines have separation D = 2 and zero shift. For the detection case the reference has zero contrast and the target has contrast 0.25, with 50% source in both apertures. For the dilution control both contrasts equal 0.25 but the target has 60% source and the reference 50%.
+
+| Counts per aperture | Equal observed fractions 0.50 | Equal observed fractions 0.55 | Detection case | Dilution control |
+|---:|---:|---:|---:|---:|
+| 400 | 4.16% | 4.14% | 29.94% | 6.77% |
+| 1600 | 4.65% | 4.57% | 76.91% | 11.47% |
+| 6400 | 4.74% | 4.83% | 99.93% | 24.50% |
+
+Every cell reports the probability of rejecting equality of the observed fractions. In the last column that equality is genuinely false. Interpreting a rejection as a difference in intrinsic source composition would be wrong. The distinction matters for a galactic fingerprint. Record the observed spectral difference as an OBS feature. Require a calibrated background and response model before interpreting a source contrast.
+
+Independent summation using probability ratios from the hypergeometric mode reproduced the detection and dilution results at 1600 and 6400 counts. The maximum conditional rejection probability under equal observed fractions across all combined counts was 0.0499974 and 0.0499995 respectively. Keep the target orientation fixed before observing the counts.
+
+To reproduce, build the minimum rejecting target count for every possible combined count. Check that the cutoffs are monotone and that both neighbouring tail probabilities bracket the chosen level. Given each possible target count, sum over all reference counts that would trigger rejection. The final sum averages those conditional probabilities under the target binomial distribution.
+
+```python
+import numpy as np
+from scipy.stats import binom, hypergeom, norm
+
+gain = 2 * norm.cdf(1) - 1
+right = .5 + .25 * gain / 4
+diluted = .5 + .6 * .25 * gain / 2
+for n in (400, 1600, 6400):
+    combined = np.arange(2*n + 1)
+    null = hypergeom(2*n, combined, n)
+    cutoff = null.isf(.05) + 1
+    assert np.all(np.diff(cutoff) >= 0)
+    assert np.all(null.sf(cutoff - 1) <= .05)
+    assert np.all(null.sf(cutoff - 2) > .05)
+    target = np.arange(n + 1)
+    last_reference = np.searchsorted(cutoff, target, side="right") - 1 - target
+    for p, q in ((.5, .5), (.55, .55), (right, .5), (diluted, right)):
+        rejection = binom.pmf(target, n, p) @ binom.cdf(last_reference, n, q)
+        print(n, p, q, f"{rejection:.2%}")
+```
