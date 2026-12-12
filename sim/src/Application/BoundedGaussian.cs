@@ -31,7 +31,7 @@ internal static class BoundedGaussian
         return y;
     }
 
-    private static (double Probability, double Density) NormalTail(double x)
+    internal static (double Probability, double Density) NormalTail(double x)
     {
         double z = Math.Abs(x);
         if (z >= 12) return (x < 0 ? 1 : 0, 0);
@@ -50,7 +50,7 @@ internal static class BoundedGaussian
         return (x < 0 ? 1 - q : q, 0.3989422804014327 * e);
     }
 
-    private static double InverseTail(double q)
+    internal static double InverseTail(double q)
     {
         double r = Math.Sqrt(-2 * Math.Log(q > 0.5 ? 1 - q : q));
         double x = Evaluate(2 * (r - 3) / (r + 3),
@@ -109,7 +109,7 @@ internal static class BoundedGaussian
     }
 
     // Eight-point Gauss-Legendre on at most one unit of the scaled support.
-    private static (double Area, double First) Integrate(double left, double right, double slope, double curvature)
+    internal static (double Area, double First) Integrate(double left, double right, double slope, double curvature)
     {
         ReadOnlySpan<double> nodes = [0.1834346424956498, 0.5255324099163290, 0.7966664774136267, 0.9602898564975363];
         ReadOnlySpan<double> weights = [0.3626837833783620, 0.3137066458778873, 0.2223810344533745, 0.1012285362903763];
