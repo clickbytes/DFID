@@ -270,3 +270,30 @@ for blank in (0., 1.):
         shifted = comparison(0, .025, residual_background=.02)
         print(f"{shifted.sf(threshold - 1)[first]:.2%}")
 ```
+
+## Parallel blank apertures
+
+Average m independent blank apertures for each science aperture. Each blank is recorded over the same live duration T and has the same expected background per aperture. Blank subtraction adds 2BT/m to the variance of the count difference. The science contribution is 2(S+B)T. With the null-to-alternative difference in mean statistic per second Δ, the normal approximation gives
+
+    T ≈ [Φ⁻¹(.95) + Φ⁻¹(.80)]² [2(S+B) + 2B/m] / Δ².
+
+Use S = B = 1 e⁻/s, D = 2 and the same drift bounds as above. The exact Skellam results provide two anchors. The approximation gives 1153 s with perfectly known background versus 1160 s in the preceding exact scan. At one blank per science aperture it gives 1730 s versus 1738 s exactly.
+
+| Independent blanks per science aperture | Approximate live exposure |
+|---:|---:|
+| 1 | 1730 s |
+| 2 | 1442 s |
+| 4 | 1297 s |
+| 8 | 1225 s |
+| Perfectly known background | 1153 s |
+
+Four matched parallel blanks recover about three quarters of the reduction available from improving on one blank. This comparison assumes sufficient detector area, identical background response and no readout penalty for the additional apertures. With exchangeable correlation ρ in blank errors at fixed marginal variance, replace 1/m by [1+(m−1)ρ]/m for that error component. A spatially coherent residual background can persist across all blanks. Test this by predicting a held-out blank aperture from the others and recording bias and covariance by wavelength and field position.
+
+To reproduce, use the earlier right-bin probability with D = 2. Because the source and background rates are both one, the difference between the two predicted mean count differences per second is four times the difference in right-bin probabilities.
+
+```python
+delta = 4 * (right_probability(2, .25, -.025) - right_probability(2, 0, .025))
+for blanks in (1, 2, 4, 8, float("inf")):
+    time = (norm.ppf(.95) + norm.ppf(.80))**2 * (4 + 2 / blanks) / delta**2
+    print(blanks, round(time))
+```
