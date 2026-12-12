@@ -67,10 +67,14 @@ sealed class Values(string name, int rows, int actions)
     }
 
     // Compare rational means directly. Low-index ties are reproducible.
-    public int Best(int row)
+    public int Best(int row) => Best(row, 0, actions);
+
+    public int Best(int row, int offset, int count)
     {
-        int first = row * actions, best = -1;
-        for (int i = first; i < first + actions; i++)
+        if (row < 0 || row >= rows || offset < 0 || count <= 0 || offset + count > actions)
+            throw new ArgumentOutOfRangeException(nameof(row));
+        int first = row * actions + offset, best = -1;
+        for (int i = first; i < first + count; i++)
         {
             if (visits[i] == 0) continue;
             if (best < 0 || (long)reward[i]*visits[best] > (long)reward[best]*visits[i])
@@ -83,6 +87,11 @@ sealed class Values(string name, int rows, int actions)
     {
         int best = Best(Decisions.State(r, previous));
         return best < 0 ? Decisions.ReduceVariance(r) : (Action)best;
+    }
+
+    public void RequireCoverage()
+    {
+        if (visits.Any(v => v == 0)) throw new InvalidDataException($"Missing training data for {Name}");
     }
 
     public void Save(TextWriter file)

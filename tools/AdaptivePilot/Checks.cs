@@ -51,6 +51,11 @@ static class Checks
         Require(table.Best(0) == 2, "tie order");
         table.Observe(0, 2, -4);
         Require(table.Best(0) == 3 && table.Best(1) == -1, "state isolation");
+        var pairs = new Values("pairs", 12, 16);
+        pairs.Observe(11, 0, 1);
+        pairs.Observe(11, 5, -4);
+        pairs.Observe(11, 6, 0);
+        Require(pairs.Best(11) == 0 && pairs.Best(11, 4, 4) == 2, "locked last action");
         Require(Training.Reward(Choice.B, Choice.Unknown) == -4 &&
                 Training.Reward(Choice.B, Choice.A) == -4 &&
                 Training.Reward(Choice.Unknown, Choice.A) == 0 &&
