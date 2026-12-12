@@ -1,0 +1,18 @@
+{
+  "schema": "dfid-host-tiling/1",
+  "control": 64,
+  "primary": [88, 160, 192, 224],
+  "diagnostics": [128, 256],
+  "slabs": [1, 4],
+  "bank_working_bytes": 65536,
+  "block_bytes": 256,
+  "metadata_per_block": 32,
+  "input_seed": 73019,
+  "order_seed": 58913,
+  "warmup": 8,
+  "rounds": 41,
+  "bootstrap_seed": 270733,
+  "resamples": 2000,
+  "minimum_reduction": 0.05,
+  "maximum_control_shift": 0.05
+}
