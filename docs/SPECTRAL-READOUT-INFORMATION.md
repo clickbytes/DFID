@@ -80,3 +80,49 @@ To reproduce, append the following to the preceding script inside its outer loop
         )
         print(separation, channels, f"{(projection @ projection) / profile:.2%}")
 ```
+
+## Exposure time for a calibration line
+
+Suppose an independent calibration exposure measures the same shift b as the science exposure. Reserve a fraction f of the elapsed exposure time for calibration and ignore switching overhead. Let A, B and C be the science Fisher terms for contrast, their cross term, and shift, respectively, per science photon. Let J be the shift information per calibration photon multiplied by the calibration-to-science detection rate ratio. Under ideal Gaussian centroid measurement with calibration line SD w in science line SD units, the shift information per calibration photon is 1/w².
+
+The combined profile information per expected science photon at full exposure is
+
+    I(f) = (1−f) A − (1−f)² B² / [(1−f) C + f J].
+
+The initial benefit is positive if B²J/C² exceeds A − B²/C. Optimize the expression including the endpoints. The table gives the best time fraction allocated to calibration and the resulting information relative to a perfectly known shift with all exposure time spent on science.
+
+| Line separation D | Calibration information J | Calibration time | Fraction of ideal science information |
+|---:|---:|---:|---:|
+| 1 | 0.25 | 43.9% | 31.1% |
+| 1 | 1 | 28.3% | 51.2% |
+| 1 | 4 | 16.6% | 69.5% |
+| 2 | 0.25 | 27.0% | 46.1% |
+| 2 | 1 | 18.9% | 63.6% |
+| 2 | 4 | 11.2% | 78.1% |
+| 4 | 0.25 | 0.0% | 91.9% |
+| 4 | 1 | 0.0% | 91.9% |
+| 4 | 4 | 1.7% | 92.6% |
+
+For D = 1 and J = 1 the optimal split gives about 26 times the information of a science-only exposure with freely fitted shift. The optimal split for D = 4 saves practically no information when J = 4. For a bench test, estimate effective J from repeated centroid fits and check that the calibration line constrains the science shift at the relevant detector position and time. A non-common shift, instability between exposures or switching overhead changes the allocation.
+
+Append this block inside the first reproduction loop after evaluating the continuous Fisher terms. Compare the bounded optimizer output to the endpoint f = 0 explicitly.
+
+```python
+    from scipy.optimize import minimize_scalar
+
+    if separation < 1:
+        continue
+    for calibration in (.25, 1, 4):
+        def information(fraction):
+            science = 1 - fraction
+            return science * contrast - (science * cross)**2 / (
+                science * offset + fraction * calibration
+            )
+
+        solution = minimize_scalar(
+            lambda f: -information(f), bounds=(0, 1), method="bounded"
+        )
+        best = max((0., solution.x, 1.), key=information)
+        print(separation, calibration, f"{best:.1%}",
+              f"{information(best) / contrast:.1%}")
+```
