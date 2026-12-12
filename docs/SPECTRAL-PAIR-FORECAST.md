@@ -404,3 +404,29 @@ for leakage in (0., .025, .05, .10):
     first = np.flatnonzero(power >= .8)[0]
     print(leakage, seconds[first])
 ```
+
+## Joint operating budget
+
+Apply the leakage fraction ε only to the nominal spectral response. Let u bound additional residual differential background and gain error **after** leakage. In the four-blank normal approximation the worst-case rate gap is (1−2ε)Δ − 2u. Add the measured overhead h to the resulting live time. This model assumes small gain errors, independent blanks, negligible read noise and unchanged total source and background rates. If templates already include leakage, use their measured gap directly.
+
+| Leakage | Residual rate bound | Overhead | Live time | Elapsed time |
+|---:|---:|---:|---:|---:|
+| 0% | 0 | 0 s | 1297 s | 1297 s |
+| 1% | 0.0005 e⁻/s | 20 s | 1370 s | 1390 s |
+| 2.5% | 0.0010 e⁻/s | 20 s | 1480 s | 1500 s |
+| 5% | 0.0020 e⁻/s | 40 s | 1704 s | 1744 s |
+
+With the illustrative 1352 s elapsed budget and no additional rate error, maximum leakage is about 1.02%, 0.65% or 0.28% at overheads of 0, 20 or 40 s, respectively. In the second row, each of the three penalties by itself would fit the available headroom. Together they exceed it by about 38 s. Evaluate measured operating conditions jointly in both optical arms. The reference budget assumes a known symmetric background and therefore serves as a target for this scenario.
+
+```python
+for leakage, residual, overhead in (
+    (0., 0., 0), (.01, .0005, 20), (.025, .001, 20), (.05, .002, 40)
+):
+    gap = (1 - 2 * leakage) * delta - 2 * residual
+    live = z**2 * 4.5 / gap**2
+    print(round(live), round(live + overhead))
+
+for overhead in (0, 20, 40):
+    maximum = (delta - z * (4.5 / (1352 - overhead))**.5) / (2 * delta)
+    print(overhead, f"{maximum:.2%}")
+```
