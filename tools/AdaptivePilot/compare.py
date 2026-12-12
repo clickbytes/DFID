@@ -56,11 +56,11 @@ PAIRED = list(zip(PRIMARY[1:], PRIMARY[:-1]))
 TAIL = .025 / (4*2*9*5 + 3*36*2)
 
 
-def limits(x, n):
+def limits(x, n, tail=TAIL):
     # Two-sided simultaneous bounds. Avoid evaluating beta at zero shape.
     x = np.asarray(x)
-    lo = beta.ppf(TAIL, np.maximum(x, 1), n+1-x)
-    hi = beta.isf(TAIL, x+1, np.maximum(n-x, 1))
+    lo = beta.ppf(tail, np.maximum(x, 1), n+1-x)
+    hi = beta.isf(tail, x+1, np.maximum(n-x, 1))
     return np.where(x == 0, 0, lo), np.where(x == n, 1, hi)
 
 

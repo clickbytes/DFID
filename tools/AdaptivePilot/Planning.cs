@@ -23,6 +23,26 @@ sealed class Planning
 
     public int CommitPair(Readings initial) => pairs.Best(Decisions.State(initial, null));
 
+    public const string Frozen = "8d4a2d95fc66f21ec393444cbe18dd4f7ff96270960a3e87284305f5d67a353c";
+
+    public static Planning Load(string path)
+    {
+        using var input = File.OpenRead(path);
+        if (Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(input)) != Frozen)
+            throw new InvalidDataException("Planning digest mismatch");
+        input.Position = 0;
+        using var reader = new StreamReader(input);
+        if (reader.ReadLine() != Header) throw new InvalidDataException("Invalid header");
+        Planning planning = new();
+        foreach (var table in planning.Tables)
+        {
+            table.Load(reader);
+            table.RequireCoverage();
+        }
+        if (reader.ReadLine() != null) throw new InvalidDataException("Unexpected policy data");
+        return planning;
+    }
+
     public static void Train(string output)
     {
         var p = new Planning();

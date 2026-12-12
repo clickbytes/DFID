@@ -12,7 +12,8 @@ from scipy.stats import poisson
 # The audit performs no policy fitting and never generates count-replication streams.
 SPECTRAL_SHIFT = 0.0879266850015402
 TIMES = np.array([624, 2.5, 621.5, 5, 619, 7.5, 537, 624, 624])
-FRACTIONS = [(0.5, 0.5), (0.75, 0.25), (0.25, 0.75)]
+FRACTIONS = [(0.5, 0.5), (0.75, 0.25), (0.25, 0.75), (.6, .4), (.4, .6),
+             (.5625, .4375), (.4375, .5625)]
 ORDERS = ["NearA", "NearB", "Tie"]
 ESTIMATORS = ["Measured", "Symmetric", "ExactFraction", "EqualFraction"]
 SCHEDULES = ["Equal", "LongA", "LongB", "HigherBackground"]
