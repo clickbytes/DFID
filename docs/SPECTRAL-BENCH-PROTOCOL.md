@@ -134,3 +134,21 @@ for tolerance in (.0054, .0845):
 for allowed_exceedance in (.05, .01):
     print(allowed_exceedance, ceil(log(.05) / log(1 - allowed_exceedance)))
 ```
+
+## Test whether exchanging detector positions cancels background bias
+
+Where the bench allows both inputs to be routed to either detector position, compare fixed routing with four equal live exposures in the order ABBA. In orientation A the target occupies position 1 and the reference position 2. In B their positions are exchanged. In every exposure compute the signed spectral difference in target-minus-reference order, then sum across exposures. The detector-fixed differential background enters with signs (+1, −1, −1, +1). For equally spaced exposure midpoints, these signs cancel a constant differential offset and its linear drift over a block.
+
+For a hypothetical detector-fixed background term b(t) = b₀ + b₁t + b₂t², place the midpoints at t = s(−3/2, −1/2, 1/2, 3/2). The residual background rate after summing and dividing by total live time is b₂s². Two exposures in order AB cancel b₀ but leave a contribution from b₁. If the four live times or midpoint spacings differ, evaluate the actual signed time moments instead of assuming cancellation.
+
+| Effect | Control in the acquisition |
+|---|---|
+| Detector-position background or dark offset | Blank ABBA blocks and an exchanged block starting with B |
+| Gain or throughput mismatch | Single-source measurements at both positions, with matched apertures and fitted throughput |
+| Science-path background that moves with the input | Blank measurements through each input path |
+| Wavelength response that varies by position | Reference calibration in both positions |
+| Source change during the block | Independent source monitor and recorded midpoint times |
+
+The fixed-exposure forecast gives a 192 s advantage for the higher-resolution arm in one ideal counting example. With two routing transitions in an ABBA block, this permits up to 96 s per transition if there is no incremental overhead from the extra reads or reference exposures. More reads also add electronic noise, so use the measured covariance and full elapsed time in the actual comparison. Swapping cancels the shared detector-fixed contribution under the stated assumptions. It leaves background counting noise and any unresolved residual curvature.
+
+Use balanced mixtures to test false alarms in fixed routing and exchanged routing. Keep the two modes at matched total live time for the measurement diagnosis, and matched elapsed time for the operational comparison. Record the signed residual across held-out blocks. Compare it with the [background transfer budget](SPECTRAL-PAIR-FORECAST.md#background-transfer-tolerance) only for the matching count, noise and throughput assumptions.
