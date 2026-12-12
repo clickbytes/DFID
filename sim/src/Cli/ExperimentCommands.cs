@@ -24,6 +24,7 @@ internal static class ExperimentCommands
         dfid experiment stratified-coverage --output NEW_DIRECTORY
         dfid experiment epoch-uncertainty --output NEW_DIRECTORY
         dfid experiment cost-frontier --output NEW_DIRECTORY
+        dfid experiment scene-transfer --output NEW_DIRECTORY
         dfid experiment budget PROTOCOL NEW_DIRECTORY
         dfid experiment host-locality PROTOCOL
         dfid experiment host-locality-check
@@ -46,6 +47,7 @@ internal static class ExperimentCommands
             case ["experiment","stratified-coverage","--output",var coverageOutput]: StratifiedCoverageCommand.Run(coverageOutput); break;
             case ["experiment","epoch-uncertainty","--output",var epochOutput]: EpochCommand.Run(epochOutput); break;
             case ["experiment","cost-frontier","--output",var costOutput]: CostFrontierCommand.Run(costOutput); break;
+            case ["experiment","scene-transfer","--output",var transferOutput]: TransferCommand.Run(transferOutput); break;
             case ["experiment","compare", .. var comparison]: ComparisonCommand.Run(comparison); break;
             case ["experiment","planes", var settings, var planeDir]: PlaneCommand.Run(settings, planeDir); break;
             case ["experiment","sparse", var readings]: Sparse(readings); break;

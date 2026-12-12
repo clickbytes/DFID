@@ -9,11 +9,16 @@ public static class NoiseCases
 
     public static IEnumerable<NoiseScore> Generate(IEnumerable<int> seeds,
         IReadOnlyList<double> noiseLevels, double fieldBudget)
+        => Generate(VolumeStudy.Scenes, seeds, noiseLevels, fieldBudget,
+            (scene, seed) => VolumeGenerator.Generate(scene, ResolutionStudy.TruthSide, seed, 1000, 0));
+
+    internal static IEnumerable<NoiseScore> Generate(IEnumerable<string> scenes, IEnumerable<int> seeds,
+        IReadOnlyList<double> noiseLevels, double fieldBudget, Func<string, int, double[]> generateTruth)
     {
-        foreach (string scene in VolumeStudy.Scenes)
+        foreach (string scene in scenes)
         foreach (int seed in seeds)
         {
-            var truth = VolumeGenerator.Generate(scene, ResolutionStudy.TruthSide, seed, 1000, 0);
+            var truth = generateTruth(scene, seed);
             foreach (int side in ResolutionStudy.Sides)
             {
                 var coarse = ResolutionCases.Bin(truth, side);
