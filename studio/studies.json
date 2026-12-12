@@ -1,0 +1,105 @@
+{
+  "design": {
+    "kind": "Concept",
+    "title": "Design basis",
+    "scope": "Illustrative geometry. No simulator mapping for this item.",
+    "report": "docs/ARCHITECTURE.md"
+  },
+  "drift": {
+    "kind": "Analysis",
+    "title": "Wavelength calibration",
+    "scope": "The F010 count model forecasts false alarms under differential shifts. Lamp hardware remains open.",
+    "report": "docs/SPECTRAL-PAIR-FORECAST.md",
+    "finding": "F010"
+  },
+  "spectral": {
+    "kind": "Analysis",
+    "title": "Spectral channels",
+    "scope": "F013 compares channel counts at fixed throughput under read noise. This calculation leaves the grating and readout hardware open.",
+    "report": "docs/SPECTRAL-READOUT-INFORMATION.md",
+    "finding": "F013"
+  },
+  "S04": {
+    "kind": "Synthetic",
+    "title": "Detector controls",
+    "scope": "Development controls on synthetic sheets. Gain is known and paired images share noise. Each row is a detector-response check.",
+    "report": "docs/INSTRUMENT.md",
+    "code": ["sim/src/Simulation/InstrumentResponse.cs", "sim/src/Application/InstrumentStudy.cs"],
+    "test": "sim/tests/instrument.py",
+    "protocol": "sim/protocols/s04.json",
+    "result": "sim/evidence/2026-12-12/report.json"
+  },
+  "C3": {
+    "kind": "Synthetic",
+    "title": "Sampling under noise",
+    "scope": "Noise SD and mean RMSE gain (16² minus 64²) for four slabs. Negative values favor the coarser detector under this field budget.",
+    "report": "docs/NOISE-RESULTS.md",
+    "code": ["sim/src/Application/NoiseStudy.cs", "sim/src/Simulation/NoiseCases.cs"],
+    "test": "sim/tests/noise.py",
+    "protocol": "docs/NOISE-PROTOCOL.md",
+    "result": "sim/evidence/noise-v1/summary.json",
+    "finding": "F004"
+  },
+  "M06": {
+    "kind": "CPU study",
+    "title": "Projection timing",
+    "scope": "Median absolute percentage error on withheld cube sizes for one sequential CPU kernel.",
+    "report": "docs/M06.md",
+    "code": ["sim/src/Simulation/ProjectionKernel.cs", "sim/src/Machine/Calibration.cs", "sim/src/Cli/CalibrationCommand.cs"],
+    "test": "sim/tests/calibration.py",
+    "protocol": "sim/protocols/m06-v1.json",
+    "result": "sim/evidence/2026-12-12/calibration.json"
+  },
+  "A1": {
+    "kind": "CPU study",
+    "title": "Memory layout",
+    "scope": "Timing prediction screen by layout and traversal order on one CPU host.",
+    "report": "docs/MEMORY.md",
+    "code": ["sim/src/Machine/LayoutBenchmark.cs", "sim/src/Machine/ProjectionLayouts.cs"],
+    "test": "sim/tests/memory.py",
+    "protocol": "sim/protocols/memory-v1.json",
+    "result": "sim/evidence/memory-a1/capture.json"
+  },
+  "M07": {
+    "kind": "Cost model",
+    "title": "Near-bank capacity",
+    "scope": "Fixed local policy, four slabs. Grid size, tiles returned to CPU and bytes per tile. The mark is the bank limit. Hardware ranking is withheld.",
+    "report": "docs/VOLUME-PLACEMENT.md",
+    "code": ["sim/src/Machine/PlacementStudy.cs", "sim/src/Machine/PlacementCost.cs", "sim/src/Cli/PlacementExperiment.cs"],
+    "test": "sim/tests/volume_placement.py",
+    "protocol": "sim/protocols/placement-v1.json",
+    "result": "sim/evidence/placement-v1/projection.json"
+  },
+  "S03": {
+    "kind": "Synthetic",
+    "title": "Depth ambiguity",
+    "scope": "Mean Brier score by method at the primary noise level. Lower scores indicate better probability estimates.",
+    "report": "docs/S03.md",
+    "code": ["sim/src/Application/ProbeStudy.cs", "sim/src/Application/ProbeInference.cs", "sim/src/Simulation/GaussianProbe.cs"],
+    "test": "sim/tests/science.py",
+    "protocol": "sim/protocols/s03-v1.json",
+    "result": "sim/evidence/2026-12-12/summary.json"
+  },
+  "C6": {
+    "kind": "Synthetic",
+    "title": "Epoch uncertainty",
+    "scope": "Interval coverage under the complete uncertainty model by elapsed time for one synthetic tracer.",
+    "report": "docs/EPOCH-UNCERTAINTY-RESULTS.md",
+    "code": ["sim/src/Application/EpochUncertainty.cs", "sim/src/Simulation/EpochCases.cs"],
+    "test": "sim/tests/epoch_uncertainty.py",
+    "protocol": "docs/EPOCH-UNCERTAINTY-PROTOCOL.md",
+    "result": "sim/evidence/epoch-uncertainty-v1/summary.json",
+    "finding": "F006"
+  },
+  "S06": {
+    "kind": "Synthetic",
+    "title": "Fingerprint comparison",
+    "scope": "Squared distances for the base OBS fixture. F007 addresses a separate cross-covariance sensitivity control.",
+    "report": "docs/FINGERPRINT-EVIDENCE-PLAN.md",
+    "code": ["sim/src/Application/RankAudit.cs", "sim/src/Application/CovarianceDistance.cs"],
+    "test": "sim/tests/evaluation.py",
+    "protocol": "sim/protocols/s06-control.json",
+    "result": "sim/evidence/2026-12-12/rank.json",
+    "finding": "F007"
+  }
+}

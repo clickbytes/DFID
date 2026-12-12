@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DFID Studio · Assembly explorer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="snapshot.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <header>
+    <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M16 2 29 9.5 16 17 3 9.5Z M3 15.5 16 23 29 15.5 M3 22 16 29.5 29 22 M16 17v12"/>
+    </svg>
+    <strong>DFID <span>Studio</span></strong>
+    <div id="views" role="group" aria-label="Workspace">
+      <button data-view="model" aria-pressed="true">3D model</button>
+      <button data-view="graph" aria-pressed="false">System graph</button>
+      <button data-view="coverage" aria-pressed="false">Coverage</button>
+      <button data-view="review" aria-pressed="false">Design review</button>
+    </div>
+    <small id="source">Local snapshot</small>
+    <button id="help">? &nbsp; Controls</button>
+  </header>
+  <main>
+    <nav>
+      <div class="heading">Assembly <span id="count"></span></div>
+      <label id="variant">Memory architecture
+        <select id="memory">
+          <option value="host">Host RAM</option>
+          <option value="local">Near-bank microcode</option>
+        </select>
+      </label>
+      <button id="memoryView" aria-pressed="false">Inspect memory</button>
+      <button id="back" hidden>← All assemblies</button>
+      <div id="tree"></div>
+      <button id="restore">Show all parts</button>
+    </nav>
+    <section id="stage" aria-label="Interactive telescope">
+      <canvas tabindex="0" aria-label="3D assembly. Drag to rotate, scroll to zoom, or use the controls."></canvas>
+      <div id="marker" hidden><span></span></div>
+      <div id="toolbar">
+        <button id="home" title="Reset camera and fit visible parts">⌂ &nbsp; Fit view</button>
+        <button id="xray" aria-pressed="false">X-ray</button>
+        <button id="research" aria-pressed="false">Research</button>
+      </div>
+      <div id="legend" hidden>● Synthetic <span>● CPU study</span> <b>● Concept</b> <em>● Cost model</em> <strong>● Analysis</strong></div>
+      <div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
+      <div id="tooltip" hidden></div>
+      <div id="dock">
+        <div><button id="assemble">Assemble</button>
+        <input id="spread" aria-label="Exploded view" type="range" min="0" max="100" value="36">
+        <output for="spread">36%</output><button id="explode">Explode</button></div>
+        <small>Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Right-drag to pan</small>
+      </div>
+      <section id="graph" class="sheet" hidden aria-label="System graph">
+        <h2>System graph</h2>
+        <p>Follow the light, then the data. Select a component to inspect it or open a study below.</p>
+        <div id="flows"></div>
+        <article id="workload" hidden></article>
+      </section>
+      <section id="coverage" class="sheet" hidden aria-label="Study coverage">
+        <h2>Study coverage</h2>
+        <p id="coverageSummary"></p>
+        <div id="totals"></div>
+        <p>Counts describe study links for individual components. A linked study can cover one effect or workload. Geometry remains illustrative.</p>
+        <div id="integrity"></div>
+        <h3>Components by assembly</h3>
+        <div id="mapped"></div>
+        <h3>Science workloads</h3>
+        <div id="science"></div>
+        <article id="coverageStudy" hidden></article>
+      </section>
+      <section id="review" class="sheet" hidden aria-label="Design review">
+        <h2>Design review</h2>
+        <p>Scope and proposed changes for the conceptual assembly. Select a row to inspect the corresponding part.</p>
+        <div id="issues"></div>
+      </section>
+    </section>
+    <aside>
+      <div class="heading">Inspector <span id="partId"></span></div>
+      <div class="content">
+        <small id="section"></small>
+        <h1 id="name"></h1>
+        <p id="description"></p>
+        <button id="openParts"></button>
+        <div class="actions">
+          <button id="focusPart">Focus</button><button id="isolate">Isolate</button><button id="removePart">Detach</button>
+        </div>
+        <div id="sampling" hidden>
+          <label>C3 · Field sampling <select id="gridSize"></select></label>
+          <p>Gaussian cloud · 4 slabs · noise SD 0.005</p>
+          <b id="gridError"></b>
+        </div>
+        <div id="details">
+          <h2>Model limits</h2>
+          <p id="check"></p>
+          <h2>Next design step</h2>
+          <p id="next"></p>
+        </div>
+        <article id="evidence"></article>
+      </div>
+    </aside>
+  </main>
+  <dialog>
+    <h2>Explore the assembly</h2>
+    <p>Click a part or choose it in the tree. Use the eye to hide it. Detach moves one part out of the assembly. Isolate shows it alone. Assemble restores all parts.</p>
+    <p>Drag to rotate, right-drag to pan, and scroll or pinch to zoom. With the viewport focused, use arrow keys to rotate, Shift + arrows to pan and + / − to zoom. Double-click an assembly to explore its components. Double-click a component to isolate it. Escape returns to the full assembly.</p>
+    <p>X-ray fades the surrounding parts. Research colors indicate the evidence available for related studies. Geometry, spacing and removal paths are illustrative. The compute station is external to the telescope.</p>
+    <p>Choose Host RAM or Near-bank microcode above the tree to compare memory concepts. The graph shows functional relationships. Design review lists open issues and proposed changes for both variants.</p>
+    <p>Coverage lists connections to simulator code and archived results. A change since the saved snapshot calls for review. Study decisions come from the archived files. Tests are linked for inspection.</p>
+    <p>Open the file for a snapshot, or run <code>python3 studio/studio.py</code> from DFID and open <code>http://127.0.0.1:8765</code> for local evidence updates every 10 seconds. Use <code>--snapshot</code> to refresh the offline copy.</p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+</body>
+</html>

@@ -13,6 +13,7 @@ jobs:
           dotnet-version: '10.0.x'
       - run: python3 tools/check_docs.py
       - run: python3 tools/check_references.py
+      - run: python3 studio/studio.py --check
       - run: ./tools/AdaptivePilot/verify.sh quick
       - run: ./sim/verify.sh
       - run: python3 tools/check_depth_channel_design.py --simulate --cli ./sim/dfid

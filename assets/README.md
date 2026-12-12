@@ -17,6 +17,8 @@ All diagrams are original standalone engineering illustrations, not observed ast
 | 12 | [04 Compute](04-compute.svg) | CPU/GPU, active memory, QPU |
 | 13 | [05 Portfolio](05-portfolio.svg) | Source ownership |
 
+The [research overview](../docs/RESEARCH-MOCKUP.md) maps the science layers in an exploded isometric view. Use [DFID Studio](../studio/README.md) to rotate the instrument, separate its components and inspect their study links.
+
 Supplemental legacy plates (v0.1, retained for context): [02 Voxel](02-voxel.svg), [03 Pipeline](03-pipeline.svg), [06 Mission](06-mission.svg).
 
 ![DFID mission](07-dfid-hero.svg)

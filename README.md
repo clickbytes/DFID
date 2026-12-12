@@ -16,7 +16,9 @@ The [console simulator](sim/README.md) runs synthetic experiments up to 256³. T
 
 ![DFID system: old light, calibrated observation, multidimensional reconstruction, evolution and environmental comparison](assets/07-dfid-hero.svg)
 
-[Science](#02--old-light-changing-matter) · [Reconstruction](#07--reconstruction-interpolation-retrodiction-and-forecast) · [Fingerprints](#10--galactic-spatiotemporal-fingerprints) · [Instrument](#11--the-observatory) · [All figures](assets/README.md)
+Explore the instrument in [DFID Studio](studio/README.md). Open an assembly, separate its components and follow a study to the simulator code, tests and archived results. The [coverage guide](studio/COVERAGE.md) lists which parts have supporting studies and which are design concepts.
+
+[Research overview](docs/RESEARCH-MOCKUP.md) · [Science](#02--old-light-changing-matter) · [Reconstruction](#07--reconstruction-interpolation-retrodiction-and-forecast) · [Fingerprints](#10--galactic-spatiotemporal-fingerprints) · [Instrument](#11--the-observatory) · [All figures](assets/README.md)
 
 ## 01 — A computational observatory for evolving matter
 

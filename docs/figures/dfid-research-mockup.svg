@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1030" viewBox="0 0 960 1030" role="img" aria-labelledby="title description">
+  <title id="title">DFID exploded 3D research mockup</title>
+  <desc id="description">An exploded isometric rack maps four science layers onto a shared compute base. The optics bench yields RAW and OBS. A voxel lattice represents inferred LC. Three time slices represent REF, HIST and FORE. Paired tiles represent FP comparison. Each layer lists its contributing projects and a research question. The compute base shows the CPU/GPU reference, optional near-memory and QPU experiments. A separate box shows the optional quantum optical link.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1b2b40"/></pattern>
+  </defs>
+  <style>
+    text {font-family:system-ui,sans-serif;fill:#edf5ff}
+    .label {font-family:monospace;font-size:15px;letter-spacing:1px}
+    .muted {fill:#b0bfd1}
+    .module {font-size:25px;font-weight:700}
+    .detail {font-size:18px}
+  </style>
+  <rect width="960" height="1030" rx="20" fill="#0b1423"/>
+  <rect x="28" y="146" width="362" height="735" rx="16" fill="url(#grid)" stroke="#273c54"/>
+  <text x="34" y="62" font-size="40" font-weight="750">DFID research mockup</text>
+  <text x="36" y="100" class="detail muted">Exploded view of the conceptual observatory and its research questions</text>
+  <text x="48" y="179" class="label muted">ISOMETRIC VIEW</text>
+  <path d="M104 250V829M307 211V791" fill="none" stroke="#57718d" stroke-dasharray="4 8"/>
+  <path d="M307 211H410" stroke="#69ddfa" stroke-width="2"/>
+  <rect x="410" y="146" width="522" height="139" rx="12" fill="#142338" stroke="#30455e"/>
+  <path d="M411 166v92" stroke="#69ddfa" stroke-width="3"/>
+  <text x="430" y="180" class="module">Observation</text>
+  <text x="829" y="179" class="label" style="fill:#69ddfa">RAW / OBS</text>
+  <text x="431" y="208" class="label" style="fill:#69ddfa">TRUTH · ASAP · SENSILICA</text>
+  <text x="431" y="234" class="detail">Foreoptics · spectrograph · detector · reference arm</text>
+  <text x="431" y="262" class="detail muted">S04 · How do noise and calibration affect the signal?</text>
+  <g stroke="#69ddfa" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="78,246 281,246 343,215 140,215" fill="#243f55"/>
+  <path d="M78 246h203v14h-203z" fill="#132638"/>
+  <path d="M281 246l62 -31v14l-62 31z" fill="#1b3046"/>
+  </g>
+  <g stroke="#69ddfa" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="153,224 233,224 263,209 183,209" fill="#243f55"/>
+  <path d="M153 224h80v18h-80z" fill="#132638"/>
+  <path d="M233 224l30 -15v18l-30 15z" fill="#1b3046"/>
+  </g>
+  <path d="M149 209h56l25 15h-79z" fill="#326581" stroke="#69ddfa"/>
+  <ellipse cx="149" cy="217" rx="15" ry="19" fill="#12364a" stroke="#69ddfa" stroke-width="3"/>
+  <ellipse cx="149" cy="217" rx="8" ry="11" fill="#69ddfa" opacity=".72"/>
+  <g stroke="#69ddfa" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="247,229 279,229 304,217 272,217" fill="#243f55"/>
+  <path d="M247 229h32v11h-32z" fill="#132638"/>
+  <path d="M279 229l25 -13v11l-25 12z" fill="#1b3046"/>
+  </g>
+  <path d="M90 201l47 15M90 226l47 -8" stroke="#69ddfa" stroke-width="2"/>
+  <path d="M307 359H410" stroke="#69e4c1" stroke-width="2"/>
+  <rect x="410" y="294" width="522" height="139" rx="12" fill="#142338" stroke="#30455e"/>
+  <path d="M411 314v92" stroke="#69e4c1" stroke-width="3"/>
+  <text x="430" y="328" class="module">Light-cone reconstruction</text>
+  <text x="892" y="327" class="label" style="fill:#69e4c1">LC</text>
+  <text x="431" y="356" class="label" style="fill:#69e4c1">GERG · MATTER · PRISM</text>
+  <text x="431" y="382" class="detail">Tracers · depth inference · voxel evidence</text>
+  <text x="431" y="410" class="detail muted">S03 · When does a distance constraint resolve depth?</text>
+  <g stroke="#69e4c1" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="78,394 281,394 343,363 140,363" fill="#243f55"/>
+  <path d="M78 394h203v14h-203z" fill="#132638"/>
+  <path d="M281 394l62 -31v14l-62 31z" fill="#1b3046"/>
+  </g>
+  <g stroke="#69e4c1" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="136,382 164,382 185,372 157,372" fill="#243f55"/>
+  <path d="M136 382h28v24h-28z" fill="#132638"/>
+  <path d="M164 382l21 -11v24l-21 10z" fill="#1b3046"/>
+  </g>
+  <g stroke="#69e4c1" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="176,382 204,382 225,372 197,372" fill="#243f55"/>
+  <path d="M176 382h28v24h-28z" fill="#132638"/>
+  <path d="M204 382l21 -11v24l-21 10z" fill="#1b3046"/>
+  </g>
+  <g stroke="#69e4c1" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="216,382 244,382 265,372 237,372" fill="#243f55"/>
+  <path d="M216 382h28v24h-28z" fill="#132638"/>
+  <path d="M244 382l21 -11v24l-21 10z" fill="#1b3046"/>
+  </g>
+  <g stroke="#69e4c1" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="160,362 188,362 209,352 181,352" fill="#243f55"/>
+  <path d="M160 362h28v24h-28z" fill="#132638"/>
+  <path d="M188 362l21 -11v24l-21 10z" fill="#1b3046"/>
+  </g>
+  <g stroke="#69e4c1" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="200,362 228,362 249,352 221,352" fill="#243f55"/>
+  <path d="M200 362h28v24h-28z" fill="#132638"/>
+  <path d="M228 362l21 -11v24l-21 10z" fill="#1b3046"/>
+  </g>
+  <g stroke="#69e4c1" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="240,362 268,362 289,352 261,352" fill="#243f55"/>
+  <path d="M240 362h28v24h-28z" fill="#132638"/>
+  <path d="M268 362l21 -11v24l-21 10z" fill="#1b3046"/>
+  </g>
+  <g stroke="#69e4c1" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="136,357 164,357 185,347 157,347" fill="#243f55"/>
+  <path d="M136 357h28v24h-28z" fill="#132638"/>
+  <path d="M164 357l21 -11v24l-21 10z" fill="#1b3046"/>
+  </g>
+  <g stroke="#69e4c1" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="176,357 204,357 225,347 197,347" fill="#243f55"/>
+  <path d="M176 357h28v24h-28z" fill="#132638"/>
+  <path d="M204 357l21 -11v24l-21 10z" fill="#1b3046"/>
+  </g>
+  <g stroke="#69e4c1" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="216,357 244,357 265,347 237,347" fill="#243f55"/>
+  <path d="M216 357h28v24h-28z" fill="#132638"/>
+  <path d="M244 357l21 -11v24l-21 10z" fill="#1b3046"/>
+  </g>
+  <g stroke="#69e4c1" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="176,332 204,332 225,322 197,322" fill="#243f55"/>
+  <path d="M176 332h28v24h-28z" fill="#132638"/>
+  <path d="M204 332l21 -11v24l-21 10z" fill="#1b3046"/>
+  </g>
+  <path d="M307 507H410" stroke="#ffd08a" stroke-width="2"/>
+  <rect x="410" y="442" width="522" height="139" rx="12" fill="#142338" stroke="#30455e"/>
+  <path d="M411 462v92" stroke="#ffd08a" stroke-width="3"/>
+  <text x="430" y="476" class="module">Temporal evolution</text>
+  <text x="757" y="475" class="label" style="fill:#ffd08a">REF / HIST / FORE</text>
+  <text x="431" y="504" class="label" style="fill:#ffd08a">FRACTALS · BABE · NICEIL</text>
+  <text x="431" y="530" class="detail">State hierarchy · transport · physical clocks</text>
+  <text x="431" y="558" class="detail muted">S05 · How far ahead is each variable predictable?</text>
+  <g stroke="#ffd08a" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="78,542 281,542 343,511 140,511" fill="#243f55"/>
+  <path d="M78 542h203v14h-203z" fill="#132638"/>
+  <path d="M281 542l62 -31v14l-62 31z" fill="#1b3046"/>
+  </g>
+  <g stroke="#ffd08a" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="113,520 166,520 190,508 137,508" fill="#243f55"/>
+  <path d="M113 520h53v12h-53z" fill="#132638"/>
+  <path d="M166 520l24 -12v12l-24 12z" fill="#1b3046"/>
+  </g>
+  <path d="M122 529h35" stroke="#ffd08a"/>
+  <g stroke="#ffd08a" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="174,507 227,507 251,495 198,495" fill="#243f55"/>
+  <path d="M174 507h53v25h-53z" fill="#132638"/>
+  <path d="M227 507l24 -12v25l-24 12z" fill="#1b3046"/>
+  </g>
+  <path d="M183 516h35" stroke="#ffd08a"/>
+  <g stroke="#ffd08a" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="235,493 288,493 312,481 259,481" fill="#243f55"/>
+  <path d="M235 493h53v39h-53z" fill="#132638"/>
+  <path d="M288 493l24 -12v39l-24 12z" fill="#1b3046"/>
+  </g>
+  <path d="M244 502h35" stroke="#ffd08a"/>
+  <path d="M125 485H256l-9 -5m9 5-9 5" fill="none" stroke="#ffd08a" stroke-width="2"/>
+  <path d="M307 655H410" stroke="#a7bfff" stroke-width="2"/>
+  <rect x="410" y="590" width="522" height="139" rx="12" fill="#142338" stroke="#30455e"/>
+  <path d="M411 610v92" stroke="#a7bfff" stroke-width="3"/>
+  <text x="430" y="624" class="module">Fingerprint comparison</text>
+  <text x="892" y="623" class="label" style="fill:#a7bfff">FP</text>
+  <text x="431" y="652" class="label" style="fill:#a7bfff">GERG · ASAP · PRISM</text>
+  <text x="431" y="678" class="detail">Matched support · features · covariance</text>
+  <text x="431" y="706" class="detail muted">S06 · Are analogue rankings stable under missing data?</text>
+  <g stroke="#a7bfff" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="78,690 281,690 343,659 140,659" fill="#243f55"/>
+  <path d="M78 690h203v14h-203z" fill="#132638"/>
+  <path d="M281 690l62 -31v14l-62 31z" fill="#1b3046"/>
+  </g>
+  <g stroke="#a7bfff" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="126,670 185,670 210,658 151,658" fill="#243f55"/>
+  <path d="M126 670h59v9h-59z" fill="#132638"/>
+  <path d="M185 670l25 -13v9l-25 12z" fill="#1b3046"/>
+  </g>
+  <circle cx="144" cy="666" r="2.8" fill="#a7bfff"/>
+  <circle cx="159" cy="662" r="2.8" fill="#a7bfff"/>
+  <circle cx="173" cy="667" r="2.8" fill="#a7bfff"/>
+  <circle cx="183" cy="663" r="2.8" fill="#a7bfff"/>
+  <g stroke="#a7bfff" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="221,670 280,670 305,658 246,658" fill="#243f55"/>
+  <path d="M221 670h59v9h-59z" fill="#132638"/>
+  <path d="M280 670l25 -13v9l-25 12z" fill="#1b3046"/>
+  </g>
+  <circle cx="239" cy="666" r="2.8" fill="#a7bfff"/>
+  <circle cx="254" cy="662" r="2.8" fill="#a7bfff"/>
+  <circle cx="268" cy="667" r="2.8" fill="#a7bfff"/>
+  <circle cx="278" cy="663" r="2.8" fill="#a7bfff"/>
+  <path d="M194 667h23m-23 5h23" stroke="#a7bfff" stroke-width="2"/>
+  <path d="M307 803H410" stroke="#cbb4ff" stroke-width="2"/>
+  <rect x="410" y="738" width="522" height="139" rx="12" fill="#142338" stroke="#30455e"/>
+  <path d="M411 758v92" stroke="#cbb4ff" stroke-width="3"/>
+  <text x="430" y="772" class="module">Compute and storage</text>
+  <text x="829" y="771" class="label" style="fill:#cbb4ff">REFERENCE</text>
+  <text x="431" y="800" class="label" style="fill:#cbb4ff">CPU/GPU · NOVA-X · MOSAIC</text>
+  <text x="431" y="826" class="detail">CPU/GPU baseline · memory · evidence store</text>
+  <text x="431" y="854" class="detail muted">M06–M08 · What do calibration and placement cost?</text>
+  <g stroke="#cbb4ff" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="78,838 281,838 343,807 140,807" fill="#243f55"/>
+  <path d="M78 838h203v14h-203z" fill="#132638"/>
+  <path d="M281 838l62 -31v14l-62 31z" fill="#1b3046"/>
+  </g>
+  <g stroke="#cbb4ff" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="115,821 167,821 189,810 137,810" fill="#243f55"/>
+  <path d="M115 821h52v10h-52z" fill="#132638"/>
+  <path d="M167 821l22 -11v10l-22 11z" fill="#1b3046"/>
+  </g>
+  <g stroke="#cbb4ff" stroke-width="1.5" stroke-linejoin="round">
+  <polygon points="197,821 271,821 297,808 223,808" fill="#243f55"/>
+  <path d="M197 821h74v10h-74z" fill="#132638"/>
+  <path d="M271 821l26 -13v10l-26 13z" fill="#1b3046"/>
+  </g>
+  <path d="M125 822v9" stroke="#cbb4ff"/>
+  <path d="M134 822v9" stroke="#cbb4ff"/>
+  <path d="M143 822v9" stroke="#cbb4ff"/>
+  <path d="M152 822v9" stroke="#cbb4ff"/>
+  <path d="M161 822v9" stroke="#cbb4ff"/>
+  <path d="M205 822v9" stroke="#cbb4ff"/>
+  <path d="M215 822v9" stroke="#cbb4ff"/>
+  <path d="M225 822v9" stroke="#cbb4ff"/>
+  <path d="M235 822v9" stroke="#cbb4ff"/>
+  <path d="M245 822v9" stroke="#cbb4ff"/>
+  <path d="M255 822v9" stroke="#cbb4ff"/>
+  <path d="M265 822v9" stroke="#cbb4ff"/>
+  <rect x="28" y="908" width="440" height="88" rx="12" fill="#101e30" stroke="#cbb4ff" stroke-dasharray="5 5"/>
+  <text x="44" y="939" class="label" style="fill:#cbb4ff">OPTIONAL COMPUTE STUDIES</text>
+  <text x="44" y="969" class="detail muted">Near-memory placement · conditional QPU</text>
+  <rect x="484" y="908" width="448" height="88" rx="12" fill="#101e30" stroke="#69ddfa" stroke-dasharray="5 5"/>
+  <text x="500" y="939" class="label" style="fill:#69ddfa">OPTIONAL INSTRUMENT STUDY</text>
+  <text x="500" y="969" class="detail muted">Quantum optical link · coherence, timing and loss</text>
+</svg>
