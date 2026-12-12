@@ -610,3 +610,37 @@ for total_seconds in (800, 1200, 1600):
           f"{allocated_power(allocation, total_seconds):.1%}",
           f"{allocated_power(.122, total_seconds):.1%}")
 ```
+
+## Does extra time always preserve the first passing result?
+
+An exploratory review of the fixed-exposure calculation found a discrete threshold effect. Scan the same integer grid from 1 through 1500 seconds and recompute the smallest eligible integer threshold at each second. Keep the 0.025 line SD drift bound, symmetric background and equal aperture rates.
+
+| Separation and rate | First pass | Next second | Later seconds below target | First second passing through 1500 s |
+|---|---:|---:|---:|---:|
+| D = 1, 10 events/s | 1352 s | 79.900% | 2 | 1355 s |
+| D = 2, 2 events/s | 1160 s | 80.085% | 0 | 1160 s |
+
+At 1352 s the first arm requires a count difference of 390 and has 80.012% power. At 1353 s the threshold increases to 391 to keep false alarms at or below 5%. Its power falls below target. Both first-crossing times in the original table remain correct. For a schedule subject to exposure jitter, evaluate every admissible duration in the timing window. The suffix check only covers the tested grid. Extrapolation beyond 1500 seconds requires a new calculation.
+
+Run this block after defining the original right-bin probability. A separate review using convolution of count distributions confirmed the first crossings and the dip at 1353 s.
+
+```python
+import numpy as np
+from scipy.stats import skellam
+
+seconds = np.arange(1, 1501)
+for separation, rate in ((1, 10), (2, 2)):
+    def distribution(contrast, shift):
+        p = right_probability(separation, contrast, shift)
+        return skellam(rate * seconds * (p + .5), rate * seconds * (1.5 - p))
+
+    null = distribution(0, .025)
+    threshold = null.isf(.05) + 1
+    assert np.all(null.sf(threshold - 1) <= .05)
+    assert np.all(null.sf(threshold - 2) > .05)
+    power = distribution(.25, -.025).sf(threshold - 1)
+    first = np.flatnonzero(power >= .8)[0]
+    sustained = np.flatnonzero(np.minimum.accumulate(power[::-1])[::-1] >= .8)[0]
+    print(separation, seconds[first], f"{power[first+1]:.3%}",
+          np.count_nonzero(power[first:] < .8), seconds[sustained])
+```

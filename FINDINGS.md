@@ -57,6 +57,12 @@ These entries backfill the earlier studies. The [concept revision](docs/REVISION
 | F028 | Simulation | For the four-layer global mean with a shared offset, interval coverage was 424/600 under independence and 570/600 with covariance. This applies to the whole-volume mean. | [B6](docs/GLOBAL-CALIBRATION.md) |
 | F029 | Simulation | With one reading at budget 1 as reference, the uniform four-layer estimator had a negative lower gain bound at budget 2.50 and a positive one at 3.00 on the sampled grid. | [B9](docs/SPRINT-V03.md#b9--which-budgets-improved-reconstruction) |
 
+## Exposure planning
+
+| ID | Evidence | Finding and scope | Source |
+|---|---|---|---|
+| F030 | Exact count model | At D = 1 and 10 events/s, power dropped from 80.012% to 79.900% as the integer threshold increased from 390 to 391. The first crossing was 1352 s. Every tested second from 1355 through 1500 passed. | [Exposure grid](docs/SPECTRAL-PAIR-FORECAST.md#does-extra-time-always-preserve-the-first-passing-result) |
+
 ## Recording and reuse
 
 Append a row for each new material result, including null results, failed controls and reversals. Allocate the next unused F number. Keep old IDs stable. For corrections, link the superseding entry from the original row. Include the evidence type, conditions, outcome, limitation and a relative link to the reproducible report or archived run. Cite the register revision when exporting a document. Keep experimental proposals in the [research programme](docs/RESEARCH-PROGRAMME.md) or [bench protocol](docs/SPECTRAL-BENCH-PROTOCOL.md) until results exist.
