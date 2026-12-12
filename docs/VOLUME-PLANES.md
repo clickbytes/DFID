@@ -14,8 +14,27 @@ The generator retains at most four full N² profile arrays for the two-filament 
 
 ## Independent regression record
 
-Run from `sim` using `dotnet run --project tests/Planes -c Release`. The [checks](../sim/tests/Planes/Checks.cs) use a [frozen dense reference](../sim/tests/Planes/dense-v1.sha256) produced before this refactor at commit `5d8b8bf` with .NET 10.0.16 on Linux x64. The original VolumeGenerator.cs SHA-256 was `79be3db2e3b52153094e06237a7342122e39a4ba65e3de826ba62c56bf6b3c92`.
+Run the [checks](../sim/tests/Planes/Checks.cs) from `sim`. The default path checks historical numeric values, exact masks and bitwise agreement on the current host. The optional second command adds the original byte comparisons.
 
-Each record gives N, scene, reception year, field digest and measurement digest. For each of the 28 records, concatenate original dense outputs for seeds 700–709 in increasing order with D = 1000 ly. All scenes use year 0. The moving cloud also has a year 1000 record. Hash little-endian binary64 values in original array order using SHA-256. For the measurement digest, concatenate K = 1 then K = 4 within each seed, using that seed for observations, noise SD 0.05 and missing fraction 0.2. Encode null as negative infinity only in the checksum stream. These are development controls, separate from the research evaluation sets.
+```sh
+dotnet run --project tests/Planes -c Release
+dotnet run --project tests/Planes -c Release -- --strict-hashes
+```
 
-The checks compare all 280 generated fields and 560 observations to their grouped fingerprints. They also compare one seed per record directly with the current dense implementation, exercise out-of-order and concurrent plane fills, enforce the dense size limit, check invalid input handling and sample side 256 without creating a dense cube. A thread-local allocation guard covers construction and selected fills after warmup. It does not measure complete workflow memory. Bitwise reproducibility assumes matching floating-point and math library behavior. Investigate platform differences before revising any fixture.
+Both modes cover the four dense sizes and all six scenes at reception year 0, plus moving clouds at year 1000. Each case uses the ten development seeds 700–709 at D = 1000 ly. Observations use the corresponding seed, K = 1 then 4, noise SD 0.05 and missing fraction 0.2. These controls reuse no evaluation seeds.
+
+### Portable checks
+
+The [numeric fixture](../sim/tests/Planes/dense-numeric-v1.txt) was generated from the original dense implementation at commit `5d8b8bf`. The [reference script](../sim/tests/Planes/historical.py) retrieves VolumeGenerator.cs and VolumeStream.cs from Git, verifies their SHA-256 digests and compiles them in a temporary project with the [summary routines](../sim/tests/Planes/NumericReference.cs). It uses the original Observe method once without noise or masking to recover means, then again with the prescribed noise and masking. To inspect the comparison data from a checkout containing that commit, run `python3 tests/Planes/historical.py > /tmp/dfid-planes-comparison.txt`. Routine verification uses checked-in fixtures and needs no Git history.
+
+Each of the 280 records gives N, scene, year and seed, followed by seven density statistics. For each K the next fields are a mask digest, seven observed-value statistics and the first four visible residuals after subtracting their clean means. SHA-256 of one byte per sample (present = 1, missing = 0) checks every mask exactly. The numeric checks allow absolute error up to `2e-14 + 2e-13 × |reference|`. This leaves a small allowance for different math-library rounding on unit-scale values.
+
+The seven statistics are the mean, mean square, maximum, three means weighted by zero-based x, y and z indices divided by their axis lengths, and a mean weighted by a deterministic index mix. The z axis for observations indexes slabs. The mixed weight uses the top 16 bits of the low 32 bits of `index × 2654435761`, divided by 65536. Missing entries are omitted without renumbering. These summaries can miss localized differences. All 280 fields and 560 observation arrays additionally undergo exhaustive same-host binary64 comparisons between the current dense and sequential plane paths, including null positions. Those paths share generator code, so the historical reference supplies a separate check.
+
+### Strict replay
+
+The [original byte fixture](../sim/tests/Planes/dense-v1.sha256) was produced with .NET 10.0.16 on Linux x64. Each of its 28 records gives N, scene, reception year, field digest and measurement digest. Concatenate dense outputs for seeds 700–709 in increasing order and hash little-endian binary64 values in original array order with SHA-256. For measurements concatenate K = 1 then K = 4 within each seed. Encode null as negative infinity only in the checksum stream.
+
+Bitwise historical replay depends on native math functions and CPU dispatch. On the reference host both modes passed. With `GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2,-FMA,-AVX` the portable checks passed while strict replay detected a field digest change for the 16³ Gaussian cloud. Investigate differences before revising either fixture. An isolated corruption of the first numeric value failed the fixture digest guard and still failed the numeric comparison after updating only the test copy of that digest.
+
+Both modes also check out-of-order and concurrent plane fills, invalid inputs and the dense size limit, and sample side 256 without creating a dense cube. A thread-local allocation guard covers construction and selected fills after warmup. It does not measure complete workflow memory.

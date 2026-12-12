@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using DFID.Sim.Simulation;
@@ -18,7 +19,19 @@ static void Invalid(Action operation)
 static void Hash(IncrementalHash hash, double[] data) =>
     hash.AppendData(MemoryMarshal.AsBytes(data.AsSpan()));
 
-static void CheckHistoricalOutput(int side, string scene, int year, string densitySha, string measurementSha)
+static void Compare(string[] row, int first, double[] actual, string key)
+{
+    for (int i = 0; i < actual.Length; i++)
+    {
+        double expected = double.Parse(row[first+i], CultureInfo.InvariantCulture);
+        double tolerance = 2e-14 + 2e-13 * Math.Abs(expected);
+        Require(double.IsFinite(actual[i]) && Math.Abs(actual[i] - expected) <= tolerance,
+            $"Historical numeric mismatch for {key}, item {i}: expected {expected:R}, got {actual[i]:R}");
+    }
+}
+
+static void CheckHistoricalOutput(int side, string scene, int year, string densitySha, string measurementSha,
+    Queue<string> numeric, bool strict)
 {
     using var fields = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
     using var readings = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
@@ -26,17 +39,20 @@ static void CheckHistoricalOutput(int side, string scene, int year, string densi
     var buffer = new double[area];
     for (int seed = 700; seed <= 709; seed++)
     {
+        string key = FormattableString.Invariant($"{side} {scene} {year} {seed}");
+        string[] row = numeric.Dequeue().Split(' ');
+        Require(row.Length == 35 && string.Join(" ", row.Take(4)) == key, $"Wrong numeric record for {key}");
         var planes = VolumePlanes.Create(scene, side, seed, 1000, year);
-        var dense = seed == 700 ? Generate(scene, side, seed, 1000, year) : null;
+        var dense = Generate(scene, side, seed, 1000, year);
+        Compare(row, 4, NumericReference.Describe(dense, side), key);
         var one = new double[area];
         var four = new double[area * 4];
         for (int z = 0; z < side; z++)
         {
             planes.Fill(z, buffer);
-            Hash(fields, buffer);
-            if (dense != null)
-                Require(MemoryMarshal.AsBytes(buffer.AsSpan()).SequenceEqual(
-                    MemoryMarshal.AsBytes(dense.AsSpan(z*area, area))), "Plane and dense fields differ");
+            if (strict) Hash(fields, buffer);
+            Require(MemoryMarshal.AsBytes(buffer.AsSpan()).SequenceEqual(
+                MemoryMarshal.AsBytes(dense.AsSpan(z*area, area))), $"Plane and dense fields differ for {key}");
             int offset = (z / (side/4)) * area;
             for (int i = 0; i < area; i++)
             {
@@ -49,27 +65,47 @@ static void CheckHistoricalOutput(int side, string scene, int year, string densi
             var means = k == 1 ? one : four;
             for (int i = 0; i < means.Length; i++) means[i] /= side/k;
             var obs = ReadMeans(means, side, k, seed, 0.05, 0.2);
-            if (dense != null)
-                Require(obs.SequenceEqual(Observe(dense, side, k, seed, 0.05, 0.2)), "Noise replay differs");
-            // Canonical sentinel for missing samples. Valid readouts are finite.
-            Hash(readings, obs.Select(x => x ?? double.NegativeInfinity).ToArray());
+            var baseline = Observe(dense, side, k, seed, 0.05, 0.2);
+            for (int i = 0; i < obs.Length; i++)
+                if (obs[i].HasValue != baseline[i].HasValue ||
+                    BitConverter.DoubleToInt64Bits(obs[i].GetValueOrDefault()) !=
+                    BitConverter.DoubleToInt64Bits(baseline[i].GetValueOrDefault()))
+                    throw new InvalidOperationException($"Noise replay differs for {key} K={k} at {i}");
+            int start = k == 1 ? 11 : 23;
+            Require(row[start] == NumericReference.Mask(obs), $"Historical mask mismatch for {key} K={k}");
+            Compare(row, start+1, NumericReference.Observations(obs, means, side), $"{key} K={k}");
+            if (strict) Hash(readings, obs.Select(x => x ?? double.NegativeInfinity).ToArray());
         }
     }
+    if (!strict) return;
     Require(Convert.ToHexStringLower(fields.GetHashAndReset()) == densitySha,
         $"Historical field mismatch for {side} {scene} at {year}");
     Require(Convert.ToHexStringLower(readings.GetHashAndReset()) == measurementSha,
         $"Historical reading mismatch for {side} {scene} at {year}");
 }
 
-Require(BitConverter.IsLittleEndian, "Historical archive is little-endian.");
-var fixture = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "dense-v1.sha256"));
-Require(Convert.ToHexStringLower(SHA256.HashData(fixture)) ==
-    "7a942e122bc1771c63cef2a9ec505194299fa3e4a59c9fc0a78dc159db2e8b0b", "Changed dense reference");
-foreach (var entry in System.Text.Encoding.UTF8.GetString(fixture).Split('\n', StringSplitOptions.RemoveEmptyEntries))
+static string[] Fixture(string name, string digest)
+{
+    byte[] data = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, name));
+    Require(Convert.ToHexStringLower(SHA256.HashData(data)) == digest, $"Changed reference {name}");
+    return System.Text.Encoding.UTF8.GetString(data).Split('\n', StringSplitOptions.RemoveEmptyEntries);
+}
+
+Require(args is [] or ["--strict-hashes"], "Expected no arguments or --strict-hashes.");
+bool strict = args.Length == 1;
+if (strict) Require(BitConverter.IsLittleEndian, "Historical archive is little-endian.");
+var numeric = new Queue<string>(Fixture("dense-numeric-v1.txt",
+    "7ad87b604c740b0ae24bb4f90a14af7048c095e38b88c6f0064ed742f45f7dad"));
+foreach (var entry in Fixture("dense-v1.sha256",
+    "7a942e122bc1771c63cef2a9ec505194299fa3e4a59c9fc0a78dc159db2e8b0b"))
 {
     var f = entry.Split(' ');
-    CheckHistoricalOutput(int.Parse(f[0]), f[1], int.Parse(f[2]), f[3], f[4]);
+    CheckHistoricalOutput(int.Parse(f[0]), f[1], int.Parse(f[2]), f[3], f[4], numeric, strict);
 }
+Require(numeric.Count == 0, "Unused numeric records.");
+Console.WriteLine("PASS 280 historical numeric fields, 560 readings, exact masks and same-host bit parity");
+Console.WriteLine(strict ? "PASS strict historical field and reading hashes" :
+    "SKIP strict historical hashes (opt in with --strict-hashes)");
 
 // The 256³ address space is only sampled through single planes.
 const int n = 256, pixels = n*n;
@@ -126,4 +162,4 @@ foreach (double bad in new[] {-1, 1.01, double.PositiveInfinity, double.NaN})
     saved[^1] = bad;
     Invalid(() => ReadMeans(saved, n, 1, 700, 0, 1));
 }
-Console.WriteLine("PASS 280 dense fingerprints, 560 projection controls and random access to bounded 256 planes");
+Console.WriteLine("PASS random access to bounded 256 planes and input checks");
