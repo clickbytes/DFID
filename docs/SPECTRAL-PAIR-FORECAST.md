@@ -40,11 +40,26 @@ Keep the reference aligned and suppose the target offset lies anywhere in [−0.
 
 Among these six cases, none reaches 80% worst-case power. At 6400 events and D = 1, the worst alternative has a smaller expected count difference than the worst null. This happens because their right-bin probabilities are 0.5062 and 0.5176, respectively. Within this two-bin model the sets of possible right-bin probabilities overlap, so a uniformly reliable test needs additional calibration information. These bounds apply to a fixed target offset range and the stated background model.
 
+## Calibration target for 80% power
+
+Invert the worst-case power calculation to find the largest tolerable absolute target offset. A threshold exists only if the power at zero offset already reaches 80%. As the offset bound grows, the required count threshold can only increase and the worst-case power can only decrease.
+
+| N per region | Separation D | Largest allowed offset in line SD |
+|---:|---:|---:|
+| 400 | 1 or 2 | Target missed at zero drift |
+| 1600 | 1 or 2 | Target missed at zero drift |
+| 6400 | 1 | 0.0054 |
+| 6400 | 2 | 0.0845 |
+
+To express the result in wavelength units, multiply the tabulated bound by the observed line SD. For Gaussian profiles the SD equals the full width at half maximum divided by approximately 2.355. The bound is on the residual **differential** shift after calibration, under the aligned reference assumption. A bench measurement needs enough precision to test that bound across repeated acquisitions.
+
 ## Reproduce the calculation
 
 The upper tail sums over every possible reference right count. This calculation uses Python, NumPy and SciPy.
 
 ```python
+from bisect import bisect_left
+
 import numpy as np
 from scipy.stats import binom, norm
 
@@ -75,4 +90,20 @@ for n in (400, 1600, 6400):
         worst_alternative = right_probability(separation, .25, -.1)
         print(robust_k, round(100 * tail(robust_k, alternative), 1),
               round(100 * tail(robust_k, worst_alternative), 1))
+
+        if tail(k, alternative) < .8:
+            continue
+        low, high = 0., .1
+        for _ in range(32):
+            bound = (low + high) / 2
+            null_p = right_probability(separation, 0, bound)
+            worst_p = right_probability(separation, .25, -bound)
+            threshold = k + bisect_left(
+                range(k, n + 2), -.05, key=lambda count: -tail(count, null_p)
+            )
+            if tail(threshold, worst_p) >= .8:
+                low = bound
+            else:
+                high = bound
+        print("offset bound", round(low, 6))
 ```
