@@ -6,7 +6,7 @@ namespace DFID.Sim.Simulation;
 public static class ResolutionCases
 {
     // Bin the same field, preserving the emission times of its fine cells.
-    private static double[] Bin(double[] truth, int side)
+    internal static double[] Bin(double[] truth, int side)
     {
         if (side == TruthSide) return truth;
         int width = TruthSide / side;

@@ -1,0 +1,32 @@
+using DFID.Sim.Application;
+
+namespace DFID.Sim.Simulation;
+
+public static class NoiseCases
+{
+    public static IEnumerable<NoiseScore> Generate()
+    {
+        foreach (string scene in VolumeStudy.Scenes)
+        foreach (int seed in NoiseStudy.Seeds)
+        {
+            var truth = VolumeGenerator.Generate(scene, ResolutionStudy.TruthSide, seed, 1000, 0);
+            foreach (int side in ResolutionStudy.Sides)
+            {
+                var coarse = ResolutionCases.Bin(truth, side);
+                foreach (int slabs in new[] {1, 4})
+                {
+                    var exact = VolumeGenerator.Observe(coarse, side, slabs, seed, 0, 0)
+                        .Select(value => value!.Value).ToArray();
+                    foreach (double referenceSd in NoiseStudy.NoiseLevels)
+                    {
+                        var (exposure, sd) = NoiseStudy.Allocation(side, slabs, referenceSd);
+                        var readings = VolumeGenerator.ReadMeans(exact, side, slabs, seed, sd, 0);
+                        var estimate = VolumeInference.Infer(side, slabs, readings, sd);
+                        double rmse = ResolutionStudy.Score(truth, estimate.Mean, side, side, slabs);
+                        yield return new(scene, seed, side, slabs, referenceSd, exposure, sd, rmse);
+                    }
+                }
+            }
+        }
+    }
+}
