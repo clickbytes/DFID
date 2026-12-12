@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Verify the frozen analytical depth-channel design table using the standard library."""
-from math import isclose, sqrt
+from math import hypot, isclose, sqrt
 from pathlib import Path
 from random import Random
+import json
+import subprocess
 import sys
 from statistics import NormalDist
 
@@ -30,6 +32,28 @@ def rows():
                 thresholds.append(threshold)
             yield [str(budget), str(side), f"{exposure:.4f}",
                    *(f"{value:.4f}" for value in thresholds)]
+
+
+def inverse_rows(cli=None):
+    normal = NormalDist()
+    cutoff = normal.inv_cdf(0.95)
+    required_signal = cutoff + normal.inv_cdf(0.8)
+    for contrast in (0.25, 0.5):
+        for mixing in MIXING:
+            target_noise = (1 - mixing) * contrast / (sqrt(2) * required_signal)
+            ratio_squared = (0.02 / target_noise)**2
+            shot_term = 0.75 * ratio_squared
+            exposure = (shot_term + hypot(shot_term, sqrt(ratio_squared))) / 2
+            ray_budget = 4 * (exposure + 0.05)
+            realized_sd = 0.02 * sqrt(0.75 / exposure + 0.25 / exposure**2)
+            if cli:
+                measured = subprocess.check_output(
+                    [cli, "experiment", "allocation", "0.02", "0.05", "0.25", str(ray_budget)])
+                if not isclose(realized_sd, json.loads(measured)["four"]["noise_sd"], rel_tol=1e-12):
+                    raise SystemExit("CLI variance disagrees with inverse budget")
+            assert isclose(normal.cdf((1 - mixing) * contrast / (sqrt(2) * realized_sd) - cutoff), 0.8)
+            yield [str(contrast), str(mixing), *(f"{ray_budget * n**2:.2f}" for n in SIDES)]
+
 
 
 def simulate():
@@ -79,6 +103,12 @@ def main():
     if actual != expected:
         raise SystemExit(f"Depth channel table differs from the calculation. Expected {expected}")
     print("PASS six allocations and 24 prespecified Gaussian power calculations")
+    inverse = [line.strip("| ").split(" | ") for line in DOC.read_text().splitlines()
+               if line.startswith(("| 0.25 | ", "| 0.5 | "))]
+    cli = sys.argv[sys.argv.index("--cli") + 1] if "--cli" in sys.argv else None
+    if inverse != list(inverse_rows(cli)):
+        raise SystemExit("Inverse budget table differs from the calculation.")
+    print("PASS eight minimum field budget cases" + (" against the allocation CLI" if cli else ""))
     if "--simulate" in sys.argv:
         simulate()
 

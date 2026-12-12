@@ -23,6 +23,23 @@ Recompute the table from the checkout root with `python3 tools/check_depth_chann
 
 The table shows why retaining rank alone is an insufficient design criterion. The contrast can be identifiable in the mean operator while the fixed exposure provides little power. The equal-readout assumption also differs from the Poisson and gain model in S04. These values are analytical sensitivities for a hypothetical operator.
 
+## Budget required for a specified contrast
+
+For a target contrast c and mixing a below 1, use desired readout SD s = (1 − a)c / (sqrt(2)(z₀.₉₅ + z₀.₈₀)). Substituting into the noise model gives the quadratic t² − 0.75rt − 0.25r = 0 with r = (0.02/s)². Take its positive root and multiply exposure plus setup by the number of readings, 4n². These field budgets give 80% power for the same prespecified comparison.
+
+| True contrast | Mixing | Budget for 16² | Budget for 32² | Budget for 64² |
+|---:|---:|---:|---:|---:|
+| 0.25 | 0 | 228.79 | 915.17 | 3660.66 |
+| 0.25 | 0.5 | 485.41 | 1941.66 | 7766.62 |
+| 0.25 | 0.75 | 1291.29 | 5165.17 | 20660.68 |
+| 0.25 | 0.9 | 6452.96 | 25811.82 | 103247.30 |
+| 0.5 | 0 | 131.21 | 524.85 | 2099.40 |
+| 0.5 | 0.5 | 228.79 | 915.17 | 3660.66 |
+| 0.5 | 0.75 | 485.41 | 1941.66 | 7766.62 |
+| 0.5 | 0.9 | 1857.71 | 7430.86 | 29723.43 |
+
+At full mixing the required budget is unbounded because mean contrast is zero. For 0.25 contrast at 50% mixing, moving from 16² to 64² multiplies the required field budget by 16. The per-reading precision is held fixed in this inverse calculation. With a built checkout, run `python3 tools/check_depth_channel_design.py --cli ./sim/dfid` to cross-check the derived exposure against the existing CLI.
+
 ## Numerical check of the operator
 
 Run `python3 tools/check_depth_channel_design.py --simulate` to apply the mixing operator to two opposite half-full profiles and simulate the prespecified contrast test. At full mixing both profiles give four exact means of 0.5. At zero mixing both input profiles are preserved.
