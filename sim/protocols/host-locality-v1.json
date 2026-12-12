@@ -1,0 +1,16 @@
+{
+  "schema": "dfid-host-locality/1",
+  "primary": [108, 148, 188, 228],
+  "diagnostics": [128, 256],
+  "slabs": [1, 4],
+  "labels": ["row", "duplicate", "plane", "block"],
+  "block_rows": 8,
+  "input_seed": 83021,
+  "order_seed": 68917,
+  "warmup": 8,
+  "rounds": 41,
+  "bootstrap_seed": 370739,
+  "resamples": 2000,
+  "minimum_reduction": 0.05,
+  "maximum_control_shift": 0.05
+}
