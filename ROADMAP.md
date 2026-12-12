@@ -2,7 +2,7 @@
 
 **Can we find regions of other galaxies that resemble the neighbourhood of the Sun?** To compare them fairly, we need to know which differences come from the regions themselves and which come from the way we observe them.
 
-**We are here — testing the measurement in software.** The console simulator has completed its first three series of synthetic studies. A separate Python calculation has checked four spectral examples. The next milestone is to reproduce those examples in the .NET simulator and map how small a difference the instrument can detect. [Current results](docs/V04-RESULTS.md) · [Count check](docs/NEXT-RESEARCH.md#independent-count-check)
+**We are here — testing the measurement in software.** The console simulator has completed its first three series of synthetic studies. A [Python development replay](docs/COUNT-DEVELOPMENT.md) checked four spectral examples against 128 million synthetic detections. The next milestone is to reproduce the same counts in the .NET simulator before running independent evaluation trials. [Current results](docs/V04-RESULTS.md) · [Count check](docs/NEXT-RESEARCH.md#independent-count-check)
 
 ## What we are looking for
 

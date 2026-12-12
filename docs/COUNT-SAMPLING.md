@@ -4,6 +4,8 @@
 
 Keep the [replication protocol](SPECTRAL-COUNT-PROTOCOL.md) cell order, seed labels, trial counts, thresholds and acceptance limits unchanged. [F051](COUNT-STREAM-AUDIT.md) and [F052](STREAM-BIN-CONTROL.md) disqualify direct adjacent seeds for this study. This addendum fixes an alternative byte layout for development and review. It does not open the evaluation labels. Keep the existing simulator, historical seeds and evidence unchanged.
 
+The [development report](COUNT-DEVELOPMENT.md) includes a binary fixture, per-stream hashes and a scoring check.
+
 ## Stream and event layout
 
 Use zero-based indices throughout. For cell i and aperture j assign development label 150000 + 2i + j. Aperture 0 is target and 1 is reference. A future approved evaluation uses the protocol's reserved labels in the same positions. Treat labels as stream identifiers.

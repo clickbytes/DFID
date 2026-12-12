@@ -24,6 +24,8 @@ Swap the order of two optically thin emitters at fixed apparent fluxes and line 
 
 The [count replication protocol](SPECTRAL-COUNT-PROTOCOL.md) fixes the control cases, evaluation streams and decision rules.
 
+The [development replay](COUNT-DEVELOPMENT.md) provides the byte-level reference for the new sampling path. Its four streams per aperture are separate from the earlier NumPy example below.
+
 STScI Pandeia models pixel effects including correlated noise, saturation and inter-pixel capacitance. Use its list of effects to prioritize additions to the existing DFID detector path. [Pandeia overview](https://outerspace.stsci.edu/spaces/PEN/overview) · [DFID detector](INSTRUMENT.md)
 
 Start with D = 2 and 1600 detections per aperture including 50% background. Use the fixed rejection threshold of 48 for the difference in right counts. Draw independent reference and target counts for 10,000 trials per cell. Compare aligned null, aligned contrast 0.25, target-only +0.1 SD null shift and common +0.1 SD null shift against 4.65%, 76.91%, 15.98% and 4.65%. Recompute unrounded probabilities from the report. Use simultaneous 99% binomial prediction bounds with tail probability 0.01/8 per endpoint across four cells. Investigate outliers before fitting new thresholds. [Exact paired model](SPECTRAL-PAIR-FORECAST.md#model-and-test)
