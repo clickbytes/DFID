@@ -22,3 +22,52 @@ For a count multiplier multiply the Poisson mean by that factor. Use the same fa
 For each policy in each condition inspect all 12 distinct-pair cells and all six ties. Require simultaneous lower bounds of at least 80% correct, upper bounds of at most 5% wrong and upper bounds of at most 5% winners on ties. Use Clopper–Pearson intervals allocating 0.025/(18 × 4 × 30) to each tail for 2,160 probabilities. Report unknown outcomes and all failed settings. Report the first tested duration and the first tested single-path count multiplier satisfying every criterion. A success bracket refers only to the grid. A missed threshold is unresolved unless a bound excludes it. Do not select or refit a policy from this test. The shift cases are a separate transfer stress test and must be reported even if 90 minutes misses the unshifted target.
 
 Freeze protocol and code before generating new draws. Reuse the [draw diagnostics](ADAPTIVE-PILOT.md#acceptance-for-the-fixed-replay) with the first two, middle and last sessions in every cell. Require independent replay of the policy decisions, elapsed costs, tables and intervals. Preserve hashes of complete exposures and traces. Keep opened cases for regression only.
+
+## F074 · The first supported time on this grid
+
+**90 minutes was the first tested duration at which all four schedules cleared the ranking screen in all six difficult settings.** This assumes that the measured blank remains representative. Minimum correct means the smallest of the 12 distinct-pair success rates per policy. Bounds cover all 2,160 rates simultaneously under the frozen model.
+
+| Policy | Minimum correct at 60 min | At 85 min | At 90 min | Lower bound at 90 min | Largest upper bound on a winner on ties at 90 min |
+|---|---:|---:|---:|---:|---:|
+| RatePair | 62.48% | 78.50% | 81.48% | 80.17% | 1.37% |
+| Myopic | 63.31% | 79.13% | 82.01% | 80.72% | 1.67% |
+| MonteCarlo | 62.96% | 78.78% | 81.70% | 80.39% | 1.55% |
+| Lookahead | 63.36% | 79.13% | 82.09% | 80.80% | 1.67% |
+
+At 85 minutes the RatePair upper bound on minimum correct was 79.84%. The other three intervals crossed 80%. All four passed at 90, 95, 100 and 105 minutes. The five-minute grid cannot establish a minimum time. The 90-minute result represents 5,370 live seconds versus 3,570 at one hour. In this count model the same mean counts correspond to about 1.504 times the usable rate on **both** science and blank exposures at one hour.
+
+## F075 · Which counts to increase
+
+At a fixed hour the extra counts were applied to one exposure type at a time. Values below are minimum correct percentages, including unknowns in the denominator.
+
+| Extra usable rate | RatePair | Myopic | MonteCarlo | Lookahead |
+|---|---:|---:|---:|---:|
+| Science ×1.5 | 72.53% | 73.41% | 72.67% | 73.41% |
+| Science ×2 | 78.38% | 78.97% | 78.45% | 79.04% |
+| Science ×3 | 84.72% | 85.18% | 84.39% | 85.19% |
+| Blank ×1.5 | 69.87% | 70.61% | 70.17% | 70.61% |
+| Blank ×2 | 73.16% | 73.90% | 73.52% | 73.89% |
+| Blank ×3 | 77.54% | 78.10% | 77.91% | 78.10% |
+
+Only the tripled science rate cleared all limits for every policy. At triple blank rate even the largest upper bound on minimum correct was below 79.46%. This complements [F072](FEEDBACK-PILOT.md#f072--isolating-the-value-of-the-extra-blank). Spending **one** slot on a blank helped substantially. With that allocation in place, increasing only blank sensitivity still left uncertainty from the science exposure. These conditional multipliers do not price a camera or a change in optics.
+
+## F076 · What if the background changes?
+
+At 90 minutes a +0.05 line SD shift of the science background on A and −0.05 on B dropped minimum correct to 42.44–43.77% across the four policies. Reversing the shifts gave 42.94–44.21%. For the first direction the largest winner rate on ties for Myopic was 8.61% with simultaneous interval 7.71–9.57%. For the reverse direction it was 5.73% with interval 4.99–6.53%. That second interval crosses the 5% threshold. Both directions clearly fail the success requirement.
+
+**Decision.** Test transfer between background and science measurements. Longer exposure reduced counting uncertainty when the assumed transfer held. None of the frozen schedulers corrected the imposed systematic offset. These are separate synthetic conditions. A measured drift distribution, overheads, throughput, read noise and repeatability would be needed before applying the numbers to an instrument.
+
+## Evidence and replay
+
+[Raw tallies](evidence/budget-v1/budget.csv) · [Intervals](evidence/budget-v1/intervals.csv) · [Checksums](evidence/budget-v1/budget.sha256)
+
+The [frozen study](https://github.com/clickbytes/DFID/commit/f9f080dca2a27b43396111a23000f939c248179c) ran on .NET 10.0.16 with SDK 10.0.405, Python 3.13.5, NumPy 2.2.4 and SciPy 1.15.3 on Linux x64. Elapsed host time was 43.89 s for simulation and 12.95 s for audit and intervals. All 5,308,416 sessions and 21,233,664 decisions ran and agreed with the independent audit. Maximum absolute standardised mean and variance errors were 4.0387 and 3.8276. A second check used direct binary offsets and binomial tails for all 2,160 rates. No settings were omitted. These are now regression draws.
+
+The binary file uses phase, cell and session order. Each record stores the 18 cumulative count pairs from [the fixed study](ADAPTIVE-RESULTS.md#precision-and-replay), then the four pairs of plan and result bytes in CSV order. For interval setting j, use cells 9 + 3j through 11 + 3j. From the repository root continue the [planning replay](FEEDBACK-PILOT.md#training-record) in the same shell.
+
+```sh
+dotnet "$app" budget "$work/train/policy.csv" "$work/planning/planning.csv" "$work/budget"
+python3 -B "$lab/budget_audit.py" "$work/budget" "$work/budget-intervals.csv"
+diff docs/evidence/budget-v1/budget.sha256 "$work/budget/SHA256SUMS"
+diff docs/evidence/budget-v1/intervals.csv "$work/budget-intervals.csv"
+```

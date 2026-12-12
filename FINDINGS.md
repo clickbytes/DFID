@@ -129,6 +129,9 @@ The [forecast guide](docs/SPECTRAL-FORECASTS.md) explains which results apply to
 | F071 | Matched feedback | Updating the final action improved worse-order success over committing it early in five of 21 settings with simultaneous bounds. There was no supported advantage over the matched one-step planner. | [Feedback test](docs/FEEDBACK-PILOT.md#f071--what-the-final-observation-changed) |
 | F072 | Exposure control | At 75% and 25% source fractions, replacing one 624 s science slot with a blank improved worse-order success by 11.56–12.04 percentage points at fixed cost. | [Extra blank](docs/FEEDBACK-PILOT.md#f072--isolating-the-value-of-the-extra-blank) |
 | F073 | Schedule ceiling | With 75% and 25% source fractions, the simultaneous upper bounds on any of 19 plans producing a correct result were below 76.86% for all tested distinct pairs under the frozen estimator. | [Schedule limit](docs/FEEDBACK-PILOT.md#f073--a-limit-for-all-19-schedules) |
+| F074 | Duration grid | With exact transfer, 90 minutes was the first tested time when all four policies met the joint criteria at 75% and 25% source fractions. The grid step was five minutes. | [Time sweep](docs/ADAPTIVE-BUDGET.md#f074--the-first-supported-time-on-this-grid) |
+| F075 | Usable count rates | In one simulated hour tripling the science rate passed for all four policies. Tripling only the blank rate left minimum correct below 80%. Rates and transfer were assumed known. | [Rate sweep](docs/ADAPTIVE-BUDGET.md#f075--which-counts-to-increase) |
+| F076 | Transfer failure | At 90 minutes opposite residual shifts of 0.05 line SD in the science backgrounds reduced the minimum correct rates to 42.44–44.21% across directions and policies. | [Stress test](docs/ADAPTIVE-BUDGET.md#f076--what-if-the-background-changes) |
 
 ## Recording and reuse
 
