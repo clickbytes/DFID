@@ -22,6 +22,10 @@ First follow the [console handoff](VIRTUAL-INSTRUMENT-PLAN.md#first-implementati
 
 **Proposed ranking screen.** Use the known zero template and contrast gap of 0.125 from F059. Freeze the rule before examining new trials. Require simultaneous 95% confidence bounds supporting ≥80% correct and ≤5% wrong on each ordering, plus ≤5% chance of naming any winner on ties. Count unknowns as missed decisions when scoring correct choices. Report wrong selections and unknowns separately for every setting. Group shared calibration by session. If the screen passes, test an uncertain reference and [shared feature covariance](FINGERPRINT-EVIDENCE-PLAN.md#sensitivity-to-shared-calibration) before extending to multiple features. The [archive eligibility review](ARCHIVE.md) can proceed independently.
 
+### When to try reinforcement learning
+
+After the fixed schedules, test whether an intermediate observation changes how we should spend the remaining time. The [adaptive observation study](ADAPTIVE-OBSERVATION.md) starts with one allocation after measuring the backgrounds, then gives a scheduler two successive choices. Keep the estimator fixed and compare with the best preselected schedule and a one-step planner at the same elapsed cost. [F062](ADAPTIVE-OBSERVATION.md#a-limit-on-adaptive-schedules) limits what any policy can achieve when the available measurements leave the candidate order ambiguous.
+
 ## 1. Define the quantity being compared
 
 ASAP reports that weighting regions equally changed the sign of a calibration-order difference for eight of 19 PHANGS galaxies. That statistic concerns an abundance proxy. For DFID use a simpler control before interpreting a spectral comparison. [ASAP analysis](https://github.com/clickbytes/ASAP/blob/6d6c13436f10b9c886d2e9b2012d045adb5c9be1/docs/INFORMATION-DISTORTION.md)

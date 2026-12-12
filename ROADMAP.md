@@ -26,6 +26,8 @@ With 10,000 synthetic comparisons per case, shifting only the target spectrum pr
 
 The first step is the next proposed software change. The most useful research question is whether the gain from longer exposures on one path survives imperfect calibration. We can choose a camera and compare computing hardware once we have measured costs and a reliable way to rank candidates.
 
+**Where could reinforcement learning help?** After step 3, give a [simulated scheduler](docs/ADAPTIVE-OBSERVATION.md) two successive choices within the same hour. It might measure the background again, then use that result to decide which region deserves the last exposure. Keep it only if it improves the final comparison over simpler schedules at the same cost.
+
 ## From a simulated sky to an astronomical comparison
 
 | Stage | Question | Evidence needed to move forward | Status |

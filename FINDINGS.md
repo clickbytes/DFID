@@ -112,6 +112,7 @@ The [forecast guide](docs/SPECTRAL-FORECASTS.md) explains which results apply to
 | F059 | Exact ambiguity | In a one-feature comparison, swapping two candidates changes the true winner and preserves the entire left/right count law. A tie can produce that same law. | [Swapped candidates](docs/SPECTRAL-RANK-CONTROL.md#when-the-correct-winner-changes-but-the-data-do-not) |
 | F060 | Analytical control | With known 50% source shares, four bands distinguished the F059 pair with 97.62% correct and 2.38% unknown at 102,400 detections per candidate. | [Outer bands](docs/SPECTRAL-RANK-CONTROL.md#results-with-equal-source-shares) |
 | F061 | Calibration failure | At 75% and 25% source shares, the uncorrected rule chose a winner on 94.78% of ties. Swapping the pair moved success from <0.001% to >99.99%. With exact shares, reallocating 204,800 events raised the worse success rate from 66.77% to 79.00%. | [Unequal shares](docs/SPECTRAL-RANK-CONTROL.md#results-with-unequal-source-shares) |
+| F062 | Adaptive scheduling bound | For the F059 pair and tie, reaching 80% correct on both orders with at most 5% winners on the tie requires a potentially distinguishing measurement in at least 77.5% of sessions. This assumes identical observation laws up to that measurement. | [Policy limit](docs/ADAPTIVE-OBSERVATION.md#a-limit-on-adaptive-schedules) |
 
 ## Recording and reuse
 
