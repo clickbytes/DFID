@@ -1,0 +1,15 @@
+{
+  "schema": "dfid-plane-memory/1",
+  "baseline_commit": "a36377a7a8f01eb36358f293c268123ca10c5f8f",
+  "workload": "planes-v1.json",
+  "workload_sha256": "47464803f9f791a57e5626ed3e68e830affc3c90acff90b2f83bfa1d16c6bd7c",
+  "seeds": [67000, 67001, 67002, 67003, 67004],
+  "even_seed_first": "baseline",
+  "odd_seed_first": "candidate",
+  "launch": "linux-little-endian-release-fresh-process",
+  "peak_bytes": "wait4.ru_maxrss*1024",
+  "equal_bytes": ["scores.json", "validation.json"],
+  "minimum_peak_reduction_percent": 25,
+  "require_all_pairs": true,
+  "timing": "descriptive"
+}
