@@ -1,0 +1,120 @@
+{
+  "schema": "dfid-concept-voxel/0.1",
+  "synthetic": true,
+  "warning": "Illustration only; no real telescope, target, validated reconstruction, or observation.",
+  "id": "demo/region/0042",
+  "frame": "fictional local Cartesian",
+  "epoch": {
+    "observation": "synthetic-t0",
+    "emission": "unknown"
+  },
+  "support": {
+    "size": {
+      "value": 1,
+      "unit": "pc"
+    },
+    "depth": "prior-conditioned; not measured"
+  },
+  "domains": {
+    "G": {
+      "distance": {
+        "value": 100,
+        "unit": "ly",
+        "status": "ESTIMATED",
+        "evidenceClass": "simulated",
+        "uncertainty": {
+          "kind": "illustrative standard deviation",
+          "value": 20,
+          "unit": "ly"
+        },
+        "source": "fictional-prior-01"
+      }
+    },
+    "C": {
+      "emissionEpoch": {
+        "value": null,
+        "status": "UNKNOWN"
+      }
+    },
+    "Q": {
+      "quantumState": {
+        "value": null,
+        "status": "UNKNOWN"
+      }
+    },
+    "P": {
+      "radialVelocity": {
+        "value": 12,
+        "unit": "km/s",
+        "status": "ESTIMATED",
+        "evidenceClass": "simulated",
+        "uncertainty": {
+          "value": 4,
+          "unit": "km/s"
+        },
+        "source": "fictional-spectrum-01"
+      }
+    },
+    "M": {
+      "species": {
+        "value": [
+          "H I"
+        ],
+        "status": "ESTIMATED",
+        "evidenceClass": "simulated",
+        "source": "fictional-spectrum-01"
+      },
+      "isotopeAbundance": {
+        "value": null,
+        "status": "UNKNOWN"
+      }
+    },
+    "I": {
+      "magneticField": {
+        "value": null,
+        "status": "UNKNOWN"
+      }
+    },
+    "T": {
+      "temperature": {
+        "value": 100,
+        "unit": "K",
+        "status": "ESTIMATED",
+        "evidenceClass": "simulated",
+        "uncertainty": {
+          "value": 40,
+          "unit": "K"
+        },
+        "source": "fictional-prior-01"
+      },
+      "pressure": {
+        "value": null,
+        "status": "UNKNOWN"
+      }
+    },
+    "K": {
+      "history": {
+        "value": null,
+        "status": "UNKNOWN"
+      }
+    },
+    "F": {
+      "level": 2,
+      "parent": "demo/region/0010",
+      "effectiveResolution": {
+        "value": null,
+        "status": "UNKNOWN"
+      }
+    }
+  },
+  "provenance": {
+    "rawObservationIds": [],
+    "syntheticInputs": [
+      "fictional-prior-01",
+      "fictional-spectrum-01"
+    ],
+    "method": "illustrative schema only",
+    "covariance": null
+  },
+  "physicalHistoryForecast": null
+}

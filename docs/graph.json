@@ -1,0 +1,95 @@
+{
+  "schema": "dfid-concept-dag/1",
+  "scope": "presentation only",
+  "nodes": [
+    {
+      "id": "P00",
+      "requires": [],
+      "status": "documented"
+    },
+    {
+      "id": "P01",
+      "requires": [
+        "P00"
+      ],
+      "status": "design-only"
+    },
+    {
+      "id": "P02",
+      "requires": [
+        "P00"
+      ],
+      "status": "design-only"
+    },
+    {
+      "id": "P03",
+      "requires": [
+        "P01",
+        "P02"
+      ],
+      "status": "optional-unexecuted"
+    },
+    {
+      "id": "P04",
+      "requires": [
+        "P01"
+      ],
+      "status": "optional-unexecuted"
+    },
+    {
+      "id": "P05",
+      "requires": [
+        "P03",
+        "P04"
+      ],
+      "status": "optional-unexecuted"
+    },
+    {
+      "id": "P06",
+      "requires": [
+        "P05"
+      ],
+      "status": "optional-unexecuted"
+    },
+    {
+      "id": "P07",
+      "requires": [
+        "P06"
+      ],
+      "status": "optional-unexecuted"
+    },
+    {
+      "id": "P08",
+      "requires": [
+        "P06"
+      ],
+      "status": "optional-unexecuted"
+    },
+    {
+      "id": "P09",
+      "requires": [
+        "P04"
+      ],
+      "status": "optional-unexecuted"
+    },
+    {
+      "id": "P10",
+      "requires": [
+        "P05"
+      ],
+      "status": "optional-unexecuted"
+    },
+    {
+      "id": "P11",
+      "requires": [
+        "P07",
+        "P10"
+      ],
+      "status": "optional-unexecuted",
+      "optionalInputs": [
+        "P08",
+        "P09"
+      ]
+    }
+  ]
+}
