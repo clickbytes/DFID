@@ -25,3 +25,4 @@ dotnet run --project tests/Budget -c Release
 dotnet run --project tests/Depth -c Release
 dotnet run --project tests/Sparse -c Release
 python3 tests/volume_tiling.py evidence/tiling-v1/sweep.json
+python3 -B tests/depth_budget.py evidence/depth-budget-v1

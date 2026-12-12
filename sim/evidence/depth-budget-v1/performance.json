@@ -1,0 +1,1 @@
+{"loop_ms":5870.1606,"baseline_ms":824.1818,"sparse_ms":2691.2778,"peak_bytes":71999488,"scope":"host loop includes hashing, JIT, progress and GC, excludes review and export. Peak through review. Fixed estimator order."}
