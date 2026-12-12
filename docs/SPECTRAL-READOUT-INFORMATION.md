@@ -126,3 +126,39 @@ Append this block inside the first reproduction loop after evaluating the contin
         print(separation, calibration, f"{best:.1%}",
               f"{information(best) / contrast:.1%}")
 ```
+
+## When more channels incur more read noise
+
+Consider D = 2 and a single exposure that yields N expected electrons from source and background combined. Each wavelength channel has one independent read with RMS noise r electrons. At the balanced reference, use a local Gaussian approximation with variance fixed at Npᵢ + r² in channel i, where pᵢ is its photon fraction. The mean derivative is N times the corresponding probability derivative. Weight the derivatives by the inverse square root of that variance and project out shift as above.
+
+| Expected electrons N | Read RMS r | 4 channels | 8 channels | 16 channels | 32 channels |
+|---:|---:|---:|---:|---:|---:|
+| 400 | 0 | 80.6% | 81.0% | 94.6% | 98.5% |
+| 400 | 3 | 74.1% | 69.4% | 71.7% | 61.1% |
+| 400 | 6 | 59.6% | 49.6% | 43.2% | 29.9% |
+| 6400 | 3 | 80.2% | 80.2% | 92.6% | 94.4% |
+| 6400 | 6 | 78.9% | 77.7% | 87.3% | 84.6% |
+
+All values are relative to the continuous, zero-read-noise reference with fitted shift and the same expected counts. At 400 expected electrons and r = 3, four independently read channels retain more information than either 16 or 32 at these edges. At 6400 expected electrons the best option among the tested channels moves to 32. The comparison holds throughput fixed and uses the same line profile in each arm. At low counts the Gaussian calculation is an approximation to the Poisson plus electronic noise likelihood.
+
+This is a change in **physical read count**. Combining 32 downstream digital samples into four groups already incurs the read noise of all 32 samples. With a fixed acquired data set and known covariance, coarsening cannot add information to an optimal analysis. Test both a native or pre-read binning mode, if supported, and software aggregation of the same raw frames. Measure the actual variance per channel, including shared electronics. For L reads with independent electronics, replace r² with Lr² for the summed exposure.
+
+Append this block after the prior reproduction sections.
+
+```python
+for electrons, read_rms in ((400, 0), (400, 3), (400, 6), (6400, 3), (6400, 6)):
+    ratios = []
+    for channels in (4, 8, 16, 32):
+        edges = np.r_[-np.inf, np.linspace(-4, 4, channels + 1)[1:-1], np.inf]
+        left, right = norm.cdf(edges + 1), norm.cdf(edges - 1)
+        mass = np.diff((left + right) / 4 + norm.cdf(edges / 2) / 2)
+        weight = electrons / np.sqrt(electrons * mass + read_rms**2)
+        contrast_score = weight * np.diff((right - left) / 4)
+        shift_score = weight * np.diff(-(norm.pdf(edges + 1) + norm.pdf(edges - 1)) / 4)
+        projection = contrast_score - shift_score * (
+            (contrast_score @ shift_score) / (shift_score @ shift_score)
+        )
+        continuous_profile_at_two = 0.044056691419706084
+        ratios.append(f"{(projection @ projection) / (electrons * continuous_profile_at_two):.1%}")
+    print(electrons, read_rms, *ratios)
+```
