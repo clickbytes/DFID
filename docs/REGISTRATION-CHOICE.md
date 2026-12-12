@@ -80,6 +80,8 @@ for tau in (0,.01,.025):
     print("break-even",m[j]/(four-n[j]),m[j],n[j])
 ```
 
+The [read-noise check](REGISTRATION-READOUT.md) extends the following calculation to different physical channel counts.
+
 ## Sensitivity to the analysis and the channel edges
 
 **F056 · Exploratory refinement.** The F055 four-bin bound used the absolute deviation from the nominal line response K. The derivative calculation in [F048](FOUR-BIN-SCORE.md#score-construction) gives more information. All allowed positive line locations produce scores in [K−B,K]. The response can only decrease from K. By reflection the opposite line lies in [−K,−K+B].
