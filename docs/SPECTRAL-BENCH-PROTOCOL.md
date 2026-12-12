@@ -152,3 +152,27 @@ For a hypothetical detector-fixed background term b(t) = b₀ + b₁t + b₂t²,
 The fixed-exposure forecast gives a 192 s advantage for the higher-resolution arm in one ideal counting example. With two routing transitions in an ABBA block, this permits up to 96 s per transition if there is no incremental overhead from the extra reads or reference exposures. More reads also add electronic noise, so use the measured covariance and full elapsed time in the actual comparison. Swapping cancels the shared detector-fixed contribution under the stated assumptions. It leaves background counting noise and any unresolved residual curvature.
 
 Use balanced mixtures to test false alarms in fixed routing and exchanged routing. Keep the two modes at matched total live time for the measurement diagnosis, and matched elapsed time for the operational comparison. Record the signed residual across held-out blocks. Compare it with the [background transfer budget](SPECTRAL-PAIR-FORECAST.md#background-transfer-tolerance) only for the matching count, noise and throughput assumptions.
+
+## Precision budget for differential gain calibration
+
+Illuminate both detector positions with the same stable spectrum and measure right and left bin counts. An estimator for differential antisymmetric gain error is half the difference between the two log right-to-left ratios. Near matched gains and equal illumination, with N accumulated independent photoelectrons in each of the four position-bin measurements, the delta method gives variance approximately 1/N. The factor of one half in the estimator combines four terms, each with variance 1/N.
+
+| Target 95% measurement half-width | Photoelectrons per position-bin | Frames at 20,000 e⁻ per position-bin | Frames at 5000 e⁻ per position-bin |
+|---:|---:|---:|---:|
+| 0.075% | 6,829,261 | 342 | 1366 |
+| 0.20% | 960,365 | 49 | 193 |
+| 0.50% | 153,659 | 8 | 31 |
+
+The first row matches the illustrative [differential response budget](SPECTRAL-PAIR-FORECAST.md#differential-detector-response-can-imitate-line-contrast). The counts are ideal shot-noise estimates for a single operating point. Each frame in the table contributes data to all four position-bin measurements. For n frames with expected count μ per bin per frame and independent bin read RMS r, the variance is approximately (μ+r²)/(nμ²). Use the covariance of the four log counts if illumination, electronics or extraction induce shared errors.
+
+Include exposures at the intended signal level. Test calibration transfer using held-out levels and sessions. Report the measured bias and its interval separately from the precision implied by repeated frames. A confidence half-width equal to the full systematic budget leaves little room for a measured nonzero bias. Combine residual gain and background budgets before predicting the comparison outcome.
+
+```python
+from math import ceil
+from statistics import NormalDist
+
+z = NormalDist().inv_cdf(.975)
+for tolerance in (.00075, .002, .005):
+    count = (z / tolerance)**2
+    print(ceil(count), ceil(count / 20_000), ceil(count / 5_000))
+```
