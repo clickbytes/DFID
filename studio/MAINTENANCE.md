@@ -98,3 +98,11 @@ The exporter stops on record errors. A successful export replaces [snapshot.js](
 - Switch memory variants. Check the A1 failure and M07 capacity fallback. Follow the science links for S03, C6 and S06.
 - Verify that a changed digest raises a review flag and a damaged result is withheld. Use an isolated copy or mocked responses for fault injection.
 - Check keyboard navigation, narrow layouts and the rendered Markdown. For LAN use, confirm the viewer and live endpoint from a second device.
+
+## Stage I verification record
+
+On 12 December 2026 the [published viewer](https://github.com/clickbytes/DFID/commit/e9b332aff19be48d2b4ac71483ac7252dba2fd27) passed the [repository checks](https://github.com/clickbytes/DFID/actions/runs/49006877795). The offline snapshot refresh changed two document digests. All metrics and the failed A1 screen were preserved.
+
+- The local HTTP check compared all 67 registered file routes with the checkout and all 11 records at `/evidence.json` with the offline snapshot. A damaged archive in an isolated copy caused the affected chart data to be withheld.
+- Chromium with software WebGL displayed the offline file and the loopback server. The review covered both memory variants, component isolation and reassembly, all three C3 grids, the coverage view at 390 pixels, the graph and design review.
+- A second device on a LAN was outside this check. The [coverage counts](COVERAGE.md#stage-i-coverage) describe the viewer. They provide no measurement of physical hardware.
