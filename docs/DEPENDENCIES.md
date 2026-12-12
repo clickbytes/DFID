@@ -46,3 +46,5 @@ git submodule status
 | `references/NOVA-X` | [f2c50b3f](https://github.com/clickbytes/NOVA-X/tree/f2c50b3fffe6aeeb2ae7e6bfbdfccd20eefacfac) | `research/pca/README.md`, `research/pca/ACTIVE_MEMORY.md`, `research/pca/architect/README.md` | M05 and M07 operation accounting, locality and negative controls |
 
 Both checkout roots declare CC0 1.0. Review asset-specific provenance before any import. Use these as read-only context. The gitlinks pin the source revisions. Do not follow remote HEAD automatically. Review changes in evidence, licenses and interfaces before updating a pin. No upstream executable, data or nested submodule is required by the CLI or tests.
+
+The [volume pilot catalogue](UPSTREAM-CONTRACTS.md) covers the additional optional gitlinks, exact readings and adapter boundaries.

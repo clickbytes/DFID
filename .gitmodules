@@ -4,3 +4,31 @@
 [submodule "references/GERG"]
 	path = references/GERG
 	url = https://github.com/clickbytes/GERG.git
+[submodule "references/FRACTALS"]
+	path = references/FRACTALS
+	url = https://github.com/clickbytes/FRACTALS.git
+	shallow = true
+[submodule "references/MATTER"]
+	path = references/MATTER
+	url = https://github.com/clickbytes/MATTER.git
+	shallow = true
+[submodule "references/BABE"]
+	path = references/BABE
+	url = https://github.com/clickbytes/BABE.git
+	shallow = true
+[submodule "references/TRUTH"]
+	path = references/TRUTH
+	url = https://github.com/clickbytes/TRUTH.git
+	shallow = true
+[submodule "references/ASAP"]
+	path = references/ASAP
+	url = https://github.com/clickbytes/ASAP.git
+	shallow = true
+[submodule "references/PRISM"]
+	path = references/PRISM
+	url = https://github.com/clickbytes/PRISM.git
+	shallow = true
+[submodule "references/MOSAIC"]
+	path = references/MOSAIC
+	url = https://github.com/clickbytes/MOSAIC.git
+	shallow = true

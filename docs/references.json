@@ -1,0 +1,56 @@
+{
+  "ASAP": {
+    "blob": "a6ee80d418c562a1a803d1198e90363675c57164",
+    "commit": "6d6c13436f10b9c886d2e9b2012d045adb5c9be1",
+    "license": null,
+    "path": "docs/INFORMATION-DISTORTION.md"
+  },
+  "BABE": {
+    "blob": "4921cd448f8e6d9de872fc95398e3975e6e11c68",
+    "commit": "c7fbd185ea1dc4324cb06d5c03e0fba32f8f488a",
+    "license": "CC0-1.0",
+    "path": "engine/contract.py"
+  },
+  "FRACTALS": {
+    "blob": "8f9675b4716c6289066ea1f0cdb034146aec98b7",
+    "commit": "f59bb59a7b71c535f92929d85f6b4ef9fb8d7293",
+    "license": null,
+    "path": "docs/STATE_8D.md"
+  },
+  "GERG": {
+    "blob": "38b69d9112086ecd7e9da2e1a184ab28e1d6607a",
+    "commit": "fb958865da5adeff6cd497fa44f8e31014bd3939",
+    "license": "CC0-1.0",
+    "path": "claims/C-0003.md"
+  },
+  "MATTER": {
+    "blob": "8f985df60b720518b39b9e47a9618c730922671f",
+    "commit": "4c7fbd0b5ddc7f50d860aff07a456f9bc0b302e7",
+    "license": "CC0-1.0",
+    "path": "README.md"
+  },
+  "MOSAIC": {
+    "blob": "b975bcc074684498209641e8728eea6ff77227db",
+    "commit": "f60a9ca472b1fc8933517e81327eaaad5b92ad79",
+    "license": "CC0-1.0",
+    "path": "README.md"
+  },
+  "NOVA-X": {
+    "blob": "a75c071e8ad3407191eca06336abc348f829e3ab",
+    "commit": "f2c50b3fffe6aeeb2ae7e6bfbdfccd20eefacfac",
+    "license": "CC0-1.0",
+    "path": "research/pca/ACTIVE_MEMORY.md"
+  },
+  "PRISM": {
+    "blob": "a975f7de50422a6466a25e9b48373bd827bd79ea",
+    "commit": "0e1f9429df6359a77e59238c7598cd3512f067af",
+    "license": null,
+    "path": "docs/MATHEMATICS.md"
+  },
+  "TRUTH": {
+    "blob": "9ee6f76a757f479fcad321a2ffc2c78ef54ecf9d",
+    "commit": "fd136de73c56f5c652c0d8c9f3189bf4a91003b5",
+    "license": null,
+    "path": "docs/HARDWARE.md"
+  }
+}
