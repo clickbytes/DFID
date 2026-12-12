@@ -59,3 +59,37 @@ for separation, rate in ((1, 10), (2, 2)):
     starts = np.flatnonzero(sliding_window_view(values, 61).min(axis=1) >= .80)
     print(separation, first + 1, values[first-1:first+1], starts[0] + 31)
 ```
+
+## When the two apertures have unequal rates
+
+Keep the same combined expected rate and change the target share f of that rate. Preserve the 50% source fraction in each aperture. These are two distinct fractions. For a known aligned reference, the pooled bin probability becomes q = 0.5 + f(p−0.5). The original threshold assumes f = 0.5. Compare this with an oracle threshold using the actual expected share, at the exact live durations of 1358 and 1167 seconds from the previous calculation.
+
+| D | Target share | Original false alarms | Original power | Oracle false alarms | Oracle power |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 40% | 3.62% | 57.86% | 4.94% | 63.43% |
+| 1 | 50% | 4.94% | 80.01% | 4.94% | 80.01% |
+| 1 | 60% | 6.60% | 93.13% | 4.94% | 91.00% |
+| 2 | 40% | 4.45% | 61.81% | 4.85% | 63.37% |
+| 2 | 50% | 4.85% | 80.02% | 4.85% | 80.02% |
+| 2 | 60% | 5.28% | 91.69% | 4.85% | 91.04% |
+
+In the brighter-target cases, applying the equal-rate threshold breaks the 5% bound. When the target is fainter, even exact knowledge of the expected share leaves power below 64%. Record separate counts per aperture and check the range of rate ratios in the pilot. An estimate of f made from the same counts is statistically dependent on the observation and needs its own calibration.
+
+Append this block to the previous Python example at top level. It holds the combined Poisson mean fixed within each arm and integrates over the total count.
+
+```python
+for separation, rate, live in ((1, 10, 1358), (2, 2, 1167)):
+    mean = 2 * rate * live
+    totals = np.arange(int(poisson.ppf(1e-13, mean)), int(poisson.isf(1e-13, mean)) + 1)
+    weights = poisson.pmf(totals, mean)
+    null_half = pooled_probability(0, .025)
+    alt_half = pooled_probability(.25, -.025)
+    original = binom.isf(.05, totals, null_half)
+    for share in (.4, .5, .6):
+        null = .5 + 2 * share * (null_half - .5)
+        alternative = .5 + 2 * share * (alt_half - .5)
+        oracle = binom.isf(.05, totals, null)
+        rates = [weights @ binom.sf(cut, totals, p)
+                 for cut in (original, oracle) for p in (null, alternative)]
+        print(separation, share, *(f"{value:.2%}" for value in rates))
+```

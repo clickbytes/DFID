@@ -65,6 +65,7 @@ These entries backfill the earlier studies. The [concept revision](docs/REVISION
 | F031 | Timing sensitivity | With ±30 s variation and a shared integration window, knowing actual live time reduced the earliest feasible schedule by 71 s at D = 1 and 45 s at D = 2. This assumes fixed rates and count-independent timing. | [Duration study](docs/SPECTRAL-PAIR-FORECAST.md#value-of-measuring-actual-exposure-duration) |
 | F032 | Timing sensitivity | Within ±30 s schedule variation and ±5 s timing error, the earliest feasible schedules were 1400 and 1205 s. A bounded clock error still saved 56 and 30 s respectively against one fixed threshold. | [Clock error](docs/SPECTRAL-PAIR-FORECAST.md#finite-precision-of-exposure-metadata) |
 | F033 | Conditional count model | With equal Poisson aperture rates and ±30 s variation, a threshold indexed by total detections saved 68 s and 38 s compared with one fixed threshold. | [Count-conditioned test](docs/COUNT-CONDITIONED-EXPOSURE.md) |
+| F034 | Rate sensitivity | With 60% of the combined rate in the target aperture, equal-rate thresholds gave 6.60% and 5.28% false alarms. At 40% even known rates left power below 64% at the same live durations. | [Unequal rates](docs/COUNT-CONDITIONED-EXPOSURE.md#when-the-two-apertures-have-unequal-rates) |
 
 ## Recording and reuse
 
