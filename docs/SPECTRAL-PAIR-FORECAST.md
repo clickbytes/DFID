@@ -237,3 +237,36 @@ for separation, source, background in settings:
     first = np.flatnonzero(power >= .8)[0]
     print(separation, source, background, seconds[first])
 ```
+
+## Differential background and blank subtraction
+
+Retain S = B = 1 e⁻/s per aperture, D = 2 and a residual wavelength drift bound of 0.025 line SD. Let ν be the target-minus-reference difference between the two background bins, in electrons per second. It adds Tν to the expected count difference. When the total rates are unchanged, the two Skellam means change by ±Tν/2.
+
+At the nominal operating point of 1160 s and threshold 127, a positive residual ν of 0.02 e⁻/s increases the worst-case null rejection probability from 5.00% to 9.50%. For example, a small positive shift of background counts toward the right target bin can produce this difference while preserving the total background.
+
+An independent blank measurement of each aperture, matched in exposure time to science, cancels the mean background difference if the background is stable. Subtract the blank count difference from the science count difference. The Skellam means each gain BT. With the new threshold the minimum tested live time for 80% worst-case power is 1738 s for science and 1738 s for the blank. This is 3476 s if acquired sequentially. A simultaneous blank can help if it samples the same background response. That equivalence should be tested using dark and blank apertures across detector positions. Blank subtraction removes the mean contribution and adds counting uncertainty.
+
+Append the following code to the fixed-exposure reproduction. The extra variance term assumes independent, equal-exposure blank readings in both apertures. The asymmetric example leaves the blank absent.
+
+```python
+seconds = np.arange(1, 3001)
+
+def comparison(contrast, offset, blank_rate=0., residual_background=0.):
+    source_right = (
+        (1 + contrast) * norm.cdf(1 + offset)
+        + (1 - contrast) * norm.cdf(-1 + offset)
+    ) / 2
+    delta = source_right - .5 + residual_background / 2
+    return skellam((2 + blank_rate + delta) * seconds,
+                   (2 + blank_rate - delta) * seconds)
+
+for blank in (0., 1.):
+    null = comparison(0, .025, blank)
+    threshold = null.isf(.05) + 1
+    power = comparison(.25, -.025, blank).sf(threshold - 1)
+    first = np.flatnonzero(power >= .8)[0]
+    print(blank, seconds[first], int(threshold[first]), f"{power[first]:.2%}")
+    if blank == 0:
+        shifted = comparison(0, .025, residual_background=.02)
+        print(f"{shifted.sf(threshold - 1)[first]:.2%}")
+```
