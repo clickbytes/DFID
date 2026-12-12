@@ -1,0 +1,9 @@
+{
+  "schema": "dfid-m06/1",
+  "training": [16, 32, 64, 128],
+  "holdout": [48, 96],
+  "warmup": 12,
+  "repetitions": 41,
+  "max_median_absolute_percentage_error": 20,
+  "seed": 42
+}
