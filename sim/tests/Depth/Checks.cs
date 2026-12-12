@@ -66,3 +66,4 @@ Reject(() => Study(Change(r => r with { Sparse = r.Sparse with { VoxelRmse = dou
 Reject(() => Study(Change(r => r with { Sparse = r.Sparse with { Low = new(0,1,0) } })));
 Reject(() => Study([rows[0] with { ObservationSha256 = new string('b',64) }, ..rows[1..]]));
 Console.WriteLine("PASS depth scoring, paired invariance, malformed cells, decision failures and empty strata");
+PlaneChecks.Run();
