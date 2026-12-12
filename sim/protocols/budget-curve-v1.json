@@ -1,0 +1,17 @@
+{
+  "schema": "dfid-budget-curve/1",
+  "side": 32,
+  "scenes": ["uniform", "gaussian-cloud", "filaments", "overlapping-clouds", "moving-cloud", "multi-component"],
+  "first_seed": 74000,
+  "count": 40,
+  "distance_ly": 1000,
+  "reception_year": 0,
+  "reference_sd": 0.05,
+  "setup": 0.05,
+  "read_fraction": 0.25,
+  "column_budget": 1,
+  "four_budgets": [1, 1.25, 1.5, 1.5818181818181818, 2, 2.5, 3, 3.5, 4],
+  "bootstrap_seed": 74999,
+  "resamples": 4000,
+  "family_quantile": 0.95
+}
