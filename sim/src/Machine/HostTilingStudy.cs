@@ -95,7 +95,7 @@ public static class HostTilingStudy
         }
         var arms = labels.Select((label, i) => new HostArm(label, widths[i],
             Samples.From(samples.Select(s => s.Ticks[i] * 1e9 / Stopwatch.Frequency).ToArray()).Median,
-            i == 0 ? null : Contrast(samples, i, p))).ToArray();
+            i == 0 ? null : PairedTiming.Contrast(samples, i, p.BootstrapSeed, p.Resamples))).ToArray();
         var fit = arms[1].Reduction!;
         string role = n == p.Control ? "control" : p.Primary.Contains(n) ? "primary" : "diagnostic";
         bool? passed = role switch
@@ -106,13 +106,16 @@ public static class HostTilingStudy
         };
         return new(n, k, role, kernel.OutputSha256(), samples, arms, passed);
     }
+}
 
-    private static HostContrast Contrast(HostTimingRound[] samples, int label, HostTilingProtocol p)
+internal static class PairedTiming
+{
+    internal static HostContrast Contrast(HostTimingRound[] samples, int label, int seed, int count)
     {
         var gains = samples.Select(s => 1d - (double)s.Ticks[label]/s.Ticks[0]).ToArray();
-        var rng = new Random(p.BootstrapSeed);
+        var rng = new Random(seed);
         var resampled = new double[gains.Length];
-        var medians = new double[p.Resamples];
+        var medians = new double[count];
         for (int i = 0; i < medians.Length; i++)
         {
             for (int j = 0; j < resampled.Length; j++) resampled[j] = gains[rng.Next(gains.Length)];
