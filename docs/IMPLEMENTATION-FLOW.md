@@ -1,5 +1,7 @@
 # DFID.Sim implementation and research flow
 
+See [the v0.2 study](SPRINT-V02.md) for the A1–A5 execution flow, archived controls and next experiments.
+
 **Current checkpoint.** I01–I09 now have a runnable path through the [local report](../sim/evidence/2026-12-12/REPORT.md). The decision is to withhold hardware ranking. The diagrams describe dependencies for a fresh implementation or replication. Start by reproducing the current report before changing a model.
 
 This is a work plan for the [console simulator](../sim/README.md). I identifies a software delivery, S a science experiment and M a machine experiment. The [research programme](RESEARCH-PROGRAMME.md) defines the protocols. The [concept gates](GRAPH-PLAN.md) remain separate. A running command establishes software behavior only.

@@ -8,7 +8,7 @@ DFID is a conceptual computational observatory that combines calibrated astronom
 
 **Concept v0.2 · 2026-12-12 · No DFID observatory has been built; no validated remote-present prediction system or new physical law is asserted.**
 
-The [console simulator](sim/README.md) includes a reproducible synthetic study and a [reviewed feasibility report](sim/evidence/2026-12-12/REPORT.md). Its CPU measurements cover a single projection kernel. The evidence supports neither an architecture ranking nor a forecast about a real distant environment.
+The [console simulator](sim/README.md) includes a [feasibility report](sim/evidence/2026-12-12/REPORT.md) and a [3D study of depth, precision and machine costs](docs/SPRINT-V02.md). Matching total measurement precision reversed the benefit of four ideal depth readings in a synthetic control. Hardware ranking and astronomical transfer remain open.
 
 ![DFID system: old light, calibrated observation, multidimensional reconstruction, evolution and environmental comparison](assets/07-dfid-hero.svg)
 

@@ -1,5 +1,7 @@
 # DFID.Sim research programme
 
+See [the v0.2 study](SPRINT-V02.md) for the A1–A5 execution flow, archived controls and next experiments.
+
 Follow the [implementation and research flow](IMPLEMENTATION-FLOW.md) for delivery order, prerequisites and stop decisions.
 
 **Decision to support.** Which observations improve comparisons of galactic environments, how far can their evolution be inferred, and what machine resources would those inferences need at a fixed quality? A useful outcome may be an unidentifiable variable, an inconclusive ranking or a rejected hardware design.

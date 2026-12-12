@@ -2,6 +2,21 @@
 
 Read [AGENTS.md](AGENTS.md) to continue development and the [research programme](../docs/RESEARCH-PROGRAMME.md) for experimental decisions. This module is part of the [DFID checkout](../README.md). It shares the parent examples and research documents.
 
+## 3D experiments
+
+Use Linux, .NET 10 SDK, Python 3.10+ and GNU command-line tools. Run from the repository root with fresh output paths.
+
+```sh
+./sim/verify.sh
+./sim/dfid experiment --help
+./sim/dfid experiment run --universe gaussian-cloud --grid 64 --distance 1000ly \
+  --noise 0.05 --machine cpu-reference --repetitions 10 --seed 42 --output sim/runs/demo
+cat sim/runs/demo/REPORT.md
+./sim/volume.sh runs/replication
+```
+
+Read [the study and decision](../docs/SPRINT-V02.md) before interpreting the profiles. The CLI saves ground truth for evaluation. Pass only observations.json to `experiment infer`. In uncertainty.json the rank and nullity arrays use row-major (y,x) ray order. Intervals use (slab,y,x) order. Null readings contribute no constraints. The report gives posterior coverage as a fraction.
+
 ## Integrated study
 
 From the repository root on Linux with .NET 10 SDK, Python 3, gzip and GNU core utilities, choose fresh directories.

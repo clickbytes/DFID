@@ -4,12 +4,14 @@ Work from the sim directory of the DFID checkout. The user authorized this CLI r
 
 ## Resume here
 
+Start with [the A1–A5 results](../docs/SPRINT-V02.md). Run `./volume.sh runs/replication` after verification. Both volume studies and A1 holdouts are open. Preserve the negative matched-precision and CPU results. VolumeGenerator owns the synthetic fields, VolumeReadings is the blind input, VolumeInference estimates slab means, and VolumeAudit scores them. ExperimentCommands connects these operations to the console.
+
 Read the [implementation and research flow](../docs/IMPLEMENTATION-FLOW.md) and [reviewed evidence](evidence/2026-12-12/REPORT.md). The first implementation pass reaches I09 with an abstention on hardware ranking.
 
 1. Run `./verify.sh`, then `./research.sh replay runs/review` with a fresh directory. Check `(cd runs/review && sha256sum --quiet -c SHA256SUMS)`. Review all decisions, not just exit codes.
 2. Use `./research.sh development runs/dev` for changes. Preserve historical evidence. The S03 and M06 holdouts have been opened. Any new fitted model requires a new frozen protocol and untouched evaluation set. CI reuses the recorded M06 samples.
 3. For scientific work, maintain the S04 v2 independent-stream regression. The v1 mask was biased. Expose only one chosen ablation to blind inference. S05 and S06 are evaluation contracts for approved inputs. S07 requires independent data permission, tracer and calibration review. Follow [ARCHIVE.md](../docs/ARCHIVE.md).
-4. For machine work, test the large training residuals at sides 16 and 128 using a separate stride and cache experiment. Specify a new decision rule and holdouts before collecting measurements. The concurrent profiles, storage and placement costs remain uncalibrated. No ranking is supported.
+4. For machine work, review [A1](../docs/MEMORY.md) before trying padded strides or smaller placement tiles. Specify a new decision rule and holdouts before collecting measurements. The concurrent profiles, storage and placement costs remain uncalibrated. No ranking is supported.
 5. For each change, define acceptance and failure tests, review the diff, run the full suite, record the command, version, assumptions and unresolved issues. Merge locally on main after review. Keep documentation, replay evidence and physical claims distinct.
 
 ## Code navigation
