@@ -33,6 +33,7 @@ try
     var observe = new Observe(new SheetProjector());
     switch (args)
     {
+        case ["memory", ..]: MemoryCommands.Run(args); break;
         case ["machine", ..]: MachineCommands.Run(args); break;
         case ["--help"]: Console.WriteLine(usage); break;
         case ["cpu-stream", var inputStream, var plan, var result]: StreamCommand.Run(inputStream, plan, [], result); break;

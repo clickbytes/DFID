@@ -1,0 +1,14 @@
+{
+  "schema": "dfid-cache/1",
+  "line_bytes": 64,
+  "l1": {"sets": 64, "ways": 8, "ns": 1},
+  "l2": {"sets": 1024, "ways": 8, "ns": 4},
+  "l3": {"sets": 8192, "ways": 16, "ns": 12},
+  "banks": 8,
+  "bank_row_bytes": 8192,
+  "ram_ns": 75,
+  "conflict_ns": 30,
+  "numa_nodes": 1,
+  "remote_ns": 0,
+  "sync_ns": 0
+}
