@@ -123,6 +123,9 @@ The [forecast guide](docs/SPECTRAL-FORECASTS.md) explains which results apply to
 | F065 | Symmetry failure | With opposite background offsets, assuming symmetry declared winners on 53.15% of true ties against 1.27% with measured blank subtraction in one unequal-share setting. | [Paired calibration](docs/ADAPTIVE-RESULTS.md#f065--the-cost-of-assuming-symmetry) |
 | F066 | Schedule equivalence | On 110,592 selection sessions the learned split matched the rate rule. Reversing the order of the same extra exposures changed no final decision under stationary prefix coupling. | [Allocation check](docs/ADAPTIVE-RESULTS.md#f066--what-the-simpler-policies-learned) |
 | F067 | Policy selection | Worst-cell success was 62.52% for Monte Carlo and 62.92% for a one-step policy. The latter was selected from 26 comparators. These are development results. | [Selection comparison](docs/ADAPTIVE-RESULTS.md#f067--does-the-second-decision-help) |
+| F068 | Paired assessment | At unequal source fractions a rate-based pair of extra exposures improved worse-order success over equal time by 14.88–15.48 points across 12 settings. A one-step planner added 0.64–0.94 points. All 12 paired lower bounds were positive for both changes. | [One-hour gains](docs/ADAPTIVE-RESULTS.md#f068--the-value-of-repeating-a-blank) |
+| F069 | Policy rejection | The two-step Monte Carlo policy trailed the one-step policy in 17 of 18 settings with simultaneous bounds. One setting was unresolved. None of the four primary policies cleared 80% correct on unequal fractions. | [Independent assessment](docs/ADAPTIVE-RESULTS.md#f069--should-we-use-monte-carlo-control) |
+| F070 | Readout control | A guard returned unknown on 8,192 indistinguishable triples. Mislabelled counts produced the same 68 winner declarations on each of the three assignments. | [Readout identity](docs/ADAPTIVE-RESULTS.md#f070--readout-identity) |
 
 ## Recording and reuse
 

@@ -1,5 +1,7 @@
 # How should the next exposure be chosen?
 
+**Direct answer.** Use the [independent comparison](#f069--should-we-use-monte-carlo-control) for the adoption decision. The one-step planner beat the tested Monte Carlo policy in 17 of 18 settings with simultaneous bounds. No policy reached the full accuracy target. [Fixed schedules](#f064--paying-for-the-background) · [Training](#training-record) · [Test protocol](ADAPTIVE-ASSESSMENT.md)
+
 **Synthetic development evidence.** The [protocol](ADAPTIVE-PILOT.md) holds elapsed time at one hour. All settings include calibration. The [adaptive design](ADAPTIVE-OBSERVATION.md) asks whether another measurement changes the next choice. Start with the simpler schedules to see what the agent would have to improve.
 
 ## F064 · Paying for the background
@@ -116,4 +118,52 @@ python3 -B "$lab/policy_audit.py" "$work/select"
 python3 -B "$lab/compare.py" "$work/select"
 diff docs/evidence/adaptive-v1/select.sha256 "$work/select/SHA256SUMS"
 diff docs/evidence/adaptive-v1/select.csv "$work/select/select.csv"
+```
+
+## F068 · The value of repeating a blank
+
+**Independent synthetic assessment.** The [frozen protocol](ADAPTIVE-ASSESSMENT.md) compared policies at the same one-hour cost. The original and wider background blocks contain 32,768 sessions in each of 27 cells. They use fresh streams. Neither block supplied training data. The following differences use the lower correct rate across the two orders in **each** setting. Each width has three settings with equal fractions and six with unequal fractions.
+
+| Policy change | Source fractions | Range of observed changes in percentage points across both widths | Settings with strictly positive lower bound |
+|---|---|---:|---:|
+| Equal → RatePair | Equal | −0.09 to −0.04 | 0 / 6 |
+| Equal → RatePair | Unequal | +14.88 to +15.48 | 12 / 12 |
+| RatePair → Myopic | Equal | +0.10 to +0.14 | 0 / 6 |
+| RatePair → Myopic | Unequal | +0.64 to +0.94 | 12 / 12 |
+
+For example, with 75% and 25% source fractions, centred backgrounds of width 2 and A closer, RatePair made 6,323 previously missed decisions correct and lost 1,376 correct ones. Myopic gained 273 and lost 32 against RatePair on the same sessions. In this example the first change affects the number of exposures, their duration and whether a second blank is taken. It cannot isolate the contribution of any one effect.
+
+**Decision.** Keep RatePair as a transparent baseline and Myopic as the strongest tested development comparator. The observed value of revisiting the background justifies comparing it directly with reallocation of science time alone. The coupled results are conditional on exact transfer and no read noise.
+
+## F069 · Should we use Monte Carlo control?
+
+**No deployment recommendation.** All four policies missed the 80% target on the unequal-fraction settings. There were no wrong choices in any of their unequal-contrast cells. The missed decisions were unknowns. Across those policies, the largest simultaneous upper bound on a wrong choice was 0.031% and on naming a winner on a tie was 1.72% or less. High abstention remains costly.
+
+| Policy | Original width, minimum correct | Simultaneous lower bound | Wider background, minimum correct | Simultaneous lower bound |
+|---|---:|---:|---:|---:|
+| Equal | 47.29% | 46.20% | 47.11% | 46.03% |
+| RatePair | 62.42% | 61.37% | 62.28% | 61.22% |
+| Myopic | 63.29% | 62.24% | 62.95% | 61.89% |
+| MonteCarlo | 62.73% | 61.67% | 62.73% | 61.67% |
+
+Each minimum is over 18 unequal-contrast cells in its block. Under equal fractions every policy cleared the screen in both blocks. Under unequal fractions even the highest upper bound on an individual correct rate among the four policies was below 66%. The [bounds and paired counts](evidence/adaptive-v1/intervals.csv) cover 576 elementary rates together. For the gain test use the paired data per setting, since the block minima can belong to different cells.
+
+MonteCarlo had a lower observed worse-order success rate than Myopic in all 18 settings. Its simultaneous paired upper bound was negative in 17. In the remaining setting (wider background, fractions 75% and 25%, offsets −0.1 and +0.1), the change was −0.22 percentage points with bounds −0.570 to +0.005 points, rounded outwards. No lower bound was positive. The result rejects adopting **this trained policy**. It leaves open whether the coarse state, reward, action set or limited feedback explains the loss. Different training algorithms and other instruments need new trials.
+
+### F070 · Readout identity
+
+All 8,192 [coupled triples](evidence/adaptive-v1/ambiguous.csv) gave identical schedules across the three hidden assignments. A declared ambiguous left/right readout always returned unknown. Deliberately labelling the same counts as folded bands produced 40 choices of A and 28 of B on **each** assignment, including the tie. This is a metadata and leakage check. Abstention was enforced by the observation contract. No learning claim follows from it.
+
+### Assessment replay
+
+The protocol, code and hashes were fixed at [c8ede4a](https://github.com/clickbytes/DFID/commit/c8ede4a1abe6c646e3105b265badd4c47315cf6e) before opening the two blocks. Both are now regression data. See the [original](evidence/adaptive-v1/assess.csv) and [wider](evidence/adaptive-v1/wide.csv) tables and [file digests](evidence/adaptive-v1/assessment.sha256). The binary layouts match selection. A negative-control row contains one exposure record and three triples of plan, guarded decision and mislabelled decision. The stored summaries plus deterministic replay avoid committing hundreds of megabytes of potential observations.
+
+Use the [same setup](#precision-and-replay) and [training replay](#training-record). The assessment took 19.09 s, its Python audit 9.91 s and the paired report 0.37 s on the development host. All 1,769,472 sessions and 54,853,632 schedules and decisions were checked, plus the 8,192 coupled triples. The largest standardised absolute mean and variance errors across both blocks were 3.5420 and 4.0145. No cases were dropped. A second calculation using raw byte offsets and inversion of binomial tails agreed with all 1,152 elementary interval endpoints to absolute tolerance 1e−12.
+
+```sh
+dotnet "$app" assess "$work/train/policy.csv" "$work/assessment"
+python3 -B "$lab/policy_audit.py" "$work/assessment"
+python3 -B "$lab/compare.py" "$work/assessment" "$work/intervals.csv"
+diff docs/evidence/adaptive-v1/assessment.sha256 "$work/assessment/SHA256SUMS"
+diff docs/evidence/adaptive-v1/intervals.csv "$work/intervals.csv"
 ```

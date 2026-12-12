@@ -24,7 +24,7 @@ First follow the [console handoff](VIRTUAL-INSTRUMENT-PLAN.md#first-implementati
 
 ### When to try reinforcement learning
 
-After the fixed schedules, test whether an intermediate observation changes how we should spend the remaining time. The [adaptive observation study](ADAPTIVE-OBSERVATION.md) starts with one allocation after measuring the backgrounds, then gives a scheduler two successive choices. Keep the estimator fixed and compare with the best preselected schedule and a one-step planner at the same elapsed cost. [F062](ADAPTIVE-OBSERVATION.md#a-limit-on-adaptive-schedules) limits what any policy can achieve when the available measurements leave the candidate order ambiguous.
+The [independent synthetic assessment](ADAPTIVE-RESULTS.md#f069--should-we-use-monte-carlo-control) found a small benefit from one-step planning over the rate rule at unequal fractions. It gave no basis for adopting the tested Monte Carlo policy. The next comparison should isolate how much the second choice adds over a schedule fixed after the initial blanks. The [adaptive observation study](ADAPTIVE-OBSERVATION.md) starts with one allocation after measuring the backgrounds, then gives a scheduler two successive choices. Keep the estimator fixed and compare with the best preselected schedule and a one-step planner at the same elapsed cost. [F062](ADAPTIVE-OBSERVATION.md#a-limit-on-adaptive-schedules) limits what any policy can achieve when the available measurements leave the candidate order ambiguous.
 
 ## 1. Define the quantity being compared
 

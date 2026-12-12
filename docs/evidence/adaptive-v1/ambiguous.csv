@@ -1,0 +1,7 @@
+order,readout,a,b,unknown
+NearA,declared,0,0,8192
+NearA,mislabelled,40,28,8124
+NearB,declared,0,0,8192
+NearB,mislabelled,40,28,8124
+Tie,declared,0,0,8192
+Tie,mislabelled,40,28,8124
