@@ -28,3 +28,20 @@ Immutable raw archive → fit independent calibration → infer latent field →
 
 ## Light-cone and history
 Use a declared time coordinate and reference frame; for nearby static approximation t_emit=t_obs−d/c. In cosmological cases compute light travel and lookback in a declared model; do not substitute a simple static Euclidean distance universally. Evolution to a common epoch is a forecast conditional on models and incomplete state. Nuclear decay, population evolution, redshift and instrumental distortion are distinct. No FTL correction, deterministic lost-information recovery or universal matter age correction is claimed.
+
+## v0.2 — MSTD crosswalk
+![Distortion atlas](../assets/11-distortion-atlas.svg)
+Matter-state temporal distortion (MSTD) is a proposed engineering term: using historical matter state to represent another epoch creates a reference-dependent mismatch. The physical change itself is not a measurement error. Keep acquisition, propagation, inference and evolution separate. For quantity q define delta_evol=q(s_ref)−q(s_em); both estimates may be uncertain and correlated. No arbitrary sum across units. TRUTH D01–D14 remains upstream; DFID local E codes are descriptive (not replacements):
+
+| E code | Physical evolution | Related upstream boundary |
+|---|---|---|
+| E01 | nuclear / radioactive decay | D13 history, reaction and transport |
+| E02 | chemical reactions | D11 mixing, D13 history |
+| E03 | thermal / phase | D13 history, distinct from D06 instrument environment |
+| E04 | ionization / EM | D09 polarization/phase, D13 |
+| E05 | motion / transport | D12 Doppler and geometry, D13 |
+| E06 | stellar / population | D10 selection, D13 |
+| E07 | atmosphere / geophysics | D05 physical propagation, D13 |
+| E08 | external forcing / boundary | D13, model uncertainty |
+
+Coupled, not additive independent errors. No universal half-life. D14 is a causal boundary and prediction-leakage control, not a DFID mission. Do not infer earlier/later states uniquely. See [temporal reconstruction](TEMPORAL-RECONSTRUCTION.md) and [calculated synthetic decay example](../examples/decay-scenario.json).

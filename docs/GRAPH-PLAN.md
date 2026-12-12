@@ -37,3 +37,6 @@ flowchart TD
 | P11 | DFID | presentation update with only accepted features; physical construction needs separate design |
 
 No gate asserts FTL communication, true 8-dimensional spacetime, or exact voxel recovery. Future work uses upstream-owned evidence; no code or experiment work is mandatory for this concept repository. See [machine-readable plan](graph.json).
+
+## v0.2 documentation DAG (separate from P00–P11)
+D0 scope → D1 upstream contracts → D2 geometry and D3 state contract → D4 temporal model → D5 fingerprint and D6 atmosphere → D7 hardware mapping → D8 figures → D9 README/docs → D10 checks → D11 publication. See [graph.json](graph.json). These are documentation tasks only. Optional P gates remain unexecuted except documented design contracts; no archival replay, remote prediction or hardware validation performed by publication. D10 structural/numeric checks are distinct from visual review and physical validation. Future optional research: known-truth synthetic case → archive replay → suitable epoch-holdout hindcast → persistence vs physics → identifiability and uncertainty → CPU/GPU baseline → optional near-memory / QPU comparisons. A remote present after 1000 years cannot be directly verified now.

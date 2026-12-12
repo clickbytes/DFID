@@ -40,3 +40,6 @@ Select observable and accuracy → forecast photons/background and information �
 C: current methods, offline data replay. A: local active memory hardware exploration after a CPU/GPU baseline. X: optional quantum computation or quantum-assisted interferometry after a resource/feasibility gate. No performance number transfers between variants by assumption.
 
 See [distortion](DISTORTION.md), [8D model](VOXEL-8D.md) and [compute](COMPUTE.md).
+
+## v0.2 mission-first integration
+The acquisition head serves the primary mission of comparable galactic environments. Specify target support, reference epoch and quantities of interest before optics. Follow raw → OBS → LC → REF/HIST/FORE → FP; add optional external distance-tagged tracers and adaptive observation feedback. Use the same raw-data and calibration contract for every variant. The 1 ly cube at 1000 ly has ~3.44 arcmin transverse extent, not a direct depth scan. See [temporal reconstruction](TEMPORAL-RECONSTRUCTION.md), [fingerprints](FINGERPRINTS.md) and [scenarios](SCENARIOS.md). Faster-than-light sensing is not a DFID mission. No change to instrument feasibility status.

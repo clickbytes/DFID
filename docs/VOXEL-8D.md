@@ -38,3 +38,7 @@ Mathematical sketch: given observed y, calibrated operator H and latent state s,
 
 ## Example
 [voxel.json](../examples/voxel.json) is a fictional local-cloud posterior sample, with no external data, no actual astronomical discovery and no asserted real instrument. It illustrates how a missing pressure and isotope abundance remain null.
+
+## v0.2 time-indexed profile
+![Time-indexed sample](../assets/10-voxel-anatomy.svg)
+Distinguish RAW, OBS, LC, REF, HIST, FORE, FP products. Per field attach status separately from evidence class; record support, effective resolution, frame, units, source, calibration/model IDs, covariance and transformation lineage. Record reception and emission-time distribution separately, chosen reference epoch, proper-time interval and meaningful formation epoch; forecast horizon can be unknown. Time coordinate, temporal sampling and material proper time differ. Dynamic voxel lineage tracks flux and population IDs; a spatial cell is not a persistent material parcel. Interpolating a value inside observed support is not the same as extrapolating its evolution. See [temporal contract](TEMPORAL-RECONSTRUCTION.md). No change to upstream FRACTALS ABI or domain labels.

@@ -1,0 +1,26 @@
+{
+  "schema": "dfid-cube-example/0.2",
+  "synthetic": true,
+  "frame": "fictional flat static aligned local coordinates",
+  "side_ly": 1,
+  "center_distance_ly": 1000,
+  "reception_year": 0,
+  "reference_coordinate_year": 0,
+  "near_face_center_ly": 999.5,
+  "far_face_center_ly": 1000.5,
+  "emission_year": {
+    "near": -999.5,
+    "center": -1000,
+    "far": -1000.5
+  },
+  "face_center_emission_span_year": 1,
+  "transverse_angle_small_angle_arcmin": 3.437746770784939,
+  "depth_measured": false,
+  "reference_state_observed": false,
+  "assumptions": [
+    "motion neglected",
+    "flat static geometry",
+    "axis aligned with line of sight",
+    "face center distances, not all corner distances"
+  ]
+}

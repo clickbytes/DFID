@@ -1,0 +1,33 @@
+{
+  "schema": "dfid-decay-example/0.2",
+  "synthetic": true,
+  "proper_elapsed_year": 1000,
+  "assumptions": [
+    "closed parent population",
+    "constant decay rate",
+    "no production or transport",
+    "not isotope detections"
+  ],
+  "rows": [
+    {
+      "half_life_year": 100,
+      "parent_percent": 0.09765625,
+      "decayed_percent": 99.90234375
+    },
+    {
+      "half_life_year": 1000,
+      "parent_percent": 50,
+      "decayed_percent": 50
+    },
+    {
+      "half_life_year": 10000,
+      "parent_percent": 93.30329915368074,
+      "decayed_percent": 6.696700846319259
+    },
+    {
+      "half_life_year": 1000000,
+      "parent_percent": 99.93070929904525,
+      "decayed_percent": 0.06929070095474943
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "dfid-fingerprint-example/0.2",
+  "synthetic": true,
+  "reference": {
+    "name": "SOL-500 illustrative profile",
+    "shape": "sphere",
+    "radius_ly": 500,
+    "source": "https://github.com/clickbytes/GERG/blob/main/claims/C-0003.md"
+  },
+  "candidate": {
+    "name": "fictional region A",
+    "shape": "sphere",
+    "radius_ly": 500
+  },
+  "epoch": {
+    "frame": "not assigned",
+    "reference": null
+  },
+  "resolution": null,
+  "features": [
+    {
+      "id": "metallicity_proxy",
+      "unit": "dex",
+      "reference": null,
+      "candidate": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "id": "velocity_dispersion",
+      "unit": "km/s",
+      "reference": null,
+      "candidate": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "id": "gas_surface_density",
+      "unit": "kg/m^2",
+      "reference": null,
+      "candidate": null,
+      "status": "UNKNOWN"
+    }
+  ],
+  "covariance": null,
+  "model_ids": [],
+  "score": null,
+  "rank": null,
+  "reason": "No comparable measurements or covariance supplied"
+}

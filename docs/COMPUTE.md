@@ -42,3 +42,6 @@ External context: [ESO IFU](https://www.eso.org/public/teles-instr/technology/if
 
 ## Decision rule
 A wins only on end-to-end time, energy or cost with equal uncertainty/quality and valid provenance. X wins only if a specified quantum task or optical link passes its own feasibility and classical comparison. Otherwise retain C; negative results are acceptable.
+
+## v0.2 workloads and interfaces
+Compute is subordinate to the science. Maintain LC historical support and REF/HIST/FORE trajectories with distinct provenance. GPU forward-projects ensemble samples to native observations and evaluates domain evolution and uncertainty; local active-memory updates may maintain dirty flags, residuals and authorized halo changes across epoch versions. Global covariance and nonlocal evolution require appropriate synchronization/solver. Estimate memory for multiple ensembles and time slices before choosing architecture. PRISM/GERG drive expected information benefit of follow-up. No QPU requirement, and optical quantum links remain a separate technology. See [temporal reconstruction](TEMPORAL-RECONSTRUCTION.md) and [fingerprints](FINGERPRINTS.md).

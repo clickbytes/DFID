@@ -1,0 +1,19 @@
+# Temporal reconstruction — concept contract
+![Epoch inference](../assets/13-epoch-reconstruction.svg)
+
+The central DFID problem is the mismatch between received historical evidence and a requested state epoch. Neither causal propagation nor physical aging is an instrument error. MSTD is a proposed local engineering label. The observed domain is a past light cone; the output domain may be a reference slice plus a probabilistic history, not a new observation.
+
+## Time semantics
+Record observer coordinate frame, reception epoch, emission-time posterior, reference epoch, local proper-time interval (when meaningful), formation epoch only for a defined object/population, and forecast horizon per variable. In a static flat local approximation t_em=t_obs−d/c. In general solve the retarded null path with the specified spacetime and source trajectory; cosmological distances have different definitions. Coordinate simultaneity is conventional. For the illustrative 1 ly cube at 1000 ly, face centers are 999.5 and 1000.5 ly, emitting at −999.5 and −1000.5 y relative to reception. Their depth-related emission spread is one year; mean lookback is about 1000 y. No data arriving now from the remote reference slice. Do not equate time grid step with effective temporal resolution.
+
+## Inference and state transition
+Define latent history s(r,t), model M, parameters theta, boundary/forcing xi, observation likelihood p(y|H_LC[s,theta,cal]) and transition p_M(s'|s,theta,xi,dt). Infer a posterior over histories and parameters, then integrate the transition over the posterior and forcing uncertainty. H_LC samples retarded emission, includes radiative transfer and native measurement response. For reference-state estimation use a joint history or consistent coeval assimilation; do not independently age coupled voxels without fluxes. Retrodiction uses smoothing over admissible histories, not naive inverse integration of dissipative processes. Interpolation only inside sampled domain; beyond it forecast/extrapolate. No invented measurements.
+
+## Physical clocks
+For closed parent population, constant lambda, no production/transport: N(tau+dtau)/N(tau)=2^(-dtau/T_half). Stable relative to a process means lambda=0. In open volumes solve appropriate reaction/transport equations with sources, sinks, daughters and exchange, e.g. partial_t n_i + div(n_i u_i)=sum_r S_ir R_r+Q_i−L_i. Validate units, conservation where applicable, boundary conditions and reaction applicability. A fixed Eulerian voxel is not a persistent material parcel; track flux and population lineage. Proper time governs local decay, not a universal coordinate age. chi=abs(dt)/tau_i is only a screening ratio; use same time convention and a positive characteristic timescale. A small ratio does not prove small model error, and a large ratio does not determine predictability.
+
+## Uncertainty and validation
+Carry state/calibration/model/forcing covariance and scenario IDs; preserve missing and non-identifiable directions. Compare persistence, simple and richer physical models with identical evidence and resource budgets. Use coverage and proper scoring rules, held-out epoch error and prior sensitivity. Define prediction horizon only by validated variable-specific criteria; otherwise UNKNOWN. A thousand-year forecast cannot be verified against remote present now. Hindcasts, local analogues and synthetic known truth are scoped controls only. Use PRISM for identifiability and GERG for complementary tracer constraints, not as evidence of full local 3-D recovery. Use standard physics; conditional time-matters models stay behind source gates.
+
+## Related material
+[8D+F](VOXEL-8D.md) · [distortion](DISTORTION.md) · [cube geometry](../examples/cube-scenario.json) · [decay](../examples/decay-scenario.json) · [references](REFERENCES.md)

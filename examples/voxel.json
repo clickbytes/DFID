@@ -1,12 +1,30 @@
 {
-  "schema": "dfid-concept-voxel/0.1",
+  "schema": "dfid-concept-voxel/0.2",
   "synthetic": true,
   "warning": "Illustration only; no real telescope, target, validated reconstruction, or observation.",
   "id": "demo/region/0042",
   "frame": "fictional local Cartesian",
   "epoch": {
     "observation": "synthetic-t0",
-    "emission": "unknown"
+    "emission": "unknown",
+    "reference": {
+      "value": null,
+      "status": "UNKNOWN",
+      "note": "no evolved state computed"
+    },
+    "formation": {
+      "value": null,
+      "status": "NOT_APPLICABLE",
+      "note": "no defined material formation event"
+    },
+    "properTimeInterval": {
+      "value": null,
+      "status": "UNKNOWN"
+    },
+    "forecastHorizon": {
+      "value": null,
+      "status": "UNKNOWN"
+    }
   },
   "support": {
     "size": {
@@ -116,5 +134,10 @@
     "method": "illustrative schema only",
     "covariance": null
   },
-  "physicalHistoryForecast": null
+  "physicalHistoryForecast": null,
+  "product": "LC-schematic",
+  "lineage": {
+    "materialFlux": null,
+    "status": "UNKNOWN"
+  }
 }

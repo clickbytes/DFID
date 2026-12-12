@@ -91,5 +91,85 @@
         "P09"
       ]
     }
-  ]
+  ],
+  "documentation": {
+    "scope": "concept publication; not research completion",
+    "nodes": [
+      {
+        "id": "D0",
+        "requires": []
+      },
+      {
+        "id": "D1",
+        "requires": [
+          "D0"
+        ]
+      },
+      {
+        "id": "D2",
+        "requires": [
+          "D1"
+        ]
+      },
+      {
+        "id": "D3",
+        "requires": [
+          "D1"
+        ]
+      },
+      {
+        "id": "D4",
+        "requires": [
+          "D2",
+          "D3"
+        ]
+      },
+      {
+        "id": "D5",
+        "requires": [
+          "D3",
+          "D4"
+        ]
+      },
+      {
+        "id": "D6",
+        "requires": [
+          "D4"
+        ]
+      },
+      {
+        "id": "D7",
+        "requires": [
+          "D5",
+          "D6"
+        ]
+      },
+      {
+        "id": "D8",
+        "requires": [
+          "D4",
+          "D5",
+          "D7"
+        ]
+      },
+      {
+        "id": "D9",
+        "requires": [
+          "D8"
+        ]
+      },
+      {
+        "id": "D10",
+        "requires": [
+          "D9"
+        ]
+      },
+      {
+        "id": "D11",
+        "requires": [
+          "D10"
+        ]
+      }
+    ]
+  }
 }
