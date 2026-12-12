@@ -22,6 +22,7 @@ internal static class ExperimentCommands
         dfid experiment noise --output NEW_DIRECTORY
         dfid experiment overlap --output NEW_DIRECTORY
         dfid experiment stratified-coverage --output NEW_DIRECTORY
+        dfid experiment epoch-uncertainty --output NEW_DIRECTORY
         dfid experiment budget PROTOCOL NEW_DIRECTORY
         dfid experiment host-locality PROTOCOL
         dfid experiment host-locality-check
@@ -42,6 +43,7 @@ internal static class ExperimentCommands
             case ["experiment","noise","--output",var noiseOutput]: NoiseCommand.Run(noiseOutput); break;
             case ["experiment","overlap","--output",var overlapOutput]: OverlapCommand.Run(overlapOutput); break;
             case ["experiment","stratified-coverage","--output",var coverageOutput]: StratifiedCoverageCommand.Run(coverageOutput); break;
+            case ["experiment","epoch-uncertainty","--output",var epochOutput]: EpochCommand.Run(epochOutput); break;
             case ["experiment","compare", .. var comparison]: ComparisonCommand.Run(comparison); break;
             case ["experiment","planes", var settings, var planeDir]: PlaneCommand.Run(settings, planeDir); break;
             case ["experiment","sparse", var readings]: Sparse(readings); break;
