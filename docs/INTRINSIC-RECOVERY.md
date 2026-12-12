@@ -80,3 +80,41 @@ for n in (1600,6400,25600,102400,409600):
         assert h<=0 and margin((.6-e,.5),(.5+e,.25),s)==-2
         print(n,m,*[round(x,4) for x in (a,w,h)])
 ```
+
+## Contrast against science and blank counts
+
+**F044 · Exploratory design curve.** Keep F037 shares at 0.60 and 0.50 and reference contrast at 0.25. For each science count and blank budget try target contrasts of 0.25 through 1 in steps of 0.01. Record the first contrast difference giving a strictly positive F043 margin. A gap means no value on the grid cleared this sufficient condition. That leaves actual power unresolved.
+
+![For 102400 science events per path the first certified contrast difference falls from 0.42 with 3000 blank events to 0.19 with 30000 and 0.15 with 300000.](figures/intrinsic-contrast.svg)
+
+| Science events per path | 500 blank | 3000 blank | 30000 blank | 300000 blank |
+|---:|---:|---:|---:|---:|
+| 1600 | — | — | — | — |
+| 3200 | — | — | — | — |
+| 6400 | — | — | — | 0.74 |
+| 12800 | — | — | 0.54 | 0.46 |
+| 25600 | — | — | 0.36 | 0.30 |
+| 51200 | — | 0.55 | 0.26 | 0.21 |
+| 102400 | — | 0.42 | 0.19 | 0.15 |
+| 204800 | — | 0.34 | 0.14 | 0.11 |
+| 409600 | — | 0.29 | 0.11 | 0.08 |
+
+At 102400 science events, the first extra 27000 blank events lower the sufficient contrast by 0.23. The next 270000 lower it by 0.04. A change of 0.25 clears the condition at 102400 science plus 30000 blank events per path. Even 409600 science events with 3000 blanks leave that change unresolved by this method. The 500-count screen from F042 addresses only two specified hypotheses. Its count budget gives no certificate here.
+
+These are event counts. Compare time costs only after accounting for the rates in the two exposures, read overhead and calibration transfer. The graph assumes the blank spectrum remains stable throughout. It does not cover wavelength shifts, detector noise or a distribution of galaxies.
+
+Use the definitions through `box` above followed by this block with `python3 -` at base 7642617. The same environment evaluated all 2736 combinations in about 0.4 s. Every nonempty row of hits was contiguous through contrast 1. This was checked on the grid only.
+
+```python
+from functools import lru_cache
+envelope=lru_cache(None)(envelope)
+for n in [1600*2**i for i in range(9)]:
+    row=[]
+    for m in (500,3000,30000,300000):
+        upper=box(n,m,.5,.25,g)[1]
+        hits=[d for d in range(76) if box(n,m,.6,(25+d)/100,g)[0]>upper]
+        if hits:
+            assert hits==list(range(hits[0],76)) and hits[0]>0
+        row.append(hits[0]/100 if hits else None)
+    print(n,row)
+```

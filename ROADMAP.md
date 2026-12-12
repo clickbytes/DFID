@@ -26,6 +26,8 @@ Now move the wavelength scale slightly on just one exposure. Two identical patch
 
 A [worked example](docs/SOURCE-CONTRAST-BOUNDS.md#breaking-the-ambiguity-with-a-central-wavelength-band) shows why the choice of measurements matters. Two mixtures look identical when we count photons to the left and right of a wavelength. Counting how many land near the centre separates those two cases if we know the shape of the background. The bench needs to check that assumption.
 
+The [first contrast curve](docs/INTRINSIC-RECOVERY.md#contrast-against-science-and-blank-counts) shows why we need to budget time for background measurements. In one idealized comparison, 102400 detections per region plus 30000 background detections were enough to support a contrast change of 0.25. With only 3000 background detections, even four times as many science detections left the answer uncertain under the same test. Converting these counts into minutes requires measured rates and overhead.
+
 ## What could change our direction?
 
 | If we see this | What we do next |

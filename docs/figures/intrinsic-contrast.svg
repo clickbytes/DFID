@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 570" role="img" aria-labelledby="title desc">
+<title id="title">How much contrast can we certify?</title>
+<desc id="desc">The first contrast difference certified by the four-bin comparison declines as science counts and blank counts increase. With 102400 science counts per path it falls from 0.42 through 0.19 to 0.15 as blank counts rise tenfold from 3000 through 30000 to 300000. No tested science count suffices with 500 blank events.</desc>
+<rect width="960" height="570" rx="14" fill="#f7fafc"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#142e49">
+<text x="35" y="42" text-anchor="start" font-size="28" fill="#142e49" font-weight="700">How much contrast can we certify?</text>
+<text x="35" y="73" text-anchor="start" font-size="18" fill="#142e49" font-weight="400">First supported difference on a 0.01 grid  ·  Lower values mean finer discrimination</text>
+<text x="35" y="111" text-anchor="start" font-size="16" fill="#142e49" font-weight="700">Blank events per path</text>
+<path d="M75 440H908" stroke="#c0d0dd"/>
+<text x="58" y="446" text-anchor="end" font-size="16" fill="#142e49" font-weight="400">0.0</text>
+<path d="M75 365H908" stroke="#c0d0dd"/>
+<text x="58" y="371" text-anchor="end" font-size="16" fill="#142e49" font-weight="400">0.2</text>
+<path d="M75 290H908" stroke="#c0d0dd"/>
+<text x="58" y="296" text-anchor="end" font-size="16" fill="#142e49" font-weight="400">0.4</text>
+<path d="M75 215H908" stroke="#c0d0dd"/>
+<text x="58" y="221" text-anchor="end" font-size="16" fill="#142e49" font-weight="400">0.6</text>
+<path d="M75 140H908" stroke="#c0d0dd"/>
+<text x="58" y="146" text-anchor="end" font-size="16" fill="#142e49" font-weight="400">0.8</text>
+<text x="90" y="468" text-anchor="middle" font-size="15" fill="#142e49" font-weight="400">1,600</text>
+<text x="190" y="468" text-anchor="middle" font-size="15" fill="#142e49" font-weight="400">3,200</text>
+<text x="290" y="468" text-anchor="middle" font-size="15" fill="#142e49" font-weight="400">6,400</text>
+<text x="390" y="468" text-anchor="middle" font-size="15" fill="#142e49" font-weight="400">12,800</text>
+<text x="490" y="468" text-anchor="middle" font-size="15" fill="#142e49" font-weight="400">25,600</text>
+<text x="590" y="468" text-anchor="middle" font-size="15" fill="#142e49" font-weight="400">51,200</text>
+<text x="690" y="468" text-anchor="middle" font-size="15" fill="#142e49" font-weight="400">102,400</text>
+<text x="790" y="468" text-anchor="middle" font-size="15" fill="#142e49" font-weight="400">204,800</text>
+<text x="890" y="468" text-anchor="middle" font-size="15" fill="#142e49" font-weight="400">409,600</text>
+<text x="490" y="503" text-anchor="middle" font-size="17" fill="#142e49" font-weight="700">Science events per path  ·  Each step doubles the count</text>
+<circle cx="290" cy="105" r="6" fill="#9d400e"/>
+<text x="306" y="111" text-anchor="start" font-size="17" fill="#9d400e" font-weight="700">3,000</text>
+<polyline points="590,233.75 690,282.5 790,312.5 890,331.25" fill="none" stroke="#9d400e" stroke-width="3"/>
+<circle cx="590" cy="233.75" r="6" fill="#9d400e"/>
+<circle cx="690" cy="282.5" r="6" fill="#9d400e"/>
+<circle cx="790" cy="312.5" r="6" fill="#9d400e"/>
+<circle cx="890" cy="331.25" r="6" fill="#9d400e"/>
+<rect x="444" y="99" width="12" height="12" fill="#17589b"/>
+<text x="466" y="111" text-anchor="start" font-size="17" fill="#17589b" font-weight="700">30,000</text>
+<polyline points="390,237.5 490,305.0 590,342.5 690,368.75 790,387.5 890,398.75" fill="none" stroke="#17589b" stroke-width="3"/>
+<rect x="384" y="231.5" width="12" height="12" fill="#17589b"/>
+<rect x="484" y="299.0" width="12" height="12" fill="#17589b"/>
+<rect x="584" y="336.5" width="12" height="12" fill="#17589b"/>
+<rect x="684" y="362.75" width="12" height="12" fill="#17589b"/>
+<rect x="784" y="381.5" width="12" height="12" fill="#17589b"/>
+<rect x="884" y="392.75" width="12" height="12" fill="#17589b"/>
+<path d="M610 97l7 14h-14Z" fill="#007560"/>
+<text x="626" y="111" text-anchor="start" font-size="17" fill="#007560" font-weight="700">300,000</text>
+<polyline points="290,162.5 390,267.5 490,327.5 590,361.25 690,383.75 790,398.75 890,410.0" fill="none" stroke="#007560" stroke-width="3"/>
+<path d="M290 154.5l7 14h-14Z" fill="#007560"/>
+<path d="M390 259.5l7 14h-14Z" fill="#007560"/>
+<path d="M490 319.5l7 14h-14Z" fill="#007560"/>
+<path d="M590 353.25l7 14h-14Z" fill="#007560"/>
+<path d="M690 375.75l7 14h-14Z" fill="#007560"/>
+<path d="M790 390.75l7 14h-14Z" fill="#007560"/>
+<path d="M890 402.0l7 14h-14Z" fill="#007560"/>
+<text x="35" y="545" text-anchor="start" font-size="16" fill="#142e49" font-weight="400">Missing points are unresolved. With 500 blank events, all nine settings remain unresolved.</text>
+</g></svg>
