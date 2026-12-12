@@ -36,8 +36,8 @@ def draws(seed):
 
 
 @lru_cache(maxsize=4)
-def oracle(n, k):
-    data = draws(73019)
+def oracle(n, k, seed=73019):
+    data = draws(seed)
     output = [0.] * (k*n*n)
     for slab in range(k):
         for _ in range(n//k):

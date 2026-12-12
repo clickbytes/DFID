@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 namespace DFID.Sim.Machine;
 
 // No generator, virtual resource or estimator participates in this execution.
-internal sealed class HostTilingKernel
+internal sealed partial class HostTilingKernel
 {
     private readonly double[] source, output, reference;
     private readonly int side, slabs;
