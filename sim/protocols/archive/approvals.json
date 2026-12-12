@@ -1,0 +1,14 @@
+{
+  "schema": "dfid-s07-approvals/1",
+  "reviews": [
+    {
+      "manifest_sha256": "00fd0d46874d7b497087dc168da5ab6bc0cdf69910050d41f6375af04ff3b2e8",
+      "review_id": "S07-synthetic-control-v1",
+      "reviewer": "DFID.Sim fixture maintainer",
+      "scope": "synthetic-residual-replay",
+      "permission_verified": true,
+      "calibration_verified": true,
+      "lineage_verified": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "dfid-s07/1",
+  "kind": "synthetic",
+  "dataset": "fictional-pairs",
+  "source": "synthetic://dfid/fictional-pairs",
+  "version": "1",
+  "source_sha256": "e7b18eec2360a14e4f73b403a95d92744143ec9c838325ac3d99c5706dd5343e",
+  "data_license": "fixture",
+  "license_evidence": "generated-for-synthetic-testing",
+  "calibration_id": "identity-v1",
+  "calibration_sha256": "e007c645ba54981cd05aeaefeeae43885721898930bd5a4f88ef953f5a9d6bc4",
+  "unit": "arbitrary",
+  "input_tracer": "primary",
+  "held_out_tracer": "secondary",
+  "fit_lineage": ["train-1","train-2"],
+  "held_out_lineage": ["test-a","test-b","test-c","test-d"],
+  "pairs_sha256": "e7b18eec2360a14e4f73b403a95d92744143ec9c838325ac3d99c5706dd5343e",
+  "evidence": ["synthetic-pairs.json","synthetic-calibration.json"]
+}

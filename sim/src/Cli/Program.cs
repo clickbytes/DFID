@@ -18,6 +18,9 @@ dfid replay TRACE MACHINE serial|des
 dfid calibrate PROTOCOL
 dfid machine trace SIDE SEED
 dfid machine replay TRACE PROFILE
+dfid machine placement TRACE PROTOCOL
+dfid archive audit MANIFEST APPROVALS
+dfid archive replay MANIFEST APPROVALS PAIRS
 dfid instrument SETTINGS NEW_DIRECTORY
 dfid cpu-stream STREAM POLICY M06_RESULT
 dfid stream STREAM POLICY PROFILE [PROFILE ...]
@@ -34,6 +37,7 @@ try
         case ["stream", var stream, var policy, .. var devices]: StreamCommand.Run(stream, policy, devices); break;
         case ["calibrate", var protocol]: CalibrationCommand.Run(protocol); break;
         case ["instrument", var settings, var target]: InstrumentCommands.Run(settings, target); break;
+        case ["archive", ..]: ArchiveCommands.Run(args); break;
         case ["geometry", "--scenario", var path, "--format", "json"]:
             Console.WriteLine(Json(new CalculateGeometry(StaticAlignedGeometry.Calculate).Run(Scenario(path))));
             break;

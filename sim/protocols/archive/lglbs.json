@@ -1,0 +1,23 @@
+{
+  "schema": "dfid-s07/1",
+  "kind": "archive",
+  "dataset": "LGLBS HI strict M31 moment 1",
+  "source": "https://ws-cadc.canfar.net/vault/files/LGLBS/RELEASES/LGLBS-HI-v1.0/m31/m31_C%2BD%2Btp_hilores_strict_mom1.fits",
+  "version": "LGLBS-HI-v1.0",
+  "source_sha256": "e9f2e0f69102900ede10b6a94a21ed0e4289417b2269d870977cf991a5759c08",
+  "data_license": null,
+  "license_evidence": null,
+  "calibration_id": null,
+  "calibration_sha256": null,
+  "unit": null,
+  "input_tracer": null,
+  "held_out_tracer": "LGLBS HI velocity",
+  "fit_lineage": [],
+  "held_out_lineage": [],
+  "pairs_sha256": null,
+  "evidence": [
+    "https://github.com/clickbytes/GERG/blob/fb958865da5adeff6cd497fa44f8e31014bd3939/FINDINGS.md#L18-L19",
+    "https://github.com/clickbytes/GERG/blob/fb958865da5adeff6cd497fa44f8e31014bd3939/data/README.md#L5",
+    "https://github.com/clickbytes/GERG/blob/fb958865da5adeff6cd497fa44f8e31014bd3939/data/inputs.tsv#L10"
+  ]
+}
