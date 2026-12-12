@@ -13,7 +13,7 @@
 
 All four counts fall in the original prediction intervals and all 24 development marginal checks passed. Sample variances of the source count ranged from 395.48 to 409.40 against an expectation of 400. The result reproduces a known failure. When only the target moved, the test raised 1549 false alarms compared with 473 at alignment. At the specified true contrast it detected 76.51% of changes, short of the desired 80%. Agreement with the model supports the sampling check. It leaves the instrument design open.
 
-Independent review reconstructed all eight streams in reverse block and word order using 17-trial groups and again in forward 63-trial batches. Both paths matched every record hash from the 100-trial replay. The reviewer recomputed thresholds at 92 decimal digits using mpmath 1.3.0 and checked all marginal intervals. The two independent passes together took 34.5 s. These checks use the same SHA-256 primitive and Python environment. Cross-runtime agreement remains open.
+Independent review reconstructed all eight streams in reverse block and word order using 17-trial groups and again in forward 63-trial batches. Both paths matched every record hash from the 100-trial replay. The reviewer recomputed thresholds at 92 decimal digits using mpmath 1.3.0 and checked all marginal intervals. The two independent passes together took 34.5 s. These checks use the same SHA-256 primitive and Python environment. A later [standalone .NET audit](#independent-net-replay) checked cross-runtime agreement on these same development draws.
 
 ## What the rates support
 
@@ -168,3 +168,18 @@ assert len(records)==640000
 Path("development.bin.gz").write_bytes(gzip.compress(records,compresslevel=9,mtime=0))
 # Full replay ends
 ```
+
+## Independent .NET replay
+
+**F063 · Software regression.** The [standalone C# check](../tools/check_count_replay.cs) regenerated the eight development streams from the [specified bytes](COUNT-SAMPLING.md#stream-and-event-layout) with SHA-256. It checked the first digest of each stream, every record against the compressed Python fixture and every signed decision against the reference right counts. The fixture was validated against its published uncompressed hash before comparison. Only the two measured right counts go to the decision function.
+
+| Traversal | Trials per batch | Record matches | Decisions matched | Rejections in protocol order | At +48 |
+|---|---:|---:|---:|---|---|
+| Forward | 128 | 80,000 | 40,000 | 473, 7651, 1549, 457 | 46, 136, 95, 29 |
+| Reverse trials, blocks and words | 37 | 80,000 | 40,000 | 473, 7651, 1549, 457 | 46, 136, 95, 29 |
+
+Both passes gave the same 640,000-byte digest as F053. The aggregation, missing-support, zero-flux, invalid-input and signed-boundary checks passed. In temporary test copies changing the comparison from `>= 48` to `> 48` failed the boundary check and dropping the fourth word failed the row-total check. The F053 marginal checks apply to these identical records.
+
+From the repository root with .NET 10 on PATH run `dotnet run --file tools/check_count_replay.cs -c Release`. On the development host the SDK was 10.0.405, runtime 10.0.16, Linux x64. With inputs from fea5da2 and checker SHA-256 `2ee46edc7bdfd96d399bf43b4187cf826d27504520f7e4a3322a72f528a68599`, the first invocation took 11.25 s including build, 8.63 s for the two passes together. No cases were dropped. The repeat traverses the same 128 million detections. No evaluation streams were opened.
+
+This verifies a separate research checker. The [main console milestone](VIRTUAL-INSTRUMENT-PLAN.md#first-implementation-milestone) still needs its own export, malformed-input tests, retally and review. The adaptive pilot can use this as a reference check on the original sampling convention. Its new observation model needs separate tests.

@@ -2,7 +2,7 @@
 
 **Proposed software study.** Give a scheduler one simulated hour to help a fixed estimator choose the region closer to a known template. Its only output at each step is the next exposure. The estimator returns A, B or unknown. The simulator knows the true ordering and can score a training episode after it ends.
 
-Start after the [four-cell console replay](VIRTUAL-INSTRUMENT-PLAN.md#first-implementation-milestone) and the [fixed-time ranking comparison](NEXT-RESEARCH.md#next-decision-after-the-count-replay). No agent has been trained. The first question is whether any available action can change the evidence for the decision.
+Start after the [four-cell console replay](VIRTUAL-INSTRUMENT-PLAN.md#first-implementation-milestone) and the [fixed-time ranking comparison](NEXT-RESEARCH.md#next-decision-after-the-count-replay). The [pilot protocol](ADAPTIVE-PILOT.md) records the first independent software checks. The first question is whether any available action can change the evidence for the decision.
 
 ## Analytical control before training
 
