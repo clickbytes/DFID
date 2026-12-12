@@ -6,6 +6,17 @@ static class FeedbackStudy
         ["Lookahead", "Locked", "Immediate", "OpenLoop", "RatePair", "ScienceOnly", "Myopic", "MonteCarlo"];
     static readonly double[] Fractions = [.5, .75, .25, .6, .4, .5625, .4375];
 
+    internal const int Sessions = 32768;
+    internal static ReadOnlySpan<string> Methods => Names;
+
+    internal static Scene GetScene(int id)
+    {
+        if (id < 0 || id >= Fractions.Length * 9)
+            throw new ArgumentOutOfRangeException(nameof(id), "Choose a feedback cell from 0 to 62");
+        double f = Fractions[id / 9];
+        return Scene.FromId(id % 9) with { Id = id, FractionA = f, FractionB = 1-f };
+    }
+
     public static void Run(string original, string fitted, string fresh)
     {
         Policies policies = Policies.Load(original, Comparison.FrozenPolicy);
@@ -22,14 +33,13 @@ static class FeedbackStudy
         summary.WriteLine("cell,order,policy,a,b,unknown,any_correct");
         for (int id = 0; id < Fractions.Length * 9; id++)
         {
-            double f = Fractions[id / 9];
-            var scene = Scene.FromId(id % 9) with { Id = id, FractionA = f, FractionB = 1-f };
+            var scene = GetScene(id);
             var sensor = new Instrument("feedback", scene);
             Tally[] scores = new Tally[Names.Length];
             int any = 0;
             int[] plans = new int[Names.Length];
             Choice[] terminal = new Choice[19];
-            for (int session = 0; session < 32768; session++)
+            for (int session = 0; session < Sessions; session++)
             {
                 sensor.Start(session);
                 FixedStudy.WriteInputs(raw, sensor);
@@ -51,7 +61,7 @@ static class FeedbackStudy
         }
     }
 
-    static void Choose(Instrument sensor, Planning planner, Policies p, int[] plans)
+    internal static void Choose(Instrument sensor, Planning planner, Policies p, int[] plans)
     {
         Readings r = sensor.FirstPair;
         Action first = planner.Start(r);

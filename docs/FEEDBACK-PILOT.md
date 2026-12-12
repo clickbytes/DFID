@@ -66,6 +66,17 @@ On 1,376,256 distinct-pair sessions, Lookahead and Locked chose the same first a
 
 Lookahead also improved on OpenLoop in five settings with simultaneous bounds. No setting supported a positive gain over Immediate or the original Myopic. The matched test finds a small benefit from access to the next reading in some conditions. It does not show a general advantage from planning two steps ahead.
 
+### Watch the last choice change
+
+Run [these two console examples](../tools/AdaptivePilot/README.md#watch-one-session) to see all eight schedules. In cell 9, A is closer to the template. The source accounts for 75% of A's light and 25% of B's. Both backgrounds are centred. After two blanks and one measurement of each region there are two exposures left. Lookahead reads the fifth exposure before committing the sixth. Locked commits both at once.
+
+| Session | Shared fifth exposure | Last choice with feedback | Last choice if locked |
+|---|---|---|---|
+| 177 | Region B | Background A. The final gap is 0.062965 against a margin of 0.049876. A wins. | Background B. The gap is 0.031752 against 0.042272. Unknown. |
+| 294 | Background A | Background B. The gap is 0.042300 against 0.049731. Unknown. | Region A. The gap is 0.071016 against 0.055343. A wins. |
+
+These are the first gain and first loss in this cell, selected after the experiment for illustration. The [full comparison](#f071--what-the-final-observation-changed) includes all unchanged decisions and both directions of change. The [replay output](evidence/feedback-v1/examples.txt) also shows where simpler policies reached the same answer.
+
 ### F072 · Isolating the value of the extra blank
 
 RatePair and ScienceOnly have the same number of reads, initial exposures and overhead. When the measured blank rates differ by more than 12.5 events/s, they differ in just one decision. RatePair uses a 624 s slot to measure the background on the brighter background path. ScienceOnly measures that region instead.

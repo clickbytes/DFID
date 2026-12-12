@@ -18,6 +18,17 @@ Every invocation prints a fresh directory under `tools/AdaptivePilot/runs/`. It 
 
 To regenerate the [transfer figure](../../docs/figures/adaptive-transfer.svg) from its published CSV using only the Python standard library, run `python3 tools/AdaptivePilot/transfer_figure.py` and capture standard output. The quick check compares that output with the published SVG.
 
+## Watch one session
+
+From the repository root run either example with .NET 10 on PATH. The command reads the two frozen policy tables, checks their hashes and regenerates just the requested feedback session. It writes no training data.
+
+```sh
+dotnet run --project tools/AdaptivePilot -c Release -- trace 9 177
+dotnet run --project tools/AdaptivePilot -c Release -- trace 9 294
+```
+
+The two arguments are a cell (0–62) and a session (0–32,767), both zero-based. See [the feedback grid](../../docs/FEEDBACK-PILOT.md#frozen-assessment-design) and [the expected output](../../docs/evidence/feedback-v1/examples.txt). Each row uses the same initial readings. A blank measures background alone. A science exposure measures a region plus its background. A positive gap exceeding the margin chooses A. A negative gap below the negative margin chooses B. Smaller differences return unknown. Only the scorer receives the true ordering.
+
 ## Where a decision comes from
 
 | Responsibility | Entry points |

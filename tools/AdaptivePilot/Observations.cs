@@ -46,10 +46,12 @@ static class Ranking
     public static Choice Decide(Readings data) =>
         data.Readout == Readout.FoldedBands ? Decide(Estimate(data.A), Estimate(data.B)) : Choice.Unknown;
 
+    public static double Threshold(Response a, Response b) => Width + 2.2 * Math.Sqrt(a.Variance + b.Variance);
+
     public static Choice Decide(Response a, Response b)
     {
         if (!a.Valid || !b.Valid) return Choice.Unknown;
-        double threshold = Width + 2.2 * Math.Sqrt(a.Variance + b.Variance);
+        double threshold = Threshold(a, b);
         double difference = b.Mean - a.Mean;
         return difference > threshold ? Choice.A : difference < -threshold ? Choice.B : Choice.Unknown;
     }

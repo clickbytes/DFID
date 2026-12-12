@@ -1,0 +1,30 @@
+Synthetic feedback study / cell 9 / session 177
+Initial reads use 537 s per blank and 624 s per region. Each read costs another 5 s.
+Blank rates (events/s)   A 24.762   B 75.048
+Science rates (events/s) A 99.984   B 100.351
+Two choices of 624 s each remain. Locked commits both before seeing read 5.
+Method       Read 5     Read 6        Gap B-A    Margin   Result   Reward
+Lookahead    ScienceB   BlankA       0.062965  0.049876   A           1
+Locked       ScienceB   BlankB       0.031752  0.042272   Unknown     0
+Immediate    ScienceB   BlankA       0.062965  0.049876   A           1
+OpenLoop     ScienceB   BlankB       0.031752  0.042272   Unknown     0
+RatePair     BlankB     ScienceB     0.031752  0.042272   Unknown     0
+ScienceOnly  ScienceB   ScienceB     0.063117  0.047738   A           1
+Myopic       ScienceB   BlankA       0.062965  0.049876   A           1
+MonteCarlo   ScienceB   BlankA       0.062965  0.049876   A           1
+The true order for scoring was NearA. Each plan spent 3600 s.
+Synthetic feedback study / cell 9 / session 294
+Initial reads use 537 s per blank and 624 s per region. Each read costs another 5 s.
+Blank rates (events/s)   A 25.179   B 74.790
+Science rates (events/s) A 100.683   B 99.569
+Two choices of 624 s each remain. Locked commits both before seeing read 5.
+Method       Read 5     Read 6        Gap B-A    Margin   Result   Reward
+Lookahead    BlankA     BlankB       0.042300  0.049731   Unknown     0
+Locked       BlankA     ScienceA     0.071016  0.055343   A           1
+Immediate    ScienceA   ScienceA     0.076208  0.055331   A           1
+OpenLoop     ScienceA   ScienceA     0.076208  0.055331   A           1
+RatePair     BlankB     ScienceB     0.054847  0.041965   A           1
+ScienceOnly  ScienceB   ScienceB     0.074727  0.046373   A           1
+Myopic       ScienceA   ScienceA     0.076208  0.055331   A           1
+MonteCarlo   ScienceA   ScienceB     0.083448  0.048576   A           1
+The true order for scoring was NearA. Each plan spent 3600 s.

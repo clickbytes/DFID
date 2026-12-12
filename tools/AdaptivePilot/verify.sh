@@ -37,6 +37,11 @@ check_run() {
     done
 }
 
+{
+    dotnet "$app" trace 9 177
+    dotnet "$app" trace 9 294
+} >"$work/examples.txt"
+cmp "$feedback/examples.txt" "$work/examples.txt"
 dotnet "$app" fixed "$work/fixed"
 check_run fixed "$adaptive"
 python3 -B "$lab/transfer_figure.py" | cmp - docs/figures/adaptive-transfer.svg
