@@ -61,3 +61,18 @@ diff docs/evidence/adaptive-v1/fixed.csv "$work/fixed/fixed.csv"
 ```
 
 The [Python audit](../tools/AdaptivePilot/audit.py) independently integrates the bands and checks 3,888 individual Poisson quantiles. It recomputes all 1,769,472 outcomes from the recorded exposures and compares all 432 tallies. The maximum absolute standardised mean and variance errors across the 972 increment distributions were 3.2506 and 3.3829. All checks passed. The fixed binary file is in cell then session order. Each row stores 18 pairs of little-endian 32-bit positive and negative cumulative counts in protocol order followed by 16 one-byte decisions (unknown 0, A 1, B 2) in CSV order.
+
+## Training record
+
+The [learning specification](ADAPTIVE-PILOT.md#learning-specification-1) and C# trainer were fixed at f676b12 before fitting. Three independent training replicates used 221,184 sessions each. The two penalty variants reused the first replicate. The [policy table](evidence/adaptive-v1/policy.csv) stores all 1,497 visit counts and reward sums, including the simpler policies. All state and action pairs were visited. The primary Monte Carlo table has 442,368 updates with at least 104 visits per entry. The [training digests](evidence/adaptive-v1/train.sha256) include the complete transcripts. A second fit reproduced all four hashes. No cells were dropped.
+
+The [policy audit](../tools/AdaptivePilot/policy_audit.py) reconstructed the training observations, state indices, random actions and greedy choices from the earlier sessions in order. It regenerated rewards from the final comparison in each episode. All entries matched. The maximum absolute standardised mean and variance errors across replicates were 3.8124 and 3.4791. The check rejected a truncated policy before creating a comparison directory. The training binary records iterate over session index then cell. Each contains the 18 pairs of cumulative counts followed by five bytes per learner (first state, first action, second state, second action, decision). The first replicate stores the primary learner and penalty 1 and 12 variants in order. Each other replicate stores one learner.
+
+On the same host as the fixed replay the fits took 6.86 s and 6.82 s. The full audit took 3.98 s. Use a current checkout with the audit and run after the [setup above](#precision-and-replay), keeping the same working directory and shell variables.
+
+```sh
+dotnet "$app" train "$work/train"
+python3 -B "$lab/policy_audit.py" "$work/train"
+diff docs/evidence/adaptive-v1/train.sha256 "$work/train/SHA256SUMS"
+diff docs/evidence/adaptive-v1/policy.csv "$work/train/policy.csv"
+```

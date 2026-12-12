@@ -5,9 +5,10 @@ try
     switch (args)
     {
         case ["check"]: Checks.Run(); break;
+        case ["select", var policy, var selection]: Comparison.Select(policy, selection); break;
         case ["train", var training]: Evidence.Run(training, Training.Run); break;
         case ["fixed", var output]: Evidence.Run(output, FixedStudy.Run); break;
-        default: throw new ArgumentException("Expected check, train NEW_DIRECTORY or fixed NEW_DIRECTORY");
+        default: throw new ArgumentException("Expected check, train NEW_DIRECTORY, fixed NEW_DIRECTORY or select POLICY_CSV NEW_DIRECTORY");
     }
     return 0;
 }
