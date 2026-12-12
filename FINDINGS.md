@@ -69,6 +69,7 @@ These entries backfill the earlier studies. The [concept revision](docs/REVISION
 | F035 | Conditional count model | With the reference probability fixed at 0.5, conditioning on both totals held false alarms below 5% in six representative count pairs, while faint-target power stayed near 63%. | [Separate totals](docs/COUNT-CONDITIONED-EXPOSURE.md#condition-on-both-recorded-totals) |
 | F036 | Two-sample model | At 6400 counts per aperture the Fisher test rejected equal observed fractions in 24.50% of unequal-background cases with identical source contrasts. Interpreting this as an intrinsic difference would misclassify the source. | [Unknown spectra](docs/COUNT-CONDITIONED-EXPOSURE.md#two-unknown-spectra) |
 | F037 | Bounded source fractions | At 6400 counts per aperture and ±0.05 bounds, conservative intrinsic-contrast power fell from 84.30% at central source fractions to 36.45% at an allowed endpoint pair. | [Contrast bounds](docs/SOURCE-CONTRAST-BOUNDS.md) |
+| F038 | Exact ambiguity | For source-share centres 0.60 and 0.50, bounds of ±0.09356 (rounded) admit an equal-contrast pair with the same two-bin likelihood as contrasts 0.50 and 0.25. Longer exposure cannot distinguish that pair. | [Dilution witness](docs/SOURCE-CONTRAST-BOUNDS.md#an-exact-ambiguity-from-background-dilution) |
 
 ## Recording and reuse
 

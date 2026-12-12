@@ -61,3 +61,31 @@ for n in (1600, 6400):
             power = binom.pmf(x, n, reference_p) @ np.where(valid, chance, 0.)
             print("endpoint power", f"{power:.2%}")
 ```
+
+## An exact ambiguity from background dilution
+
+There is a limit to what more counts can fix. In the aligned two-bin model the observed probability depends on the product fc. Suppose the only external calibration information is that the target source fraction is in [0.60−e, 0.60+e] and the reference fraction is in [0.50−e, 0.50+e]. Allow their errors to vary independently. Hold total apparent rates fixed.
+
+Consider an alternative with target contrast 0.50, reference contrast 0.25 and source fractions at the lower target and upper reference endpoints. To reproduce the same observations with the smallest possible target contrast and largest possible reference contrast, use the other two endpoints. The required contrasts are
+
+    cT = 0.50 (0.60−e)/(0.60+e)
+    cR = 0.25 (0.50+e)/(0.50−e).
+
+They coincide when 2(0.60−e)(0.50−e) = (0.60+e)(0.50+e). The smaller root of e² − 3.30e + 0.30 = 0 is approximately 0.09356. Both contrasts at that root are about 0.3651.
+
+| Case at the boundary | Target contrast | Reference contrast | Target source share | Reference source share |
+|---|---:|---:|---:|---:|
+| Positive difference | 0.5000 | 0.2500 | 0.50644 | 0.59356 |
+| Equal contrast | 0.3651 | 0.3651 | 0.69356 | 0.40644 |
+
+At full precision the two products agree separately in each aperture. Both cases therefore give the same joint distribution of the counts at every exposure. A rule that declares an increase in at most 5% of the equal-contrast case must do so in at most 5% of this alternative as well. Wider allowed ranges contain the same witness pair. This is a worst-case impossibility result for these centres, contrast choices and two-bin data. A narrower range can still give poor finite-sample power, as F037 illustrates. Independently measured background or additional wavelength structure could distinguish the two cases.
+
+```python
+from math import sqrt, isclose
+
+e = (3.3 - sqrt(3.3**2 - 1.2)) / 2
+common = .50 * (.60 - e) / (.60 + e)
+assert isclose(common * (.60 + e), .50 * (.60 - e), abs_tol=1e-14)
+assert isclose(common * (.50 - e), .25 * (.50 + e), abs_tol=1e-14)
+print(e, common)
+```
