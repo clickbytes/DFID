@@ -8,6 +8,7 @@ using DFID.Sim.Machine;
 using static DFID.Sim.Cli.Files;
 
 const string usage = """
+dfid --version
 dfid geometry --scenario FILE --format json
 dfid observe SIDE SEED near|far image|probe NEW_DIRECTORY
 dfid noisy SIDE SEED near|far NOISE_SEED SD NEW_DIRECTORY
@@ -36,6 +37,7 @@ try
         case ["experiment", ..]: ExperimentCommands.Run(args); break;
         case ["memory", ..]: MemoryCommands.Run(args); break;
         case ["machine", ..]: MachineCommands.Run(args); break;
+        case ["--version"]: Console.WriteLine(typeof(ExperimentCommands).Assembly.GetName().Version?.ToString(3)); break;
         case ["--help"]: Console.WriteLine(usage); Console.WriteLine(MemoryCommands.Usage); Console.WriteLine(ExperimentCommands.Usage); break;
         case ["cpu-stream", var inputStream, var plan, var result]: StreamCommand.Run(inputStream, plan, [], result); break;
         case ["stream", var stream, var policy, .. var devices]: StreamCommand.Run(stream, policy, devices); break;
