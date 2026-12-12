@@ -31,6 +31,7 @@ A [worked example](docs/SOURCE-CONTRAST-BOUNDS.md#breaking-the-ambiguity-with-a-
 | If we see this | What we do next |
 |---|---|
 | Identical mixtures appear different when the wavelength scale moves | Measure a reference line alongside the sources and test the correction on a new session. |
+| Background light has a different spectrum in each path | [Measure both backgrounds](docs/SOURCE-CONTRAST-BOUNDS.md#when-both-apertures-see-the-same-background) with the sources off. Include the remaining uncertainty when deciding whether the regions differ. |
 | Faint signals get harder to recover as we read more channels | Compare grouping light before electronic readout with combining samples afterward. |
 | Two regions change rank when we change the weights | Show both comparisons. Total light gives brighter regions more influence. An average across regions gives each region an equal vote. |
 | Swapping the order of emitters leaves the spectrum identical | Report distance ordering as unknown and look for an independent distance measurement. |

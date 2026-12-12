@@ -128,3 +128,54 @@ for width in (1.9, 2., 2.1):
 ```
 
 Independent review identified two failure controls. At w = 2 a different equal-contrast scene with target fraction 0.50643824 has the same central count probability as the alternative and triggers the rule about 87.71% of the time. At w = 2 / Φ⁻¹((1 + line)/2) ≈ 1.42343, the background and the equal mixture of the lines have identical central mass. By symmetry they match in each of the four bins. The entire four-bin distribution then depends on the product fc, and the original F038 pair is again indistinguishable.
+
+## When both apertures see the same background
+
+**F040 · Exploratory analytical check.** Can a reference measurement protect the F039 decision against uncertainty in background width? Keep the two F038 scenes, independent counts conditional on fixed widths and 1600 detections per aperture. The reference now contributes another 1600 observations beyond the target used by F039. This comparison assumes both spectra are already available.
+
+Call the central counts T and R. Under the alternative, fewer source photons contribute in the target and more in the reference. For these widths, source photons are more likely to fall in the central band than background photons. Both changes therefore lower T − R. Declare the alternative when T − R ≤ k. Choose the largest integer k controlling false alarms at 5% over the stated range. Compare minimum power with 80%.
+
+| Width range | Widths | k | False alarm ceiling | Power floor |
+|---|---|---:|---:|---:|
+| 2 | Fixed | 32 | 4.74% | 98.88% |
+| 1.98–2.02 | Shared | 30 | 4.79% | 98.53% |
+| 1.98–2.02 | Separate | 25 | 4.72% | 95.52% |
+| 1.90–2.10 | Shared | 21 | 4.65% | 95.57% |
+| 1.90–2.10 | Separate | −3 | 4.72% | 25.72% |
+| 1.80–2.20 | Shared | 10 | 4.75% | 86.36% |
+| 1.80–2.20 | Separate | −38 | 4.89% | 0.015% |
+
+Bounds round outwards. For separate widths every pair in the square is allowed. At 1.90–2.10 the exact worst power rounds to 25.73%. Applying the shared cutoff of 21 when the actual widths are 2.10 in the target and 1.90 in the reference produces **25.45% false alarms**. A common width is a consequential calibration assumption even in this idealized example.
+
+**Continuous coverage.** Condition on R = r and sum the target binomial CDF at r + k against the reference mass. Widening the background decreases central probability. The rejection probability thus increases with target width and decreases with reference width. Opposite corners give the extremes for a square. Cover the shared diagonal with 400 small squares and use the same corner bounds in each. An allowed pair at k + 1 violates the false-alarm constraint in every row. The bounds cover intermediate widths subject to numerical precision. They do not include uncertainty in line shape or source fractions beyond the two witnesses.
+
+Replay the final Python block from the repository root with `python3 -` on standard input (base 67884e2, Python 3.13.5, NumPy 2.2.4, SciPy 1.15.3, about 1.5 s). All rows evaluated, no random draws or holdouts.
+
+```python
+from scipy.stats import norm,binom
+import numpy as np
+from math import sqrt
+e=(3.3-sqrt(3.3**2-1.2))/2
+s=norm.cdf(1)-norm.cdf(-3)
+n=1600
+r=np.arange(n+1)
+def tail(t,u,a,k):
+    def p(w,f):
+        b=2*norm.cdf(2/w)-1
+        return b+f*(s-b)
+    return binom.pmf(r,n,p(u,.5-a*e)) @ binom.cdf(r+k,n,p(t,.6+a*e))
+for err,k,j in [(.02,30,25),(.1,21,-3),(.2,10,-38)]:
+    lo,hi=2-err,2+err
+    edges=np.linspace(lo,hi,401)
+    for common,cut in [(True,k),(False,j)]:
+        cells=list(zip(edges[:-1],edges[1:])) if common else [(lo,hi)]
+        upper=max(tail(y,x,1,cut) for x,y in cells)
+        lower=min(tail(x,y,-1,cut) for x,y in cells)
+        witness=tail(lo if common else hi,lo,1,cut+1)
+        assert upper <= .05 < witness
+        print(err,common,cut,upper,lower,witness)
+print(tail(2,2,1,32),tail(2,2,-1,32),tail(2,2,1,33))
+print(tail(2.1,1.9,1,21))
+```
+
+Independent review reversed the conditioning and summed over T. On 101 equally spaced shared widths it found minimum power 95.61% for 1.90–2.10. The full 101 × 101 square reproduced both adverse corners. Even widths 1.91 and 1.90 give 5.17% false alarms at k = 21. Measure blank light simultaneously through both paths and repeat after setup changes. Report an upper bound on mismatch and carry it into the decision rule. An inconclusive blank comparison cannot establish equality.
