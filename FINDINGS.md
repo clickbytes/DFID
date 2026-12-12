@@ -115,6 +115,13 @@ The [forecast guide](docs/SPECTRAL-FORECASTS.md) explains which results apply to
 | F061 | Calibration failure | At 75% and 25% source shares, the uncorrected rule chose a winner on 94.78% of ties. Swapping the pair moved success from <0.001% to >99.99%. With exact shares, reallocating 204,800 events raised the worse success rate from 66.77% to 79.00%. | [Unequal shares](docs/SPECTRAL-RANK-CONTROL.md#results-with-unequal-source-shares) |
 | F062 | Adaptive scheduling bound | For the F059 pair and tie, reaching 80% correct on both orders with at most 5% winners on the tie requires a potentially distinguishing measurement in at least 77.5% of sessions. This assumes identical observation laws up to that measurement. | [Policy limit](docs/ADAPTIVE-OBSERVATION.md#a-limit-on-adaptive-schedules) |
 
+## Adaptive observation
+
+| ID | Evidence | Finding and scope | Source |
+|---|---|---|---|
+| F064 | Synthetic fixed schedules | Under measured blank subtraction, spending longer on the higher background changed worse-order success from 46.85% to 50.54% at unequal fractions and from 89.97% to 85.67% at equal fractions. | [One-hour test](docs/ADAPTIVE-RESULTS.md#f064--paying-for-the-background) |
+| F065 | Symmetry failure | With opposite background offsets, assuming symmetry declared winners on 53.15% of true ties against 1.27% with measured blank subtraction in one unequal-share setting. | [Paired calibration](docs/ADAPTIVE-RESULTS.md#f065--the-cost-of-assuming-symmetry) |
+
 ## Recording and reuse
 
 Append a row for each new material result, including null results, failed controls and reversals. Allocate the next unused F number. Keep old IDs stable. For corrections, link the superseding entry from the original row. Include the evidence type, conditions, outcome, limitation and a relative link to the reproducible report or archived run. Cite the register revision when exporting a document. Keep experimental proposals in the [research programme](docs/RESEARCH-PROGRAMME.md) or [bench protocol](docs/SPECTRAL-BENCH-PROTOCOL.md) until results exist.

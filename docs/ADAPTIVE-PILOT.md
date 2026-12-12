@@ -2,6 +2,8 @@
 
 This synthetic study asks whether a learned scheduler makes more correct comparisons than a simpler schedule in **one hour including overheads**. It follows the [adaptive observation design](ADAPTIVE-OBSERVATION.md). All times are simulated. No hardware performance or astronomical validation follows from a pass.
 
+[Fixed-time results and replay](ADAPTIVE-RESULTS.md) · [Standalone .NET research checker](../tools/AdaptivePilot)
+
 ## Sequence and controls
 
 1. Reproduce the [development count records](COUNT-DEVELOPMENT.md#independent-net-replay) independently in .NET. Require all eight record hashes, every signed decision, the four boundary checks, the aggregation controls and traversal invariance before using the scheduling results. The reserved count evaluation is a separate study and is excluded here.
