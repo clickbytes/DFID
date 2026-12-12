@@ -30,3 +30,17 @@ python3 sim/tests/evaluation.py
 ```
 
 The two toy scenarios both ranked A, B and C in that order. The planted candidate A had recall at 1 of 1 in both scenarios, compared with shuffled recall of 0.34 over 200 permutations. A different resolution, selection, epoch or support invalidates the affected comparison. The tests also check that a null feature, missing cross-covariance and singular covariance suppress the affected score. Changes to values that reverse the order or produce a tie produce instability or ambiguity. These are control outcomes for the software contract. They provide no estimate of ranking reliability on real regions.
+
+### Sensitivity to shared calibration
+
+A second synthetic control holds every feature value, support and marginal covariance fixed. It varies only the reference-to-A cross-covariance, set to a scalar ρ times the common marginal matrix. B and C retain zero cross-covariance. The difference covariance for A is 2(1 − ρ) times the marginal matrix, giving squared distance (8/15)/(1 − ρ) while the model remains nonsingular. B and C retain squared distances 32/15 and 128/15.
+
+| Shared weight ρ | A squared distance | S06 scenario outcome |
+|---:|---:|---|
+| 0 | 0.5333 | A, B, C |
+| 0.50 | 1.0667 | A, B, C |
+| 0.75 | 2.1333 | Ambiguous tie |
+| 0.90 | 5.3333 | B, A, C |
+| 1 | Unavailable | Unknown, singular covariance |
+
+Run `python3 tools/check_fingerprint_covariance.py` from the built checkout. The pooled ranking is unstable across the three supported, untied scenarios. Including the singular scenario produces an unknown overall result. The control demonstrates why assigning cross-covariance by default can change a scientific decision. The trial weights are illustrative.
