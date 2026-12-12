@@ -644,3 +644,51 @@ for separation, rate in ((1, 10), (2, 2)):
     print(separation, seconds[first], f"{power[first+1]:.3%}",
           np.count_nonzero(power[first:] < .8), seconds[sustained])
 ```
+
+## Value of measuring actual exposure duration
+
+The integer-threshold dip motivates a timing control. Suppose the instrument delivers any integer duration within w seconds of the scheduled duration, and both apertures see the same live interval. The rates, line shapes and calibration bounds are those of the fixed-time study. With accurate exposure metadata, a prespecified rule can choose a count threshold for each measured duration. Without it, one threshold must work across the entire window. The calculation assumes duration is independent of observed counts. A stopping time chosen from photon arrivals requires another model.
+
+For each second compute the smallest threshold allowed by the worst null and the largest allowed by the worst alternative. Known duration requires those intervals to be nonempty at every second in the window. A fixed threshold requires their intersection to be nonempty. Search all complete windows within 1–1800 s.
+
+| D | Timing tolerance | Earliest schedule with measured duration | Earliest schedule with fixed threshold | Fixed threshold |
+|---:|---:|---:|---:|---:|
+| 1 | ±0 s | 1352 s | 1352 s | 390 |
+| 1 | ±5 s | 1360 s | 1372 s | 395 |
+| 1 | ±30 s | 1385 s | 1456 s | 415 |
+| 2 | ±0 s | 1160 s | 1160 s | 127 |
+| 2 | ±5 s | 1165 s | 1172 s | 128 |
+| 2 | ±30 s | 1190 s | 1235 s | 133 |
+
+At ±30 s, recording actual live time saves 71 scheduled seconds in the first case and 45 in the second. These are exploratory timing scenarios. Measure live-time variation on the bench before assigning an operational budget. Retain the requested duration, measured integration time and wall time separately.
+
+Independent review with convolution of Poisson count distributions reproduced all four earliest ±30 s schedules. With a fixed threshold per window, the minimum powers at the first qualifying schedules were 0.800388 and 0.800424. Later windows can fail again when the threshold changes.
+
+Run after defining right_probability in the first reproduction. The assertions check both sides of each integer boundary. In particular, the alternative quantile itself is the largest permitted rejection threshold for these cases.
+
+```python
+from numpy.lib.stride_tricks import sliding_window_view
+from scipy.stats import skellam
+
+seconds = np.arange(1, 1801)
+for separation, rate in ((1, 10), (2, 2)):
+    def timed_counts(contrast, offset):
+        p = right_probability(separation, contrast, offset)
+        return skellam(seconds * rate * (p + .5), seconds * rate * (1.5 - p))
+
+    null = timed_counts(0, .025)
+    alternative = timed_counts(.25, -.025)
+    lower = null.isf(.05) + 1
+    upper = alternative.isf(.80)
+    assert np.all(null.sf(lower - 1) <= .05) and np.all(null.sf(lower - 2) > .05)
+    assert np.all(alternative.sf(upper - 1) >= .80) and np.all(alternative.sf(upper) < .80)
+    for tolerance in (0, 5, 30):
+        width = 2 * tolerance + 1
+        measured = sliding_window_view(lower <= upper, width).all(axis=1)
+        fixed = sliding_window_view(lower, width).max(axis=1)
+        feasible = fixed <= sliding_window_view(upper, width).min(axis=1)
+        first_measured = np.flatnonzero(measured)[0]
+        first_fixed = np.flatnonzero(feasible)[0]
+        print(separation, tolerance, seconds[first_measured + tolerance],
+              seconds[first_fixed + tolerance], int(fixed[first_fixed]))
+```
