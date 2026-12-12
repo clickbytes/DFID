@@ -1,0 +1,34 @@
+# Proposed spectral bench pilot
+
+Estimate how much contrast between two overlapping spectral components survives detector read noise and wavelength drift. The pilot measures three separate effects within the same apparatus. The photon-transfer acquisition measures the detector. Single-source acquisitions measure the spectral response and calibration. Known mixtures test prediction on held-out sessions. This is a draft for a future bench session.
+
+## Acquisition order
+
+| Stage | Capture | Result |
+|---|---|---|
+| Detector baseline | Darks and flat-field pairs at fixed gain and several exposure times | Conversion gain, temporal noise, clipping, drift and channel covariance |
+| Spectral baseline | A-only, B-only, dark and reference-line spectra at each grating setting | Empirical line profiles, background, centroid, width and relative throughput |
+| Calibration transfer | Repeated reference plus source captures at the centre and edges of the active detector region | Residual shift between the reference and science traces |
+| Held-out pilot | Balanced and shifted mixtures under each setting, randomly ordered and acquired in a later session | Bias, false alarms, power and uncertainty at the predicted contrast |
+
+Use the [instrument study](INSTRUMENT-INFORMATION.md) for detector frame counts and an EMVA 1288 measurement reference. Select A and B after measuring their profiles. Use a dark enclosure, stable illumination and fixed acquisition settings. Verify mixture truth through independent monitoring of source contributions before applying attenuation or combining their light. A prescribed drive current alone does not establish a known optical flux. If the measured line profiles depart from the Gaussian model, predict from the measured templates and record their separation and widths.
+
+## Design and controls
+
+- Start with two separations near 1 and 2 observed line SD. Target expected source-plus-background counts of 40, 400 and 6400 electrons per aperture where the detector can operate without clipping. Treat these as settings estimated from independent calibration. Retain every scored exposure, including weak realizations.
+- Test contrast zero and 0.25 at matched total source flux. Include A-only and B-only captures for template and cross-talk checks. Randomize condition order within session. Keep truth labels unavailable to the fitting stage during held-out analysis.
+- Preserve full raw spectra. Compare offline 2, 4 and 16 channels from the same raw frames, with propagated uncertainty. Add coarse acquisition as a separate arm only if the instrument groups charge before readout or reads fewer physical channels. Match elapsed time, optical feed and extraction aperture when comparing physical modes.
+- Fit baseline, centroid transfer and noise model on development captures. Repeat shared and differential wavelength-shift conditions on the evaluation session. Record measured residual shift with uncertainty. The forecast tolerances of 0.0054 and 0.0845 line SD describe particular ideal two-bin tests at 6400 detections per region. They are reference values for sensitivity tests.
+- Run the broadband sum as the negative control when apparent totals match. Use the measured full spectrum with an independently constrained shift as the positive control. Keep shifts and calibration labels out of the analysis input except where the arm explicitly supplies them.
+
+## Capture manifest
+
+Use one row per raw exposure. Record the acquisition ID, session and block IDs, UTC timestamp, raw path and SHA-256, arm, exposure and elapsed seconds, gain setting, detector temperature, channel mode, detector position, wavelength calibration ID, aperture and background definitions. Retain reference captures and bad-channel masks as linked records. A truth table keyed by acquisition ID contains realized source rates, contrast, uncertainty and applied shift. Predictions retain the frozen calibration ID and declare their supported estimand, interval, score and abstention status. Unknown entries have explicit status fields.
+
+## Decision procedure
+
+Use the first session to estimate calibration and simulate the second session from those estimates. Freeze decision thresholds and code revision before decoding held-out labels. Compare predicted and observed residual variance, read covariance, contrast bias, interval coverage and detection rates. Report all results by acquisition arm and count budget. Use binomial confidence intervals for independent trials and account for session effects by holding out complete sessions. A pilot with too few independent trials for a meaningful confidence bound can estimate rates for a subsequent validation run.
+
+For a positive detection result, the proposed screening targets are an upper 95% confidence bound of 5% on false alarms and a lower 95% confidence bound of 80% on power for the fixed contrast. A variance or drift discrepancy first points to measurement-model revision. A failure confined to the low-signal fine readout arm motivates a comparison with coarse physical readout at matched elapsed time. Report calibration transfer failures even when a spectral fit converges. Reserve a fresh evaluation session after each model revision.
+
+The [paired forecast](SPECTRAL-PAIR-FORECAST.md) provides the operating-point calculations. The [readout study](SPECTRAL-READOUT-INFORMATION.md) provides the shape, allocation and low-light comparisons. Report which assumptions held in the bench data and which tests remain conditional on synthetic profiles.

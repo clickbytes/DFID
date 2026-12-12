@@ -87,3 +87,5 @@ Borrow a monochrome camera with linear raw output, fixed gain and exposure, a st
 Spend next on readout if measured read variance dominates and cadence is fixed, on optical throughput or background control if counting noise dominates, and on an independent observable if the target lies in a null direction. Once a design passes, profile the existing .NET CLI on representative cubes for time per stage, peak memory, bytes moved and retained accuracy. Compare CPU and GPU under the same inference tolerance. Keep near-memory and QPU options contingent on a measured bottleneck.
 
 The paired-region follow-up quantifies how finite reference counts and differential wavelength drift change power and false alarms. See the [paired spectral forecast](SPECTRAL-PAIR-FORECAST.md).
+
+The [proposed spectral bench protocol](SPECTRAL-BENCH-PROTOCOL.md) specifies acquisition controls, capture records and the held-out decision procedure.
