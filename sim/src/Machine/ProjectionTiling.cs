@@ -28,13 +28,22 @@ public sealed record TilePlan(int Side, int Slabs, int Width)
         return new MachineTrace(MachineTrace.Version, tiles);
     }
 
+    // Geometry-only overload for the CPU benchmark. It never accepts device rates.
+    internal static int MaxFit(int side, int slabs, long capacity, long block, long metadata)
+    {
+        if (side is < 1 or > 256 || slabs is not (1 or 4) || side % slabs != 0 ||
+            capacity <= 0 || block <= 0 || metadata <= 0)
+            throw new ArgumentException("Invalid capacity or slab geometry.");
+        long slots = capacity / checked(block + metadata);
+        return (int)Math.Min(side, slots * block / (8L * (side + slabs)));
+    }
+
     internal static int MaxFit(int side, int slabs, PlacementProtocol spec)
     {
         var row = new TilePlan(side, slabs, side);
         row.Validate();
         spec.Validate();
-        long slots = spec.BankWorkingBytes / checked(spec.BlockBytes + spec.MetadataPerBlock);
-        int width = (int)Math.Min(side, slots * spec.BlockBytes / (8L * (side + slabs)));
+        int width = MaxFit(side, slabs, spec.BankWorkingBytes, spec.BlockBytes, spec.MetadataPerBlock);
         var model = new PlacementModel(spec);
         bool Fits(int w) => model.Footprint(row.Chunk(0, w)) <= spec.BankWorkingBytes;
         if ((width > 0 && !Fits(width)) || (width < side && Fits(width + 1)))
