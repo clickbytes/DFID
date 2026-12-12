@@ -30,6 +30,8 @@ The [first contrast curve](docs/INTRINSIC-RECOVERY.md#contrast-against-science-a
 
 A [two-channel limit](docs/TWO-BIN-SHIFT-LIMIT.md#results) shows when to stop increasing exposure. If the two wavelength scales can each move independently by 0.09 of a line width (one standard deviation), identical mixtures can look exactly like mixtures whose contrasts differ by 0.25. We need an independent wavelength reference or more spectral information to distinguish those cases.
 
+The current [hardware comparison](docs/REGISTRATION-CHOICE.md#sensitivity-to-the-analysis-and-the-channel-edges) is close enough that a different way of bounding errors changes which design looks faster. Measure actual overhead, noise and throughput before selecting a camera.
+
 ## What could change our direction?
 
 | If we see this | What we do next |

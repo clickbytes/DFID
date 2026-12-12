@@ -101,6 +101,7 @@ The [forecast guide](docs/SPECTRAL-FORECASTS.md) explains which results apply to
 |---|---|---|---|
 | F054 | Exact two-bin ambiguity | At independent shift bounds of at least 0.0879266851 line SD, equal contrasts of 0.125 and unequal contrasts of 0.25 and 0 can have identical count laws with source shares of one half. | [Shift limit](docs/TWO-BIN-SHIFT-LIMIT.md#results) |
 | F055 | Matched exposure budgets | At equal reference and science rates, a 0.01 line SD transfer allowance reversed the ordering of two conservative budgets for a calibrated two-bin test and a four-bin score. | [Calibration trade-off](docs/REGISTRATION-CHOICE.md#results) |
+| F056 | Analysis sensitivity | At perfect transfer and equal rates a tighter four-bin bound cut the calibrated advantage from 5186 to 70 mean event intervals per path. A small edge change reversed the ordering. | [Response range](docs/REGISTRATION-CHOICE.md#sensitivity-to-the-analysis-and-the-channel-edges) |
 
 ## Recording and reuse
 
