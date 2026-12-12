@@ -34,6 +34,8 @@ An independent reconstruction used arbitrary-precision modular interpolation and
 
 Do not use the first two designs for the proposed independent streams without resolving this structure. The counter design is a candidate for a development check. This audit detects dependence in synchronous triples. It does not show that a two-aperture detection rate is biased, that the historical S04 results change, or that a generator passing these two checks is independent.
 
+A [binary control](STREAM-BIN-CONTROL.md) tests whether the relation survives a threshold applied to each draw.
+
 ## Reproduce
 
 From the repository root at base 27f9379 use the SDK selected by the simulator (10.0.405 here). Save the following standalone diagnostic as `comparison.cs` in a fresh directory under `sim/runs`. Alternatively run the extraction command below from a checkout containing this document. The [recorded output](evidence/F051.txt) contains the runtime followed by the seeds or seed coordinates, first output per stream and both six-element hit counts for each arm in table order. The combined run took about 2.3 s including compilation.

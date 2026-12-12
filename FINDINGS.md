@@ -90,6 +90,7 @@ The [forecast guide](docs/SPECTRAL-FORECASTS.md) explains which results apply to
 | ID | Evidence | Finding and scope | Source |
 |---|---|---|---|
 | F051 | .NET development check | With adjacent labels 60000 of 60000 triples satisfied a modular relation. Hashing only the seed left 571 matches in a seed-dependent check. A full key and counter yielded none on these draws. | [Stream audit](docs/COUNT-STREAM-AUDIT.md#results) |
+| F052 | Binary diagnostic | Direct streams agreed on the same side 768 times in 10000 positions versus an independent prediction interval of 48–112. All designated pair summaries passed. | [Binary control](docs/STREAM-BIN-CONTROL.md#results) |
 
 ## Recording and reuse
 
