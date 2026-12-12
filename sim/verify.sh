@@ -5,3 +5,8 @@ set -eu
 cd "$(dirname "$0")"
 dotnet build -c Release
 python3 tests/check.py
+python3 tests/science.py
+python3 tests/instrument.py
+python3 tests/machine.py
+python3 tests/calibration.py
+python3 tests/stream.py

@@ -1,0 +1,8 @@
+{
+  "schema": "dfid-acquisition/1",
+  "policies": {
+    "regular": {"capacity": 4, "burst": 1, "storage_bytes_per_ns": 2, "storage_latency_ns": 1000, "failed_frame": null, "stall_ns": 0},
+    "burst": {"capacity": 4, "burst": 4, "storage_bytes_per_ns": 2, "storage_latency_ns": 1000, "failed_frame": null, "stall_ns": 0},
+    "storage_fault": {"capacity": 4, "burst": 1, "storage_bytes_per_ns": 2, "storage_latency_ns": 1000, "failed_frame": 0, "stall_ns": 500000}
+  }
+}

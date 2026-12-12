@@ -16,6 +16,10 @@ dfid reconstruct OBSERVATION
 dfid evaluate TRUTH ESTIMATE
 dfid replay TRACE MACHINE serial|des
 dfid calibrate PROTOCOL
+dfid machine trace SIDE SEED
+dfid machine replay TRACE PROFILE
+dfid instrument SETTINGS NEW_DIRECTORY
+dfid stream STREAM POLICY PROFILE [PROFILE ...]
 """;
 
 try
@@ -23,10 +27,11 @@ try
     var observe = new Observe(new SheetProjector());
     switch (args)
     {
-        case ["machine", ..]: DFID.Sim.Cli.MachineCommands.Run(args); break;
+        case ["machine", ..]: MachineCommands.Run(args); break;
         case ["--help"]: Console.WriteLine(usage); break;
-        case ["calibrate", var protocol]: DFID.Sim.Cli.CalibrationCommand.Run(protocol); break;
-        case ["instrument", var settings, var target]: DFID.Sim.Cli.InstrumentCommands.Run(settings, target); break;
+        case ["stream", var stream, var policy, .. var devices]: StreamCommand.Run(stream, policy, devices); break;
+        case ["calibrate", var protocol]: CalibrationCommand.Run(protocol); break;
+        case ["instrument", var settings, var target]: InstrumentCommands.Run(settings, target); break;
         case ["geometry", "--scenario", var path, "--format", "json"]:
             Console.WriteLine(Json(new CalculateGeometry(StaticAlignedGeometry.Calculate).Run(Scenario(path))));
             break;
