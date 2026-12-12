@@ -3,14 +3,27 @@
 Work from the sim directory of the DFID checkout. The user authorized this CLI research sandbox inside DFID. The parent science and evidence limits remain in force. Read README.md, ../docs/RESEARCH-PROGRAMME.md and ../docs/SIMULATOR-PLAN.md first. Scientific semantics live in ../docs/TEMPORAL-RECONSTRUCTION.md and ../docs/FINGERPRINTS.md. See ../docs/DEPENDENCIES.md and ../docs/GRAPH-PLAN.md before integration. Keep documentation and code in English. Keep the engine console-only. Do not change sibling repositories, duplicate upstream solvers or promote software checks to research gates.
 
 ## Resume here
-The [C8 scene transfer pilot](../docs/SCENE-TRANSFER-RESULTS.md) tests the C7 recommendation on tilted sheets, shells and transverse bands. Seeds 130000–130015 are open for regression.
-The [C7 cost frontier](../docs/COST-FRONTIER-RESULTS.md) reuses the C3 allocation model at four total budgets. Seeds 120000–120015 are open for regression.
-The [C6 epoch uncertainty pilot](../docs/EPOCH-UNCERTAINTY-RESULTS.md) propagates synthetic position, velocity and evolution variance. Replay with `python3 tests/epoch_uncertainty.py` from sim.
-The [C5 coverage audit](../docs/STRATIFIED-COVERAGE-RESULTS.md) compares pointwise intervals by scene and density. Seeds 100000–100031 are open for regression.
-The [C4 results](../docs/OVERLAP-RESULTS.md) quantify the uncertainty of a difference of two means with partially shared calibration. Replay with `python3 tests/overlap.py` from sim.
-The [C3 results](../docs/NOISE-RESULTS.md) test the C1 designs under independent noise at a fixed field budget. Replay with `python3 tests/noise.py` from sim. Seeds 82000–82031 are open for regression.
 
-Start with the [0.4 preview report](../docs/SPRINT-V04.md) and [C1/C2 protocol](../docs/RESOLUTION-PROTOCOL.md). Run `./verify.sh` and `python3 tests/resolution.py --full` from sim. Seeds 81000–81007 are open for regression only. Preserve the fixed-detector control and the fine reference field. Freeze a separate protocol before C3.
+Start with the [C1–C8 report and original build references](../docs/V04-RESULTS.md). The [release index](../releases/README.md) links the preview 2 executable, sources, evidence and checksums. Run `./verify.sh` from sim. Run the two repository-level checks after building.
+
+```sh
+python3 ../tools/check_depth_channel_design.py --simulate --cli ./dfid
+python3 ../tools/check_fingerprint_covariance.py
+```
+
+All C-series cases have been opened. Use these ranges for regression only.
+
+| Study | Seed range | Additional replay |
+|---|---|---|
+| C1–C2 | 81000–81007 for C1, exhaustive 16-bit binary control for C2 | `python3 tests/resolution.py --full` |
+| C3 | 82000–82031 | `python3 tests/noise.py` |
+| C4 | 90000–98191 | `python3 tests/overlap.py` |
+| C5 | 100000–100031 | `python3 tests/stratified_coverage.py` |
+| C6 | 110000–118191 | `python3 tests/epoch_uncertainty.py` |
+| C7 | 120000–120015 | `python3 -B tests/cost_frontier.py` |
+| C8 | 130000–130015 | `python3 tests/scene_transfer.py` |
+
+Preserve the fixed-detector C1 control and the fine reference field. C8 limits how broadly the C7 detector choice transfers. The [mixed-channel plan](../docs/DEPTH-CHANNEL-PILOT-PLAN.md) is a draft with unopened evaluation cases. The [fingerprint evidence plan](../docs/FINGERPRINT-EVIDENCE-PLAN.md) documents the existing synthetic OBS audit and admission requirements for a future physical study.
 
 For the baseline, read the [0.3.0 decisions](../docs/SPRINT-V03.md). B1–B9 are implemented, including negative decisions. Run `./verify.sh` and `./depth.sh runs/repeat-03`. Keep seeds 62000–62031, 66000, 67000–67004, 71000–71599 and 74000–74039 for regression only. Hardware captures stay frozen. Use `experiment compare` for new exploratory scenes. PlaneEstimates borrows observed values while fitting and scoring. Keep target arrays unchanged until replay is complete. Machine policy cannot change observation noise.
 
