@@ -3,6 +3,7 @@ namespace AdaptivePilot;
 enum Action { ScienceA, ScienceB, BlankA, BlankB }
 enum Split { Equal, LongA, LongB }
 enum Choice { Unknown, A, B }
+enum Readout { Unspecified, FoldedBands, AmbiguousLeftRight }
 enum Estimator { Measured, Symmetric, ExactFraction, EqualFraction }
 
 readonly record struct Exposure(int Plus, int Minus, double Seconds)
@@ -25,7 +26,7 @@ readonly record struct Blanks(Exposure A, Exposure B)
         B.Rate > A.Rate ? Split.LongB : Split.Equal;
 }
 
-readonly record struct Readings(PathData A, PathData B)
+readonly record struct Readings(PathData A, PathData B, Readout Readout)
 {
     public double Live => A.Live + B.Live;
     public int SlotsUsed => checked((int)((Live - 1074) / 624));
@@ -43,7 +44,7 @@ static class Ranking
 {
     const double Width = .005637689664655;
     public static Choice Decide(Readings data) =>
-        Decide(Estimate(data.A), Estimate(data.B));
+        data.Readout == Readout.FoldedBands ? Decide(Estimate(data.A), Estimate(data.B)) : Choice.Unknown;
 
     public static Choice Decide(Response a, Response b)
     {

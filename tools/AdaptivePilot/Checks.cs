@@ -11,7 +11,7 @@ static class Checks
     {
         var zero = new PathData(new(100, 100, 5), new(200, 200, 10));
         Require(!Ranking.Estimate(zero).Valid && !Ranking.Estimate(default).Valid, "missing source");
-        Require(Ranking.Decide(new Readings(zero, zero)) == Choice.Unknown, "empty comparison");
+        Require(Ranking.Decide(new Readings(zero, zero, Readout.FoldedBands)) == Choice.Unknown, "empty comparison");
         Require(!Ranking.Diagnostic(new(99, 1, 1), .25).Valid, "invalid response");
         var a = new Response(.1, .0001);
         var b = new Response(.3, .0001);
@@ -39,6 +39,11 @@ static class Checks
         var other = new Instrument("independent", Scene.FromId(0));
         other.Start(0);
         Require(initial != other.FirstPair, "distinct namespaces");
+        var strong = new Readings(new(new(10000, 10000, 1), new(10, 10, 1)),
+            new(new(15000, 5000, 1), new(10, 10, 1)), Readout.FoldedBands);
+        Require(Ranking.Decide(strong) == Choice.A &&
+            Ranking.Decide(strong with { Readout = Readout.AmbiguousLeftRight }) == Choice.Unknown &&
+            Ranking.Decide(strong with { Readout = Readout.Unspecified }) == Choice.Unknown, "readout guard");
         var table = new Values("probe", Decisions.States, 4);
         Require(table.Next(initial, null) == Decisions.ReduceVariance(initial), "unseen state");
         table.Observe(0, 3, 1);

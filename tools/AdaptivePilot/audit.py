@@ -61,6 +61,10 @@ def increments(data):
 def audit_draws(data, cell, phase, broad=False):
     samples = increments(data)
     expected = means(cell, broad)
+    if phase == "ambiguous":
+        expected = np.tile(TIMES[:, None] * np.array([[.5319134937672008, .4680865062327992]]), (2, 1, 1))
+        expected[:, 6:] = TIMES[6:, None] * .25
+        expected *= 100
     # Independent inverse CDF and stream implementation for beginning, middle and end.
     key = hashlib.sha256(f"dfid-schedule/1|{phase}|{cell}".encode()).digest()
     for trial in (0, 1, len(data)//2, len(data)-1):

@@ -35,6 +35,7 @@ sealed class Instrument
     static readonly double[] Intervals = [624, 2.5, 621.5, 5, 619, 7.5, 537, 624, 624];
     readonly Poisson[] quantiles = new Poisson[36];
     readonly Draws stream;
+    readonly Readout readout = Readout.FoldedBands;
     readonly Exposure[] cumulative = new Exposure[18];
 
     public Instrument(string phase, Scene scene)
@@ -43,6 +44,17 @@ sealed class Instrument
         SetPath(0, scene.FractionA, scene.SourceA, scene.BlankA);
         SetPath(9, scene.FractionB, scene.SourceB, scene.BlankB);
     }
+
+    // Dedicated branch for the F059 ambiguity check. It has no scene labels.
+    private Instrument(string phase, double sourceRight)
+    {
+        readout = Readout.AmbiguousLeftRight;
+        stream = new Draws($"dfid-schedule/1|{phase}|0");
+        SetPath(0, .5, sourceRight, .5);
+        SetPath(9, .5, sourceRight, .5);
+    }
+
+    public static Instrument Ambiguous() => new("ambiguous", 2 * (.5319134937672008 - .25));
 
     void SetPath(int path, double f, double signal, double background)
     {
@@ -76,23 +88,24 @@ sealed class Instrument
     {
         int i = split switch { Split.Equal => 3, Split.LongA => 5, Split.LongB => 1,
             _ => throw new ArgumentOutOfRangeException(nameof(split)) };
-        return new(new(cumulative[i], Initial.A), new(cumulative[9 + 6 - i], Initial.B));
+        return new(new(cumulative[i], Initial.A), new(cumulative[9 + 6 - i], Initial.B), readout);
     }
 
-    public Readings FirstPair => new(new(cumulative[0], Initial.A), new(cumulative[9], Initial.B));
+    public Readings FirstPair => new(new(cumulative[0], Initial.A), new(cumulative[9], Initial.B), readout);
 
     public Readings Extend(Readings r, Action action)
     {
         if (r.SlotsUsed is not (2 or 3)) throw new ArgumentException("Expected 2 or 3 slots");
         static int ScienceIndex(Exposure current) => current.Seconds == 624 ? 2 : 4;
         static int BlankIndex(Exposure current) => current.Seconds == 537 ? 7 : 8;
-        var (a, b) = r;
+        if (r.Readout != readout) throw new InvalidDataException("Mismatched instrument");
+        var (a, b, _) = r;
         Readings next = action switch
         {
-            Action.ScienceA => new(new(cumulative[ScienceIndex(a.Science)], a.Blank), b),
-            Action.ScienceB => new(a, new(cumulative[9 + ScienceIndex(b.Science)], b.Blank)),
-            Action.BlankA => new(new(a.Science, cumulative[BlankIndex(a.Blank)]), b),
-            Action.BlankB => new(a, new(b.Science, cumulative[9 + BlankIndex(b.Blank)])),
+            Action.ScienceA => new(new(cumulative[ScienceIndex(a.Science)], a.Blank), b, readout),
+            Action.ScienceB => new(a, new(cumulative[9 + ScienceIndex(b.Science)], b.Blank), readout),
+            Action.BlankA => new(new(a.Science, cumulative[BlankIndex(a.Blank)]), b, readout),
+            Action.BlankB => new(a, new(b.Science, cumulative[9 + BlankIndex(b.Blank)]), readout),
             _ => throw new ArgumentOutOfRangeException(nameof(action))
         };
         if (next.Live != r.Live + 624) throw new InvalidDataException("Invalid exposure prefix");

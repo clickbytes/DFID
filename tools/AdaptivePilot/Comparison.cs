@@ -19,7 +19,18 @@ static class Comparison
         Evidence.Run(output, root => Run(root, policies, "select", 4096));
     }
 
-    static void Run(string root, Policies policies, string phase, int n)
+    public static void Assess(string policyPath, string output)
+    {
+        Policies policies = Policies.Load(policyPath, FrozenPolicy);
+        Evidence.Run(output, root =>
+        {
+            AmbiguityControl.Run(root, policies.MonteCarlo[0]);
+            Run(root, policies, "assess", 32768);
+            Run(root, policies, "wide", 32768, true);
+        });
+    }
+
+    static void Run(string root, Policies policies, string phase, int n, bool broad = false)
     {
         string[] names = Names(policies);
         using var summary = File.CreateText(Path.Combine(root, $"{phase}.csv"));
@@ -29,7 +40,7 @@ static class Comparison
             string.Join(',', Enumerable.Range(0, 19).Select(i => $"plan{i}")));
         for (int id = 0; id < Scene.Count; id++)
         {
-            Scene scene = Scene.FromId(id);
+            Scene scene = Scene.FromId(id, broad);
             Instrument sensor = new(phase, scene);
             Tally[] scores = new Tally[names.Length];
             int[][] plans = names.Select(_ => new int[19]).ToArray();

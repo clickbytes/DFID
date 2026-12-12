@@ -226,6 +226,29 @@ def check_training(root):
     assert z < 5.5 and zv < 5.5
 
 
+def ambiguity(root):
+    policy = load_policy(Path(__file__).resolve().parents[2] / "docs/evidence/adaptive-v1/policy.csv")
+    dtype = np.dtype([("inputs", "<i4", (2, 9, 2)), ("trace", "u1", (3, 3))])
+    data = np.fromfile(root / "ambiguous.bin", dtype=dtype)
+    assert len(data) == 8192
+    z, zv = audit_draws(data["inputs"], 0, "ambiguous")
+    assert z < 5.5 and zv < 5.5
+    schedules, decisions = audited_plans(data["inputs"], {k: preferred(v) for k, v in policy.items()})
+    i = METHODS.index("MonteCarlo")
+    with (root / "ambiguous.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 6
+    for j in range(3):
+        trace = data["trace"][:, j]
+        np.testing.assert_array_equal(trace[:, 0], schedules[:, i])
+        np.testing.assert_array_equal(trace[:, 1], 0)
+        np.testing.assert_array_equal(trace[:, 2], decisions[:, i])
+        for k, mode in enumerate(["declared", "mislabelled"]):
+            unknown, a, b = np.bincount(trace[:, 1+k], minlength=3)
+            assert list(rows[2*j+k].values()) == list(map(str, [ORDERS[j], mode, a, b, unknown]))
+    print(f"PASS {len(data):,} coupled triples, mean z={z:.4f}, variance z={zv:.4f}")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions required")
@@ -233,5 +256,9 @@ if __name__ == "__main__":
     verify_hashes(root)
     if (root / "policy.csv").is_file():
         check_training(root)
+    elif (root / "assess.bin").is_file():
+        ambiguity(root)
+        comparison(root, "assess", 32768)
+        comparison(root, "wide", 32768, True)
     else:
         comparison(root, "select", 4096)
