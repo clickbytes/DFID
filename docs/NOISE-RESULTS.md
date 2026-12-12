@@ -24,3 +24,18 @@ python3 sim/tests/noise.py
 ```
 
 The Python audit recomputes the exposure and variance identities, verifies complete pairing and zero-noise controls, recomputes summaries and checks a full replay against the archived scores.
+
+## Intermediate detector
+
+The mean RMSE across structured scenes ranks 32² first among the three sampled detector sizes at K = 1 and reference SD 0.005. For the other five positive-noise settings, 16² ranks first.
+
+| Reference SD | K | 16² | 32² | 64² |
+|---:|---:|---:|---:|---:|
+| 0.005 | 1 | 0.055205 | 0.054925 | 0.056796 |
+| 0.005 | 4 | 0.034408 | 0.036125 | 0.195370 |
+| 0.02 | 1 | 0.055904 | 0.058392 | 0.080604 |
+| 0.02 | 4 | 0.039632 | 0.067972 | 0.425138 |
+| 0.05 | 1 | 0.059519 | 0.073361 | 0.157611 |
+| 0.05 | 4 | 0.059514 | 0.153022 | 0.459786 |
+
+This descriptive ranking uses the opened C3 scores. The protocol's paired decision compares 16² and 64².
