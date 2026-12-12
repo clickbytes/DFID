@@ -4,7 +4,9 @@ Work from the sim directory of the DFID checkout. The user authorized this CLI r
 
 ## Resume here
 
-Start with [the A1–A5 results](../docs/SPRINT-V02.md). Run `./volume.sh runs/replication` after verification. Both volume studies and A1 holdouts are open. Preserve the negative matched-precision and CPU results. VolumeGenerator owns the synthetic fields, VolumeReadings is the blind input, VolumeInference estimates slab means, and VolumeAudit scores them. ExperimentCommands connects these operations to the console.
+Read the [0.3.0 decisions](../docs/SPRINT-V03.md) first. B1–B9 are implemented, including negative decisions. Run `./verify.sh` and `./depth.sh runs/repeat-03`. Keep seeds 62000–62031, 66000, 67000–67004, 71000–71599 and 74000–74039 for regression only. Hardware captures stay frozen. Use `experiment compare` for new exploratory scenes. PlaneEstimates borrows observed values while fitting and scoring. Keep target arrays unchanged until replay is complete. Machine policy cannot change observation noise.
+
+For earlier investigations start with [the A1–A5 results](../docs/SPRINT-V02.md). Run `./volume.sh runs/replication` after verification. Both volume studies and A1 holdouts are open. Preserve the negative matched-precision and CPU results. VolumeGenerator owns the synthetic fields, VolumeReadings is the blind input, VolumeInference estimates slab means, and VolumeAudit scores them. ExperimentCommands connects these operations to the console.
 
 Read the [implementation and research flow](../docs/IMPLEMENTATION-FLOW.md) and [reviewed evidence](evidence/2026-12-12/REPORT.md). The first implementation pass reaches I09 with an abstention on hardware ranking.
 

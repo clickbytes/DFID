@@ -2,7 +2,33 @@
 
 Read [AGENTS.md](AGENTS.md) to continue development and the [research programme](../docs/RESEARCH-PROGRAMME.md) for experimental decisions. This module is part of the [DFID checkout](../README.md). It shares the parent examples and research documents.
 
-## 3D experiments
+## Quick start for 0.3.0
+
+Use Linux with .NET 10 SDK. Run from the checkout root. The optional Git checkouts are unnecessary. Output directories must be new.
+
+```sh
+(cd sim && dotnet build -c Release)
+./sim/dfid --version
+./sim/dfid experiment compare --universe gaussian-cloud --grid 256 --distance 1000ly \
+  --budget 1 --setup 0.05 --read-fraction 0.25 --bank-bytes 65536 --seed 42 --output sim/runs/example
+cat sim/runs/example/REPORT.md
+(cd sim/runs/example && sha256sum --quiet -c SHA256SUMS)
+```
+
+If this checkout has an SDK in sim/.dotnet, `./sim/verify.sh` selects it and builds the simulator before running the tests. The full tests use Python 3.10+ and GNU command-line tools. For [the B1–B9 results and execution flow](../docs/SPRINT-V03.md), run `./sim/depth.sh runs/repeat-03` after verification. Both scripts resolve output paths from sim.
+
+| Operation after `./sim/dfid experiment` | Purpose |
+|---|---|
+| `compare --universe all --grid 256 --output sim/runs/all` | One compact report for six scenes, two geometries, two estimators and virtual placement |
+| `planes sim/runs/all/config.json sim/runs/replay` | Repeat only the scientific calculation |
+| `allocation 0.05 0.05 0.25 1` | Inspect independent Gaussian noise versus setup and observation budget |
+| `sparse sim/runs/demo/observations.json` | Apply the experimental prior to a dense run's blind input |
+| `tiling sim/protocols/placement-v1.json` | Sweep synthetic bank capacities and projection widths |
+| `--help` | Display remaining commands and supported scenes |
+
+The compact path supports 16³ through 256³ and complete measurements. Each geometry needs reading SD in [0.025, 0.25]. The budget and the bank size affect different calculations. Interpretation depends on the cost model. The sparse candidate reduced some voxel errors and failed the interval coverage screen. The dense path below retains raw arrays through 128³ and supports missing readings.
+
+## Dense 3D experiments
 
 Use Linux, .NET 10 SDK, Python 3.10+ and GNU command-line tools. Run from the repository root with fresh output paths.
 

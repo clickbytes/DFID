@@ -1,6 +1,6 @@
 # DFID.Sim implementation and research flow
 
-See [the v0.2 study](SPRINT-V02.md) for the A1–A5 execution flow, archived controls and next experiments.
+See [the 0.3.0 research report](SPRINT-V03.md) for the B1–B9 execution flow and decisions. See [the v0.2 study](SPRINT-V02.md) for the A1–A5 execution flow, archived controls and next experiments.
 
 **Current checkpoint.** I01–I09 now have a runnable path through the [local report](../sim/evidence/2026-12-12/REPORT.md). The decision is to withhold hardware ranking. The diagrams describe dependencies for a fresh implementation or replication. Start by reproducing the current report before changing a model.
 

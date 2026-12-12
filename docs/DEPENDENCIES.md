@@ -1,7 +1,7 @@
 # Portfolio map — use knowledge, do not duplicate it
 ![Portfolio](../assets/05-portfolio.svg)
 
-Reviewed the accessible Clickbytes repository inventory (67 entries at the time of this concept pass, including unrelated and empty repositories) and selected relevant README/contract files, not all code or claims. Count is an inventory snapshot, not an exhaustive audit. This document contains direct references only: **no code copied, no git submodules installed**, and no upstream modification. The branch links below are living sources. Relevant inspected blob SHAs are recorded where available (blob IDs, not commit pins). A future executable integration must pin commits, audit licenses and verify interfaces and claim status.
+Reviewed the accessible Clickbytes repository inventory (67 entries at the time of this concept pass, including unrelated and empty repositories) and selected relevant README/contract files, not all code or claims. Count is an inventory snapshot, not an exhaustive audit. That initial pass used direct references only. The simulator now records [nine optional pinned checkouts](UPSTREAM-CONTRACTS.md). No upstream code has been copied or modified. The branch links below are living sources. Relevant inspected blob SHAs are recorded where available (blob IDs, not commit pins). A future executable integration must pin commits, audit licenses and verify interfaces and claim status.
 
 | Ownership | Role in DFID | Read / evidence boundary |
 |---|---|---|
