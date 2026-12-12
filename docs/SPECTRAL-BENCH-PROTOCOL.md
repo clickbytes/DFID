@@ -106,3 +106,31 @@ for correlation in (.02, .10):
             print(sessions, n, lower_bins - 1, minimum_true, f"{chance:.1%}")
             break
 ```
+
+## Precision and coverage of the reference transfer
+
+Measure reference centroids alongside science-trace centroids using the same stable input in a calibration sequence. Fit any position and temperature adjustment on development data. On held-out sessions, predict the science shift from the reference and measure the residual in wavelength and science line SD. Retain the centroid measurement variance separately from the transfer scatter. Use repeated captures within each session to diagnose read noise and repeatability. Use independently reset sessions to evaluate extremes of the transfer residual.
+
+The two-bin forecast at 6400 detections per region gives residual shift bounds of 0.0054 line SD for D = 1 and 0.0845 line SD for D = 2. To resolve those shifts in a calibration measurement, a useful precision target is a 95% Gaussian measurement half-width no larger than the bound. For an ideal Gaussian calibration line with the same width as the science line, the centroid standard deviation is 1/√N in line SD units. The table gives the implied calibration photon counts.
+
+| Shift bound | One centroid compared with an exact wavelength | Two independently measured centroids, photons per centroid |
+|---:|---:|---:|
+| 0.0054 line SD | 131,738 | 263,475 |
+| 0.0845 line SD | 539 | 1077 |
+
+For another line width, multiply the unrounded counts by the squared ratio of its width to the science line width. The calculation uses signal photons and assumes no background, pixel sampling penalty, read noise or systematic bias. It estimates the precision of the calibration measurement and cannot certify the physical residual bound. If measurement error occupies most of the tolerance, increase reference counts or report that transfer stability is unresolved.
+
+Report session-level exceedances of the tolerance as an additional diagnostic. With zero exceedances in 59 independent sessions, the exact one-sided 95% upper bound on the exceedance rate is below 5%. A 1% upper bound takes 299 independent sessions with zero exceedances. Repeated centroids within a session do not satisfy this independence assumption. This diagnostic estimates a tail rate under repeatable conditions. The power guarantee of a deterministic shift bound requires separate justification if rare excursions are possible.
+
+```python
+from math import ceil, log
+from statistics import NormalDist
+
+z = NormalDist().inv_cdf(.975)
+for tolerance in (.0054, .0845):
+    one = (z / tolerance)**2
+    print(tolerance, ceil(one), ceil(2 * one))
+
+for allowed_exceedance in (.05, .01):
+    print(allowed_exceedance, ceil(log(.05) / log(1 - allowed_exceedance)))
+```
