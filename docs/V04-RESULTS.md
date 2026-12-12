@@ -15,4 +15,6 @@ Choose detector geometry jointly with exposure and expected scene structure. The
 
 Use the [console instructions](../sim/README.md) to build the simulator. Run the study commands with new output directories, then use the corresponding audit from each report. The repository verifiers repeat every C-series pilot. The outputs retain the original protocol and build revisions.
 
+See the [depth channel mixing design](DEPTH-CHANNEL-DESIGN.md) for a quantitative follow-up under the existing synthetic budget model.
+
 The next decision is whether an instrument can obtain the kinds of independent depth measurements assumed here. A follow-up should declare a synthetic measurement operator, vary transverse and depth structure and test held-out scenes at specified budgets. Timeline uncertainty and calibration should remain explicit in any later comparison of environmental fingerprints.
