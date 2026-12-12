@@ -25,6 +25,9 @@ with tempfile.TemporaryDirectory() as work:
     invoke(dict(protocol, max_median_absolute_percentage_error=100), 2)
     invoke(dict(protocol, training=None), 2)
 
+assert result['measurement_phase']['allocated_bytes'] > 0
+assert result['measurement_phase']['elapsed_ms'] > 0
+assert result['measurement_phase']['process_cpu_ms'] >= 0
 median = statistics.median
 train = [p['run'] for p in result['training']]
 for group in ['training', 'holdout']:

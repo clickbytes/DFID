@@ -1,6 +1,32 @@
-# DFID.Sim 0.1 — synthetic console laboratory
+# DFID.Sim — synthetic console laboratory
 
 Read [AGENTS.md](AGENTS.md) to continue development and the [research programme](../docs/RESEARCH-PROGRAMME.md) for experimental decisions. This module is part of the [DFID checkout](../README.md). It shares the parent examples and research documents.
+
+## Integrated study
+
+From the repository root on Linux with .NET 10 SDK, Python 3, gzip and GNU core utilities, choose fresh directories.
+
+```sh
+python3 tools/check_docs.py
+./sim/verify.sh
+./sim/research.sh replay runs/review
+(cd sim/runs/review && sha256sum --quiet -c SHA256SUMS)
+cat sim/runs/review/REPORT.md
+./sim/research.sh development runs/development
+```
+
+Replay verifies the stored S03 trial and summary digests. Development generates S03 training data only. Both modes rebuild the CLI, run S04 v2, S05 and S06 examples, audit S07, execute M01–M05 and M07–M10, and reuse the reviewed M06 host measurements. Review REPORT.md, decision.json, source.sha256, worktree.txt and individual JSON outputs. The science split and timing source are recorded separately. If the run is outside Git, the revision is identified as a source archive.
+
+| Work | Implementation and evidence |
+|---|---|
+| I01–I04 | [Versioned inference, scoring and synthetic holdout](../docs/S03.md) |
+| I05 | [Queues, dependencies, banks, cache and transfer assumptions](../docs/MACHINE.md) |
+| I06 | [Detector controls and rejected v1 masks](../docs/INSTRUMENT.md) |
+| I07 | [CPU calibration](../docs/M06.md) and [exploratory placement](../docs/PLACEMENT.md) |
+| I08–I09 | [Acquisition and evidence review](../docs/INTEGRATION.md) and [local report](evidence/2026-12-12/REPORT.md) |
+| S05–S07 | [Forecast and feature evaluation](../docs/EVALUATION.md) and [archive review](../docs/ARCHIVE.md) |
+
+Use `./sim/dfid --help` for individual commands after building. Test inputs, controller profiles and evidence use explicit units and versioned protocols. Git submodules are optional.
 
 ## Reproduce the pilot on Linux
 

@@ -4,21 +4,20 @@ Work from the sim directory of the DFID checkout. The user authorized this CLI r
 
 ## Resume here
 
-Follow the [implementation and research flow](../docs/IMPLEMENTATION-FLOW.md). Start at I01 and use I02 and I03 as independent follow-ups.
+Read the [implementation and research flow](../docs/IMPLEMENTATION-FLOW.md) and [reviewed evidence](evidence/2026-12-12/REPORT.md). The first implementation pass reaches I09 with an abstention on hardware ranking.
 
-1. Run ./verify.sh and ./experiment.sh runs/baseline in a fresh directory. Confirm all six virtual times against README and verify SHA256SUMS. Preserve the baseline. Record the SDK, code digest and any discrepancies.
-2. Current baseline includes S01 geometry and S02 synthetic controls. M01–M03 are simplified and M05 counts one projection workload. No noisy inference, real telescope, actual accelerator backend, model calibration, evolution or fingerprint ranking exists. Keep the synthetic and measured labels distinct.
-3. Next implement S03 using the frozen proposal in the research programme. First add versioned observation and estimate formats alongside legacy files. Add an injected independent noise source to Simulation, a probability estimator and Brier evaluator to Application, and thin CLI adapters. Keep noiseless probe behavior unchanged. Separate CLI file persistence from command selection before expanding commands.
-4. Test symmetry at probe 0.5, finite probabilities at extreme inputs, rejection of invalid variance, null versus zero, reproducibility, independent streams, shuffled controls and absence of truth in inference inputs. Retain the current regression tests. Use only development seeds while tuning. Save a versioned protocol before opening held-out results.
-5. The next independent machine task is M02 bounded queues. Preserve the current unbounded replay as a versioned baseline. Add backpressure, resource-specific occupancy and a hand-derived two-tile blocked schedule. Check for deadlock and conservation of reads, writes and completions. Never calibrate concurrent execution against a sequential host loop.
-6. End each increment with a clean Release build, tests and a reproducible run. Record commands, changed files, thresholds, failures, open risks and next task in a dated run report. Keep simulated nanoseconds apart from host measurements. Recheck that documents and any new schemas agree with emitted files.
+1. Run `./verify.sh`, then `./research.sh replay runs/review` with a fresh directory. Check `(cd runs/review && sha256sum --quiet -c SHA256SUMS)`. Review all decisions, not just exit codes.
+2. Use `./research.sh development runs/dev` for changes. Preserve historical evidence. The S03 and M06 holdouts have been opened. Any new fitted model requires a new frozen protocol and untouched evaluation set. CI reuses the recorded M06 samples.
+3. For scientific work, maintain the S04 v2 independent-stream regression. The v1 mask was biased. Expose only one chosen ablation to blind inference. S05 and S06 are evaluation contracts for approved inputs. S07 requires independent data permission, tracer and calibration review. Follow [ARCHIVE.md](../docs/ARCHIVE.md).
+4. For machine work, test the large training residuals at sides 16 and 128 using a separate stride and cache experiment. Specify a new decision rule and holdouts before collecting measurements. The concurrent profiles, storage and placement costs remain uncalibrated. No ranking is supported.
+5. For each change, define acceptance and failure tests, review the diff, run the full suite, record the command, version, assumptions and unresolved issues. Merge locally on main after review. Keep documentation, replay evidence and physical claims distinct.
 
 ## Code navigation
 
 - Core/Contracts.cs owns shared values and validation. No outgoing project references.
-- Application/Experiments.cs owns use cases and consumed interfaces.
+- Application holds the inference and evaluation contracts. See ProbeStudy, InstrumentStudy, ForecastAudit, RankAudit and ArchiveAudit.
 - Simulation/SheetProjector.cs generates the static scene and projection. StaticAlignedGeometry.cs handles geometric timing independently.
-- Machine/Replay.cs owns cost and scheduling. It cannot depend on the astronomical implementation.
+- Machine/Replay.cs preserves v1. BoundedReplay.cs, PlacementStudy.cs and Acquisition.cs cover queues, locality and stream timing. It cannot depend on the astronomical implementation.
 - Cli/Program.cs wires operations. Files.cs owns JSON settings and fixture mapping. All five folders are under src.
 - tests/check.py drives the executable, checks direct project references and runs negative controls. Update the allowlist deliberately if a boundary changes.
 

@@ -4,7 +4,7 @@ Follow the [implementation and research flow](IMPLEMENTATION-FLOW.md) for delive
 
 **Decision to support.** Which observations improve comparisons of galactic environments, how far can their evolution be inferred, and what machine resources would those inferences need at a fixed quality? A useful outcome may be an unidentifiable variable, an inconclusive ranking or a rejected hardware design.
 
-**Starting point.** The [DFID.Sim console module](../sim/README.md) contains a geometry check, a two-case static synthetic instrument, blind inference, scoring and a discrete-event cost model. It includes an [agent brief](../sim/AGENTS.md), reproducible pilot and tests. The concept repository retains the [software design](SIMULATOR-PLAN.md) and [ownership map](DEPENDENCIES.md). All research decisions below remain open. No P03–P11 gate is closed by the pilot.
+**Starting point.** The [DFID.Sim console module](../sim/README.md) contains a geometry check, a two-case static synthetic instrument, blind inference, scoring and a discrete-event cost model. It includes an [agent brief](../sim/AGENTS.md), reproducible pilot and tests. The concept repository retains the [software design](SIMULATOR-PLAN.md) and [ownership map](DEPENDENCIES.md). The [reviewed run](../sim/evidence/2026-12-12/REPORT.md) covers a synthetic study, a CPU screen and an explicit abstention on hardware ranking. No P03–P11 gate is closed by the pilot.
 
 ## Evidence and experiment design
 
@@ -30,11 +30,11 @@ Maintain two separate records per run. One records what can be learned about the
 
 Use the [time contract](TEMPORAL-RECONSTRUCTION.md) for coupled evolution and [feature contract](FINGERPRINTS.md) for comparisons. The fictional 1 ly cube at 1000 ly tests geometry. The GERG SOL-500 reference has radius 500 ly. Never rank one against the other. Hindcasts cannot directly validate a remote present.
 
-### Next study S03
+### Frozen study S03
 
 Use a balanced two-sheet population. Normalize the ideal near-plane sum by total column brightness. Let the observed probe be that fraction plus zero-mean Gaussian noise of known standard deviation in {0.1, 0.5, 1, 2}. Keep the image exact initially. Use equal prior odds and the two Gaussian likelihoods. Treat the absent probe separately with probability 0.5 and UNKNOWN depth. Compute the probability of near with a stable logistic function of (probe − 0.5) / variance. No thresholded depth is required for scoring.
 
-Proposed pilot design uses sides 8, 32 and 64, seeds 0–99 for development and 100–299 for held-out pairs, fresh noise per sheet and a separate recorded permutation seed. Pair bootstrap by seed across sizes using 2000 resamples. Primary endpoint is mean Brier improvement over 0.25 at standard deviation 0.5, averaged over sizes within seed. Require the lower percentile bound of a two-sided 95% interval above zero and no significant improvement for the shuffled negative control. Treat other noise levels as exploratory. Revisit sample size using development variance before freezing the study. Noisy probes, probabilities and bootstrap are future work.
+Proposed pilot design uses sides 8, 32 and 64, seeds 0–99 for development and 100–299 for held-out pairs, fresh noise per sheet and a separate recorded permutation seed. Pair bootstrap by seed across sizes using 2000 resamples. Primary endpoint is mean Brier improvement over 0.25 at standard deviation 0.5, averaged over sizes within seed. Require the lower percentile bound of a two-sided 95% interval above zero and no significant improvement for the shuffled negative control. Treat other noise levels as exploratory. Revisit sample size using development variance before freezing the study. The [S03 review](S03.md) retained the planned sample size. The original held-out set is now historical evidence.
 
 ## Machine work packages
 
@@ -53,7 +53,7 @@ Keep physical coordinate years, virtual machine nanoseconds and host elapsed tim
 | M09 | Integrate acquisition, computation and storage | Bound queues, measure dropped frames and completion latency under bursts and failure injection |
 | M10 | Sweep architectures with frozen scientific outputs | Publish latency, memory, cost and uncertainty. Report energy only with calibrated evidence. Retain dominated designs and failure reasons. |
 
-Current replay covers a minimal M01–M03 model and one logical M05 workload. The offload and local profiles vary generic rates only. M04 and M06–M10 require additional work. QPU experiments remain conditional on a measured classical bottleneck and must include preparation, transfer, sampling and decoding. Quantum optical links are a separate instrument study.
+The [bounded replay](MACHINE.md) handles M01–M05. [M06](M06.md) records one measured sequential CPU kernel. [M07 and M08](PLACEMENT.md) are cost explorations. M09 and M10 cover synthetic acquisition and a decision to withhold a ranking. QPU experiments remain conditional on a measured classical bottleneck and must include preparation, transfer, sampling and decoding. Quantum optical links are a separate instrument study.
 
 ### Calibration protocol M06
 

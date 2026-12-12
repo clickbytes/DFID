@@ -13,18 +13,7 @@ internal static class InstrumentCommands
             throw new ArgumentException("Choose a new instrument output directory.");
         var settings = Read<InstrumentSettings>(path);
         var run = new InstrumentStudy(new SheetProjector(), new InstrumentResponse()).Run(settings);
-        var target = Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory));
-        var staging = target + "." + Guid.NewGuid().ToString("N");
-        Directory.CreateDirectory(staging);
-        try
-        {
-            InstrumentArchive.Save(staging, settings, run);
-            Directory.Move(staging, target);
-        }
-        finally
-        {
-            if (Directory.Exists(staging)) Directory.Delete(staging, true);
-        }
+        RunDirectory.Stage(directory, path => InstrumentArchive.Save(path, settings, run));
         Console.WriteLine(Json(new { directory, run.QualityPassed, frames = run.Frames.Length }));
     }
 }

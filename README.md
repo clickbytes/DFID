@@ -8,6 +8,8 @@ DFID is a conceptual computational observatory that combines calibrated astronom
 
 **Concept v0.2 · 2026-12-12 · No DFID observatory has been built; no validated remote-present prediction system or new physical law is asserted.**
 
+The [console simulator](sim/README.md) includes a reproducible synthetic study and a [reviewed feasibility report](sim/evidence/2026-12-12/REPORT.md). Its CPU measurements cover a single projection kernel. The evidence supports neither an architecture ranking nor a forecast about a real distant environment.
+
 ![DFID system: old light, calibrated observation, multidimensional reconstruction, evolution and environmental comparison](assets/07-dfid-hero.svg)
 
 [Science](#02--old-light-changing-matter) · [Reconstruction](#07--reconstruction-interpolation-retrodiction-and-forecast) · [Fingerprints](#10--galactic-spatiotemporal-fingerprints) · [Instrument](#11--the-observatory) · [All figures](assets/README.md)

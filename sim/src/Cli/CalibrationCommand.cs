@@ -12,11 +12,17 @@ internal static class CalibrationCommand
     {
         var protocol = Files.Read<CalibrationProtocol>(path);
         protocol.Validate();
+        using var process = Process.GetCurrentProcess();
+        var cpuStart = process.TotalProcessorTime;
+        var started = Stopwatch.GetTimestamp();
+        long allocated = GC.GetTotalAllocatedBytes(true);
         var training = protocol.Training.Select(n => Measure(n, protocol)).ToArray();
         var cost = SequentialCost.Fit(training);
         var holdout = protocol.Holdout.Select(n => cost.Predict(Measure(n, protocol))).ToArray();
         bool reversed = SequentialCost.Reversed(holdout);
-        using var process = Process.GetCurrentProcess();
+        long allocatedBytes = GC.GetTotalAllocatedBytes(true) - allocated;
+        var elapsed = Stopwatch.GetElapsedTime(started);
+        var cpuTime = process.TotalProcessorTime - cpuStart;
         string? ReadLine(string file, string prefix = "") =>
             File.Exists(file) ? File.ReadLines(file).FirstOrDefault(l => l.StartsWith(prefix, StringComparison.Ordinal)) : null;
         Console.WriteLine(Files.Json(new
@@ -25,6 +31,8 @@ internal static class CalibrationCommand
             cpu = ReadLine("/proc/cpuinfo", "model name"), affinity = ReadLine("/proc/self/status", "Cpus_allowed_list"),
             governorCpu0 = ReadLine("/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor"),
             tiering = Environment.GetEnvironmentVariable("DOTNET_TieredCompilation"),
+            measurementPhase = new { allocatedBytes, elapsedMs = elapsed.TotalMilliseconds,
+                processCpuMs = cpuTime.TotalMilliseconds },
             timerHz = Stopwatch.Frequency, peakResidentBytes = process.PeakWorkingSet64,
             binaries = Directory.GetFiles(AppContext.BaseDirectory, "*.dll").Order().Select(file =>
                 new { name = Path.GetFileName(file), sha256 = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(file))) }),

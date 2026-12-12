@@ -1,6 +1,6 @@
 # DFID.Sim implementation and research flow
 
-**Start with I01.** Reproduce the pilot. Then split work between the observation pipeline (I02) and the machine scheduler (I03). The two teams can develop against the same frozen workload. Join them at I08 only after both measurement quality and timing accuracy have been assessed.
+**Current checkpoint.** I01–I09 now have a runnable path through the [local report](../sim/evidence/2026-12-12/REPORT.md). The decision is to withhold hardware ranking. The diagrams describe dependencies for a fresh implementation or replication. Start by reproducing the current report before changing a model.
 
 This is a work plan for the [console simulator](../sim/README.md). I identifies a software delivery, S a science experiment and M a machine experiment. The [research programme](RESEARCH-PROGRAMME.md) defines the protocols. The [concept gates](GRAPH-PLAN.md) remain separate. A running command establishes software behavior only.
 
@@ -60,14 +60,14 @@ Arrows give the build order. The table specifies the additional experiment requi
 | Delivery | Primary code owner | Acceptance artifact |
 |---|---|---|
 | I01 · Existing pilot | Cli and tests | Release build, S01 and S02 controls, M01 event ordering and six matching replay times |
-| I02 · Next | Cli and Core | Separate persistence from command selection. Version observation and estimate files. Test legacy input, missing values, zero and incompatible schemas. |
-| I03 · Next | Machine | M02 bounded read and write queues, occupancy counters and a hand-checked blocked schedule. Preserve unbounded replay. |
-| I04 · Planned | Simulation and Application | Inject independent noise, emit a probability and score it blind. Deliver the S03 protocol, paired results and shuffled control. |
-| I05 · Planned | Machine and Application | M03–M05 dependency traces, CPU reference and explicit transfer costs. Reconcile logical operations and recorded bytes. |
-| I06 · Planned | Simulation | S04 response operators, residuals and flux tests. Freeze one observation workload with a quality threshold. |
-| I07 · Planned | Machine | M06 host measurements, predictions and held-out residuals. Record which devices qualify. |
-| I08 · Planned | Application | M09 replay of the frozen S04 stream with queue limits, failure injection, latency and dropped frames |
-| I09 · Planned | Cli and tests | M10 comparison or documented abstention. Include commands, hashes, uncertainty, limitations and the next decision. |
+| I02 · Versioned | Cli and Core | Separate persistence from command selection. Version observation and estimate files. Test legacy input, missing values, zero and incompatible schemas. |
+| I03 · Bounded replay | Machine | M02 bounded read and write queues, occupancy counters and a hand-checked blocked schedule. Preserve unbounded replay. |
+| I04 · Synthetic holdout | Simulation and Application | Inject independent noise, emit a probability and score it blind. Deliver the S03 protocol, paired results and shuffled control. |
+| I05 · Logical trace | Machine and Application | M03–M05 dependency traces, CPU reference and explicit transfer costs. Reconcile logical operations and recorded bytes. |
+| I06 · Detector v2 | Simulation | S04 response operators, residuals and flux tests. Freeze one observation workload with a quality threshold. |
+| I07 · CPU only | Machine | M06 host measurements, predictions and held-out residuals. Record which devices qualify. |
+| I08 · Virtual storage | Application | M09 replay of the frozen S04 stream with queue limits, failure injection, latency and dropped frames |
+| I09 · Reported | Cli and tests | M10 comparison or documented abstention. Include commands, hashes, uncertainty, limitations and the next decision. |
 
 For a negative result, issue an interim report immediately. I09 describes the full integration report. Do not block a CPU-only experiment on optional hardware.
 
@@ -93,7 +93,7 @@ flowchart TD
     S05 -.->|Trajectories only| S06
 ```
 
-S01 and S02 have synthetic controls in the pilot. S03–S07 are open. Solid arrows show the proposed order for this study. S06 can compare matched observations independently of S05. Its trajectory comparison requires S05. S07 needs an approved archive and calibration record. Results from S07 are required before claiming that synthetic findings transfer to real observations.
+S01 and S02 have synthetic controls in the pilot. S03 has one matched synthetic holdout and S04 has development controls. S05–S06 score supplied fixtures. S07 has an archive eligibility decision and synthetic replay only. Solid arrows show the proposed order for this study. S06 can compare matched observations independently of S05. Its trajectory comparison requires S05. S07 needs an approved archive and calibration record. Results from S07 are required before claiming that synthetic findings transfer to real observations.
 
 | Decision | Continue when | Otherwise |
 |---|---|---|
@@ -137,7 +137,7 @@ flowchart TD
     M08 -.-> M10
 ```
 
-M01 has a deterministic pilot. M02, M03 and M05 have simplified implementations. M04 and M06–M10 remain open. M04 covers transfer accounting in software. A device without measurements stays uncalibrated. Dashed inputs to M10 are optional. A CPU-only run can report a baseline but cannot establish a hardware ranking.
+M01–M05 have schedule and accounting controls. M06 covers a single CPU kernel. M07–M10 retain model assumptions and withhold hardware rankings. M04 covers transfer accounting in software. A device without measurements stays uncalibrated. Dashed inputs to M10 are optional. A CPU-only run can report a baseline but cannot establish a hardware ranking.
 
 - **M02–M05.** Preserve read, write and completion counts. Reject impossible dependencies, deadlock and overflow. Test serial and concurrent schedules separately.
 - **M06.** Fit on sizes 16, 32, 64 and 128. Reserve 48 and 96. Freeze the proposed median absolute percentage error limit of 20% per held-out size before measurement. Investigate ordering reversals beyond repeat variability.
@@ -152,6 +152,8 @@ python3 tools/check_docs.py
 ./sim/verify.sh
 ./sim/experiment.sh runs/flow-baseline
 (cd sim/runs/flow-baseline && sha256sum -c SHA256SUMS)
+./sim/research.sh replay runs/flow-report
+(cd sim/runs/flow-report && sha256sum --quiet -c SHA256SUMS)
 ```
 
-After I01, assign I02 and I03 independently. Keep the legacy observation and workload fixtures immutable. Before merging, rerun the baseline and compare outputs excluding environment metadata and its checksum. Record each delivery ID, protocol revision, command, input and output hashes, result, failed checks and next decision. See the [agent brief](../sim/AGENTS.md) for the first two changes and the [module boundaries](SIMULATOR-PLAN.md) for dependency rules.
+For a fresh replication, assign the observation and machine tracks independently after I01. Keep the legacy observation and workload fixtures immutable. Before merging, rerun the baseline and compare outputs excluding environment metadata and its checksum. Record each delivery ID, protocol revision, command, input and output hashes, result, failed checks and next decision. See the [agent brief](../sim/AGENTS.md) for the next checks and the [module boundaries](SIMULATOR-PLAN.md) for dependency rules.
