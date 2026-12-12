@@ -14,6 +14,8 @@ internal static class ExperimentCommands
         dfid experiment sparse OBSERVATIONS
         dfid experiment allocation REFERENCE_SD SETUP READ_FRACTION BUDGET
         dfid experiment budget PROTOCOL NEW_DIRECTORY
+        dfid experiment host-locality PROTOCOL
+        dfid experiment host-locality-check
         dfid experiment host-tiling PROTOCOL
         dfid experiment host-tiling-check
         dfid experiment tiling PROTOCOL
@@ -33,6 +35,8 @@ internal static class ExperimentCommands
                 DepthBudgetCommand.Preview(sd, setup, fraction, budget); break;
             case ["experiment","budget", var source, var folder]:
                 DepthBudgetCommand.Run(source, folder); break;
+            case ["experiment","host-locality", var locality]: HostLocalityCommand.Run(locality); break;
+            case ["experiment","host-locality-check"]: HostLocalityCommand.Check(); break;
             case ["experiment","host-tiling", var hostFile]: HostTilingCommand.Run(hostFile); break;
             case ["experiment","host-tiling-check"]: HostTilingCommand.Check(); break;
             case ["experiment","tiling", var tiling]: TilingExperiment.Run(tiling); break;
