@@ -11,9 +11,14 @@ public sealed class PlaneEstimates
     public double Weight => prior.Weight;
     public int Iterations => prior.Iterations;
 
+    /// <summary>Fit complete observations at SD in [0.025, 0.25]. Borrow the input
+    /// array unchanged until construction of the last PlaneAudit using this fit completes.</summary>
     public PlaneEstimates(int side, int slabs, double?[] observed, double sd)
     {
-        if (side is < 1 or > 256 || observed is null || observed.Any(x => !x.HasValue))
+        ArgumentNullException.ThrowIfNull(observed);
+        if (!(sd is >= .025 and <= .25))
+            throw new ArgumentOutOfRangeException(nameof(sd), "Expected plane SD in [0.025, 0.25].");
+        if (side is < 1 or > 256 || observed.Any(x => !x.HasValue))
             throw new ArgumentException("Expected a complete plane observation.");
         prior = SparseInference.FitPrior(side, slabs, observed, sd)
             ?? throw new ArgumentException("Missing observations.");

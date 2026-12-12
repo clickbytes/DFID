@@ -21,8 +21,12 @@ public sealed class PlaneAudit
     private double oracleSum, baselineSum, sparseSum;
     private int next;
 
+    /// <summary>Borrow the target means through the last Add call. Keep them unchanged
+    /// for the entire replay. All posterior means are materialized during construction.</summary>
     public PlaneAudit(double[] targets, PlaneEstimates estimates)
     {
+        ArgumentNullException.ThrowIfNull(targets);
+        ArgumentNullException.ThrowIfNull(estimates);
         side = estimates.Side;
         slabs = estimates.Slabs;
         if (targets.Length != side * side * slabs)
