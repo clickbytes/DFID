@@ -1,0 +1,10 @@
+{
+  "schema": "dfid-memory-study/1",
+  "training": [16, 20, 24, 32, 64, 80, 112, 124, 128],
+  "holdout": [40, 72, 104],
+  "seed": 37201,
+  "warmup": 12,
+  "repetitions": 41,
+  "minimum_batch_voxels": 65536,
+  "max_median_absolute_percentage_error": 20
+}
