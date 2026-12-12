@@ -72,6 +72,7 @@ These entries backfill the earlier studies. The [concept revision](docs/REVISION
 | F038 | Exact ambiguity | For source-share centres 0.60 and 0.50, bounds of ±0.09356 (rounded) admit an equal-contrast pair with the same two-bin likelihood as contrasts 0.50 and 0.25. Longer exposure cannot distinguish that pair. | [Dilution witness](docs/SOURCE-CONTRAST-BOUNDS.md#an-exact-ambiguity-from-background-dilution) |
 | F039 | Spectral design | For the F038 pair a central-band test gave 87.71% power and 4.70% false alarms at 1600 target events. Increasing the assumed background width from 2 to an actual 2.1 raised false alarms to 16.83%. | [Central band](docs/SOURCE-CONTRAST-BOUNDS.md#breaking-the-ambiguity-with-a-central-wavelength-band) |
 | F040 | Analytical control | With 1600 counts per aperture the F038 pair retained at least 95.57% power for a shared background width of 1.9–2.1. Allowing separate widths reduced worst power to 25.73% after adjusting the cutoff. | [Paired counts](docs/SOURCE-CONTRAST-BOUNDS.md#when-both-apertures-see-the-same-background) |
+| F041 | Calibration budget | For the F038 pair a screen with 30,000 stable blank counts per path bounds false alarms at 4.98% across the stated range and power from below at 85.43% for matched backgrounds. | [Blank transfer](docs/BLANK-TRANSFER.md#results-for-stable-blanks) |
 
 ## Recording and reuse
 
