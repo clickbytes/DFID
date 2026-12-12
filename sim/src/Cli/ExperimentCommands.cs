@@ -9,6 +9,8 @@ internal static class ExperimentCommands
         dfid experiment run [--universe SCENE] [--grid 16|32|64|128] [--distance 1000ly]
             [--noise 0.05] [--missing 0] [--machine cpu-reference|gpu-model|local-model]
             [--repetitions 1] [--seed 42] [--reception-year 0] [--output results]
+        Scenes: uniform, gaussian-cloud, filaments, overlapping-clouds, moving-cloud, multi-component
+        dfid experiment placement PROTOCOL
         dfid experiment infer OBSERVATIONS
         dfid experiment matrix --output NEW_DIRECTORY
         dfid experiment coverage PROTOCOL NEW_DIRECTORY
@@ -18,6 +20,8 @@ internal static class ExperimentCommands
     {
         switch (args)
         {
+            case ["experiment","placement",var placementPath]: PlacementExperiment.Run(placementPath); break;
+            case ["experiment","--help"]: Console.WriteLine(Usage); break;
             case ["experiment","run", .. var flags]:
                 var (request, directory) = VolumeOptions.Parse(flags);
                 RunDirectory.Stage(directory, path => Execute(path, request));
@@ -69,7 +73,7 @@ internal static class ExperimentCommands
             $"Scene {request.Universe}, side {request.Grid}, noise SD {Metric(request.Noise)}. See experiment.json for the full input.",
             "One average and four separate depth averages receive the same noise SD per reading. " +
             "The extra readings are hypothetical. The estimator receives only observations.json.", "",
-            "| Seed | Column voxel RMSE | Four-slab voxel RMSE | Gain | Four-slab coverage | Supported fraction |",
+            "| Seed | Column voxel RMSE | Four-slab voxel RMSE | Gain | Four-slab posterior coverage | Supported fraction |",
             "|---|---:|---:|---:|---:|---:|"
         };
         for (int i = 0; i < summary.Count; i++)

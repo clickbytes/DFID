@@ -49,6 +49,9 @@ def check_scores(truth, observations, estimate, intervals, score, slabs, noise):
     assert len(observations) == len(means) == len(shares) == count
     for ray in range(area):
         values = means[ray::area]
+        rank = sum(x is not None for x in observations[ray::area])
+        assert intervals["rank_per_ray"][ray] == rank
+        assert intervals["nullity_per_ray"][ray] == depth * slabs - rank
         weights = shares[ray::area]
         if slabs == 1 or None in values or sum(values) == 0:
             assert weights == [None] * slabs

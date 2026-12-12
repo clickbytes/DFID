@@ -14,5 +14,6 @@ jobs:
       - run: python3 tools/check_docs.py
       - run: python3 tools/check_references.py
       - run: ./sim/verify.sh
+      - run: ./sim/volume.sh runs/volumes
       - run: ./sim/research.sh development runs/ci
       - run: cd sim/runs/ci && sha256sum --quiet -c SHA256SUMS

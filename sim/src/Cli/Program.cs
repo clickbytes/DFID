@@ -33,7 +33,6 @@ try
     var observe = new Observe(new SheetProjector());
     switch (args)
     {
-        case ["experiment", "placement", var placementPath]: PlacementExperiment.Run(placementPath); break;
         case ["experiment", ..]: ExperimentCommands.Run(args); break;
         case ["memory", ..]: MemoryCommands.Run(args); break;
         case ["machine", ..]: MachineCommands.Run(args); break;
