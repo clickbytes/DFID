@@ -162,3 +162,36 @@ for electrons, read_rms in ((400, 0), (400, 3), (400, 6), (6400, 3), (6400, 6)):
         ratios.append(f"{(projection @ projection) / (electrons * continuous_profile_at_two):.1%}")
     print(electrons, read_rms, *ratios)
 ```
+
+## Check against the Poisson plus read-noise likelihood
+
+Let the recorded value be the sum of a Poisson count with mean λ and independent zero-mean Gaussian read noise. The observation density is the mixture q(y) of translated Gaussian densities weighted by the Poisson probabilities. Its derivative with respect to λ is q(y−1) − q(y), obtained by differentiating each Poisson probability. Compute the scalar Fisher weight by integrating the squared derivative divided by q(y). Use its square root in place of the fixed-variance Gaussian weight before projecting out the shift.
+
+| Expected electrons N | Read RMS r | 4 channels | 8 channels | 16 channels | 32 channels |
+|---:|---:|---:|---:|---:|---:|
+| 40 | 3 | 43.12% | 32.49% | 24.95% | 15.39% |
+| 40 | 6 | 17.91% | 11.87% | 7.82% | 4.31% |
+| 400 | 3 | 74.08% | 69.44% | 71.84% | 61.36% |
+| 400 | 6 | 59.60% | 49.67% | 43.33% | 30.03% |
+
+The full likelihood preserves the four-channel lead for these count budgets and read-noise levels. At 400 expected electrons all estimates are within 0.3 percentage points of the fixed-variance results. At 40 expected electrons the result supports testing native coarse readout as a low-signal arm. It remains a local comparison at D = 2 for the declared edges and analogue noise model.
+
+Use the same channel probabilities and projection as in the read-noise reproduction. Replace its weight with the following expression and use N = 40 and 400 with r = 3 and 6. The quadrature truncates the Poisson tail and integrates the digitizer input as a continuous variable.
+
+```python
+from scipy.integrate import trapezoid
+from scipy.stats import poisson
+
+def poisson_read_fisher(mean, read_rms, step=.05):
+    last = int(poisson.isf(1e-13, mean)) + 1
+    counts = np.arange(last + 1)
+    reading = np.arange(-10 * read_rms, last + 10 * read_rms, step)
+    probability = poisson.pmf(counts, mean)
+    kernel = norm.pdf((reading[:, None] - counts) / read_rms) / read_rms
+    density = kernel @ probability
+    derivative = kernel @ (np.r_[0, probability[:-1]] - probability)
+    return trapezoid(derivative**2 / density, reading)
+
+# In the channel loop, after computing mass:
+# weight = electrons * np.sqrt([poisson_read_fisher(electrons * p, read_rms) for p in mass])
+```
