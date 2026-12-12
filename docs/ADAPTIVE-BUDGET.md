@@ -57,6 +57,8 @@ At 90 minutes a +0.05 line SD shift of the science background on A and −0.05 o
 
 **Decision.** Test transfer between background and science measurements. Longer exposure reduced counting uncertainty when the assumed transfer held. None of the frozen schedulers corrected the imposed systematic offset. These are separate synthetic conditions. A measured drift distribution, overheads, throughput, read noise and repeatability would be needed before applying the numbers to an instrument.
 
+The [transfer study](ADAPTIVE-TRANSFER.md) asks how small a residual can cause a failure and what happens as exposure grows.
+
 ## Evidence and replay
 
 [Raw tallies](evidence/budget-v1/budget.csv) · [Intervals](evidence/budget-v1/intervals.csv) · [Checksums](evidence/budget-v1/budget.sha256)

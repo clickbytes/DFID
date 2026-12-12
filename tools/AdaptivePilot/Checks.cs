@@ -68,6 +68,10 @@ static class Checks
             int pair = Decisions.RatePair(group);
             Require(pair / 4 == new[] {0, 2, 3}[group] && pair % 4 == new[] {1, 0, 1}[group], "pair rule");
         }
+        foreach (var (center, expected) in new[] { (0d, .5), (.05, .4978739820480381),
+            (.1, .4957417359057865), (.15, .4935970544947914) })
+            Require(Math.Abs(TransferStudy.Positive(center) - expected) < 1e-14 &&
+                Math.Abs(TransferStudy.Positive(-center) - (1-expected)) < 1e-14, "integrated bands");
         var reference = Resources.Scenario(0);
         Require(reference.Normalize(initial) == initial, "nominal rates");
         for (int i = 0; i < 18; i++)
