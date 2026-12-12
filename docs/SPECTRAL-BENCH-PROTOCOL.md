@@ -64,3 +64,45 @@ for false_alarm, power in ((.01, .95), (.02, .90), (.03, .85)):
             print(n, maximum_false, minimum_true, f"{pass_chance:.1%}")
             break
 ```
+
+## Sensitivity to shared session conditions
+
+Use a beta-binomial sensitivity model. In each session and truth class let the probability fluctuate around p, with intraclass correlation ρ. Different sessions and truth classes are independent for this calculation. A session with m comparisons has variance mp(1−p)[1+(m−1)ρ]. The model represents unobserved between-session changes in noise or calibration. Its correlation values are hypothetical.
+
+At 24 sessions of 13 trials per class, retain the independent-trial thresholds of at most 8 false alarms and at least 264 detections. If ρ = 0.02, the acceptance probabilities at the respective boundary rates of 5% and 80% become 3.78% and 3.50%. At ρ = 0.10 they become 9.42% and 8.82%. In both cases each probability exceeds its allocated 2.5% error.
+
+Recompute both thresholds under the sensitivity model and scan the number of sessions. Evaluate passing probability at true false-alarm and power rates of 2% and 90%.
+
+| Correlation ρ | Sessions of 13 per class | Total trials per class | Maximum false alarms | Minimum detections | Chance of passing both |
+|---:|---:|---:|---:|---:|---:|
+| 0.02 | 30 | 390 | 10 | 330 | 81.5% |
+| 0.10 | 50 | 650 | 17 | 550 | 80.9% |
+
+Estimate between-session variation from a pilot with independently repeated setup and calibration. If both truth classes share session conditions, the product calculation for passing probability also needs a joint dependence model. Reuse the simultaneous confidence allocation for the individual rates, and validate the session model before using these figures in a confirmatory design.
+
+```python
+import numpy as np
+from scipy.stats import betabinom
+
+trials = 13
+counts = np.arange(trials + 1)
+for correlation in (.02, .10):
+    concentration = (1 - correlation) / correlation
+    session_mass = [
+        betabinom.pmf(counts, trials, p * concentration, (1 - p) * concentration)
+        for p in (.05, .80, .02, .90)
+    ]
+    total_mass = [np.ones(1) for _ in session_mass]
+    for sessions in range(1, 151):
+        total_mass = [np.convolve(a, b) for a, b in zip(total_mass, session_mass)]
+        if sessions == 24:
+            print("fixed thresholds", total_mass[0][:9].sum(), total_mass[1][264:].sum())
+        lower_bins = np.searchsorted(np.cumsum(total_mass[0]), .025, side="right")
+        upper_bins = np.searchsorted(np.cumsum(total_mass[1][::-1]), .025, side="right")
+        n = trials * sessions
+        minimum_true = n + 1 - upper_bins
+        chance = total_mass[2][:lower_bins].sum() * total_mass[3][minimum_true:].sum()
+        if chance >= .8:
+            print(sessions, n, lower_bins - 1, minimum_true, f"{chance:.1%}")
+            break
+```
