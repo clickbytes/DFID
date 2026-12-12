@@ -203,3 +203,37 @@ for separation, rate in ((1, 10), (2, 2)):
     first = np.flatnonzero(power >= .8)[0]
     print(separation, seconds[first], int(threshold[first]), f"{power[first]:.2%}")
 ```
+
+## Background can reverse the preferred design
+
+Extend the fixed-time calculation to separate source and background rates S and B per aperture. Let f(c,b) be the source-only probability of a right-bin event. The Skellam means are T(S+B+δ) and T(S+B−δ), where δ = S[f(c,b)−0.5]. Symmetric background adds variance without contributing contrast. Keep source rate and residual drift fixed within the high-resolution arm while varying background.
+
+| Separation D | Source e⁻/s | Background e⁻/s | First passing live time | High-resolution overhead headroom |
+|---:|---:|---:|---:|---:|
+| 1 | 5 | 5 | 1352 s | Reference |
+| 2 | 1 | 0.25 | 728 s | 624 s |
+| 2 | 1 | 1 | 1160 s | 192 s |
+| 2 | 1 | 2 | 1738 s | −386 s |
+| 2 | 1 | 4 | 2886 s | −1534 s |
+
+The high-resolution instrument in this example keeps 20% of the source events. It wins if its symmetric background is one event per second and loses if that rises to two. Higher total event rate can therefore indicate a worse measurement. Measure the blank aperture and each signal component separately for each optical setting. Asymmetric background or uncertainty in its spectral shape requires additional nuisance terms.
+
+```python
+seconds = np.arange(1, 5001)
+settings = ((1, 5, 5), (2, 1, .25), (2, 1, 1), (2, 1, 2), (2, 1, 4))
+for separation, source, background in settings:
+    def count_difference(contrast, offset):
+        half = separation / 2
+        source_right = (
+            (1 + contrast) * norm.cdf(half + offset)
+            + (1 - contrast) * norm.cdf(-half + offset)
+        ) / 2
+        delta = source * (source_right - .5)
+        return skellam((source + background + delta) * seconds,
+                       (source + background - delta) * seconds)
+
+    threshold = count_difference(0, .025).isf(.05) + 1
+    power = count_difference(.25, -.025).sf(threshold - 1)
+    first = np.flatnonzero(power >= .8)[0]
+    print(separation, source, background, seconds[first])
+```
