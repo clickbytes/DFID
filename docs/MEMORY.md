@@ -22,7 +22,7 @@ python3 tests/memory.py
 The [recorded capture](../sim/evidence/memory-a1/capture.json) is the authoritative A1 timing sample. The original acquisition command was `DOTNET_TieredCompilation=0 taskset -c 3 ./dfid memory calibrate protocols/memory-v1.json`. This command takes fresh measurements and requires a pinned Linux process. Repeating it on the opened sizes can only test reproducibility. Use the saved data in routine verification. Further predictive work needs a new protocol and fresh holdouts.
 
 - Each kernel computes an integer sum along depth for every pixel. SoA reads a contiguous scalar field. AoS reads the first word of four contiguous integers per voxel with unused fields set to −1. These layouts model one field access. Neither measures full multivariate evolution.
-- Column order reduces each pixel in a register, storing one result. Plane order zeros the image then streams each depth plane with a read and write per output update. Blocked order processes 64 consecutive image pixels at a time across all planes. Image poisoning before each timed batch checks for omitted writes. Summation covers every voxel with no floating-point tolerance.
+- Column order reduces each pixel in a register, storing one result. Plane order zeros the image then streams each depth plane with a read and write per output update. Blocked order processes 64 consecutive image pixels at a time across all planes. Image poisoning before each timed batch checks for omitted writes. Summation covers every voxel with no floating-point tolerance. Poisoning pre-touches output lines. Batches share buffers and cache state with earlier traversals. Virtual second passes omit poisoning and predecessor effects.
 - CPU and virtual execution use the same generic traversal with specialized buffers. The latter feeds line numbers to independent, non-inclusive, set-associative LRU caches with write allocation and writeback. Source and image begin on separate line boundaries in one synthetic address space. A dirty victim propagates a full line downward before a demand fill. Writeback visits incur lookup cost without a read miss. Dirty lines still resident at the end remain cached. RAM bytes equal line size times the sum of L3 demand misses and L3 dirty evictions.
 - Line index modulo set count or bank count selects the resource. RAM row index is integer line index divided by bank count and then by lines per row. A conflict is a change from a previously opened row on the same bank. Optional NUMA nodes interleave 4 KiB pages by page index modulo node count. All accesses originate at node zero, with independent open rows per bank per node.
 - Modeled time adds lookup cost per level visit, RAM cost per line, conflict penalties and optional remote penalties. A hypothetical barrier costs `sync_ns` between consecutive columns, planes or blocks according to traversal. The default assumes zero synchronization and one node. This serial sum excludes arithmetic, prefetching, overlap, TLB activity, coherence and operating system effects. No hardware counters were read. The simulated times have no physical calibration.
@@ -36,9 +36,9 @@ Preregistered at 4dd302a. Built d4dd2d4 with SDK 10.0.405, runtime 10.0.16, Linu
 
 | Representation | Order | 40 | 72 | 104 | Screen |
 |---|---|---|---|---|---|
-| SoA | Column | 5.78 (5.80) | 7.57 (5.87) | 10.08 (6.80) | Pass |
+| SoA | Column | 5.78 (5.79) | 7.57 (5.87) | 10.08 (6.80) | Pass |
 | SoA | Plane | 4.26 (5.36) | 2.38 (6.56) | 4.06 (4.80) | Pass |
-| SoA | Blocked | 6.10 (5.97) | 4.93 (6.32) | 10.91 (5.33) | Pass |
+| SoA | Blocked | 6.10 (5.97) | 4.93 (6.32) | 10.90 (5.33) | Pass |
 | AoS | Column | 39.63 (37.57) | 31.63 (2.23) | 24.26 (3.44) | Fail |
 | AoS | Plane | 4.70 (5.26) | 3.37 (5.47) | 16.03 (14.51) | Pass |
 | AoS | Blocked | 7.26 (6.54) | 5.99 (4.69) | 15.69 (22.70) | Pass |

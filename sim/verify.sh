@@ -14,3 +14,7 @@ python3 tests/placement.py
 python3 tests/archive.py
 python3 tests/evaluation.py
 python3 tests/evidence.py
+dotnet run --project tests/volume/VolumeChecks.csproj -c Release
+dotnet run --project tests/Inference -c Release
+python3 tests/memory.py
+python3 tests/volume_cli.py

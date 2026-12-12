@@ -14,6 +14,12 @@ internal static class Files
         AllowDuplicateProperties = false
     };
 
+    public static void Write<T>(string path, T value)
+    {
+        using var stream = File.Open(path, FileMode.CreateNew, FileAccess.Write);
+        JsonSerializer.Serialize(stream, value, Options);
+    }
+
     public static T Read<T>(string path) =>
         Parse<T>(File.ReadAllBytes(path));
     public static T Parse<T>(byte[] bytes) =>

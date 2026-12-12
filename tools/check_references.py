@@ -6,6 +6,8 @@ import subprocess
 
 root = Path(__file__).resolve().parents[1]
 pins = json.loads((root/'docs/references.json').read_text())
+if set(pins) != set('ASAP BABE FRACTALS GERG MATTER MOSAIC NOVA-X PRISM TRUTH'.split()):
+    raise SystemExit('Missing or unexpected owner in the reference inventory')
 modules = configparser.ConfigParser()
 modules.read(root/'.gitmodules')
 if set(modules.sections()) != {f'submodule "references/{name}"' for name in pins}:
@@ -30,6 +32,10 @@ for name, record in pins.items():
     available += 1
     if git(repo,'rev-parse','HEAD') != record['commit'] or git(repo,'hash-object',record['path']) != record['blob']:
         raise SystemExit(f'Unexpected checkout or edited document for {name}')
+    if git(repo, 'rev-parse', 'HEAD:' + record['path']) != record['blob']:
+        raise SystemExit(f'Unexpected committed document for {name}')
+    if bool(record['license']) != (repo/'LICENSE').is_file():
+        raise SystemExit(f'Changed licence inventory for {name}')
     if record['license'] and 'CC0 1.0 Universal' not in (repo/'LICENSE').read_text():
         raise SystemExit(f'Check licence for {name}')
 print(f'PASS {len(pins)} reference mappings and {available} available checkouts')
