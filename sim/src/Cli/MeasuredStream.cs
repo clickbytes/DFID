@@ -34,7 +34,9 @@ internal static class MeasuredStream
 
     public static object Assess(string path, FrameStream stream, Dictionary<string, CapturePolicy> policies)
     {
-        var evidence = Read<KernelEvidence>(path);
+        var raw = File.ReadAllBytes(path);
+        string digest = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(raw));
+        var evidence = Parse<KernelEvidence>(raw);
         if (evidence.Protocol is not
             { Schema: "dfid-m06/1", Training: [16, 32, 64, 128], Holdout: [48, 96], Seed: 42, Warmup: 12,
                 Repetitions: 41, MaxMedianAbsolutePercentageError: 20 } ||
@@ -46,6 +48,8 @@ internal static class MeasuredStream
         var holdout = Recover(evidence.Holdout, evidence.Protocol.Holdout).Select(cost.Predict).ToArray();
         bool passed = !SequentialCost.Reversed(holdout) && holdout.All(x => x.MedianAbsolutePercentageError <= 20);
         if (passed != evidence.Qualified) throw new ArgumentException("M06 decision disagrees with raw samples.");
+        // Only reviewed data qualify as recorded evidence. Other captures are exploratory.
+        bool reviewed = digest == "ea6122bf2b1490f3526d726c0ded7527648099266002f2d6d9511b7efab1e7e9";
         var match = train.Concat(holdout.Select(p => p.Run)).SingleOrDefault(r => r.Side == stream.Frames[0].Tiles);
         string? reason = !stream.QualityPassed ? "instrument controls failed" : !passed ? "M06 screen failed" :
             match is null ? "no same-size CPU measurements" : null;
@@ -56,7 +60,7 @@ internal static class MeasuredStream
             ["p90"] = projection.P90, ["model"] = cost.Predict(match).ProjectedNs };
         return new
         {
-            status = "CPU_KERNEL_ONLY", scope = "one sequential projection engine with hypothetical storage",
+            status = reviewed ? "CPU_KERNEL_ONLY" : "EXPLORATORY", calibrationSha256 = digest, scope = "one sequential projection engine with hypothetical storage",
             scenarios = times.ToDictionary(t => t.Key, t => new
             {
                 serviceNs = (long)Math.Ceiling(t.Value),

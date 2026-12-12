@@ -54,7 +54,10 @@ with tempfile.TemporaryDirectory() as work:
             return json.loads(proc.stdout)
     assert replay(stream,kernel)['status']=='WITHHELD'
     stream['frames'] = [dict(tiles=32,read_bytes=4096,operations=1024,write_bytes=128)] * 32
-    measured = replay(stream,kernel)
+    copied = replay(stream,kernel)
+    assert copied['status']=='EXPLORATORY'
+    measured = json.loads(subprocess.check_output([root/'dfid','cpu-stream', save('stream',stream),
+                                                  root/'protocols/m09-v1.json', frozen]))
     assert measured['status']=='CPU_KERNEL_ONLY'
     assert measured['scenarios']['median']['service_ns']==21116
     assert replay(dict(stream,quality_passed=False),kernel)['status']=='WITHHELD'
