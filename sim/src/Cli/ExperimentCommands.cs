@@ -11,6 +11,7 @@ internal static class ExperimentCommands
             [--repetitions 1] [--seed 42] [--reception-year 0] [--output results]
         dfid experiment infer OBSERVATIONS
         dfid experiment matrix --output NEW_DIRECTORY
+        dfid experiment coverage PROTOCOL NEW_DIRECTORY
         """;
 
     public static void Run(string[] args)
@@ -25,8 +26,12 @@ internal static class ExperimentCommands
             case ["experiment","infer", var file]:
                 var inputs = Read<VolumeReadings>(file);
                 var (column, slabs) = inputs.Reconstruct();
-                var (reconstruction, uncertainty) = VolumeArtifacts.Format(inputs.Side,column,slabs);
+                var (reconstruction, uncertainty) = VolumeArtifacts.Format(inputs,column,slabs);
                 Console.WriteLine(Json(new {reconstruction, uncertainty}));
+                break;
+            case ["experiment","coverage",var protocol,var destination]:
+                RunDirectory.Stage(destination, path => CoverageCommand.Run(protocol, path));
+                Console.WriteLine(Json(new {directory = destination}));
                 break;
             case ["experiment","matrix","--output",var target]:
                 RunDirectory.Stage(target, VolumeMatrix.Execute);

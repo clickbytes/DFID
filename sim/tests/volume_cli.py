@@ -62,9 +62,19 @@ def check_scores(truth, observations, estimate, intervals, score, slabs, noise):
         m = means[i]
         lo, hi, left, right, status = (intervals[key][i] for key in
             ("lower95", "upper95", "voxel_envelope_low", "voxel_envelope_high", "status"))
+        confidence = intervals["confidence_sets"][i]
         if reading is None:
+            assert confidence == {"status": "MISSING", "lower": None, "upper": None}
             assert status == "MISSING" and (m, lo, hi, left, right) == (None,) * 5
             continue
+        l = max(0, reading-1.959963984540054*noise)
+        h = min(1, reading+1.959963984540054*noise)
+        if l > h:
+            assert confidence == {"status": "EMPTY", "lower": None, "upper": None}
+        else:
+            assert confidence["status"] == ("EXACT" if noise == 0 else "INTERVAL")
+            close(l, confidence["lower"])
+            close(h, confidence["upper"])
         assert 0 <= lo <= hi <= 1 and 0 <= m <= 1
         close(left, max(0, 1-depth*(1-lo)))
         close(right, min(1, depth*hi))

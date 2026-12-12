@@ -18,3 +18,4 @@ dotnet run --project tests/volume/VolumeChecks.csproj -c Release
 dotnet run --project tests/Inference -c Release
 python3 tests/memory.py
 python3 tests/volume_cli.py
+python3 tests/volume_matrix.py evidence/volume-v1

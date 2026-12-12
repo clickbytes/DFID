@@ -25,17 +25,19 @@ internal static class VolumeArtifacts
         return new { thickness = depth, e.Mean, normalizedSlabIntensity = e.NearProbability, example };
     }
 
-    private static object Intervals(VolumeEstimate e, int depth)
+    private static object Intervals(VolumeEstimate e, int depth, double?[] readings, double sd)
     {
         // Separate intervals for the slab mean from the set of possible values of any one
         // constituent voxel. The latter is a feasibility envelope, not a posterior interval.
         var lower = e.Lower95.Select(x => x.HasValue ? Math.Max(0, depth * x.Value - (depth-1)) : (double?)null);
         var upper = e.Upper95.Select(x => x.HasValue ? Math.Min(1, depth * x.Value) : (double?)null);
-        return new { e.Lower95, e.Upper95, e.Status, voxelEnvelopeLow = lower, voxelEnvelopeHigh = upper };
+        return new { e.Lower95, e.Upper95, e.Status, voxelEnvelopeLow = lower, voxelEnvelopeHigh = upper,
+            confidenceSets = readings.Select(r => MeasurementInterval.From(r, sd)) };
     }
 
-    public static (object Reconstruction, object Uncertainty) Format(int n, VolumeEstimate column, VolumeEstimate slabs)
+    public static (object Reconstruction, object Uncertainty) Format(VolumeReadings inputs, VolumeEstimate column, VolumeEstimate slabs)
     {
+        int n = inputs.Side;
         var reconstruction = new
         {
             schema = "dfid-volume-estimate/1", side = n, order = "slab,y,x",
@@ -45,8 +47,8 @@ internal static class VolumeArtifacts
         };
         var uncertainty = new
         {
-            schema = "dfid-volume-uncertainty/1", side = n, scope = "central 95% slab mean intervals",
-            column = Intervals(column, n), slabs = Intervals(slabs, n/4)
+            schema = "dfid-volume-uncertainty/1", side = n, scope = "central 95% posterior slab intervals plus separate known-noise confidence sets",
+            column = Intervals(column, n, inputs.Columns, inputs.NoiseSd), slabs = Intervals(slabs, n/4, inputs.Slabs, inputs.NoiseSd)
         };
         return (reconstruction, uncertainty);
     }
@@ -62,7 +64,7 @@ internal static class VolumeArtifacts
             schema = "dfid-synthetic-density/1", side = n, sideLy = 1, order = "z,y,x", unit = "dimensionless",
             frame = "flat parallel rays", emissionYears = epochs, run.Density
         });
-        var (estimate, intervals) = Format(n, run.Column, run.Slabs);
+        var (estimate, intervals) = Format(run.Readings, run.Column, run.Slabs);
         output.Save("observations", run.Readings);
         output.Save("reconstruction", estimate);
         output.Save("uncertainty", intervals);

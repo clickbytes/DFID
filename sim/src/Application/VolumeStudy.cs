@@ -49,24 +49,10 @@ public static class VolumeStudy
                 .Select(g => g.Average(c => c.Metrics.VoxelRmseGain!.Value)).ToArray();
             if (gains.Length != 10 || group.Count() != 200)
                 throw new InvalidOperationException("Incomplete noise stratum.");
-            var random = new Random(81937);
-            var boot = new double[2000];
-            for (int b = 0; b < boot.Length; b++)
-            {
-                double sum = 0;
-                for (int i = 0; i < gains.Length; i++) sum += gains[random.Next(gains.Length)];
-                boot[b] = sum / gains.Length;
-            }
-            Array.Sort(boot);
-            double At(double p)
-            {
-                double pos = p * (boot.Length - 1);
-                int i = (int)pos;
-                return boot[i] + (pos-i) * (boot[i+1]-boot[i]);
-            }
+            var (low, high) = PairedGain.Bootstrap(gains, 2000, 81937);
             return new Sensitivity(group.Key,gains.Length,
                 group.Average(c => c.Metrics.Column.VoxelRmse!.Value),
-                group.Average(c => c.Metrics.Slabs.VoxelRmse!.Value), gains.Average(), At(.025), At(.975),
+                group.Average(c => c.Metrics.Slabs.VoxelRmse!.Value), gains.Average(), low, high,
                 group.Average(c => c.Metrics.Column.SlabCoverage95!.Value),
                 group.Average(c => c.Metrics.Slabs.SlabCoverage95!.Value));
         }).ToArray();
