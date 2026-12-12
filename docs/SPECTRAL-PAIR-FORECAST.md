@@ -349,3 +349,27 @@ for read_rms in (0, 3, 6, 12):
     exchanged = live_time(read_rms, 4, 0)
     print(read_rms, round(fixed), round(exchanged), round(fixed - exchanged))
 ```
+
+## Differential detector response can imitate line contrast
+
+Let the target's residual right and left conversion gains differ from nominal by +g and −g respectively, while the reference gains are aligned. If the total target rate is R, the right-minus-left rate acquires a term Rg. This identity holds for any mix of the two bins as long as their gain errors are opposite and conversion is locally linear. For nonlinear response or different pixel illumination, measure the equivalent rate error over the operating range. A flat calibration at one signal level only estimates one point of that response.
+
+For the four-independent-blank example, let R = 2 e⁻/s and assume the contribution from this term can vary over ±R|g| between allowed null and alternative conditions. Use the existing residual-background calculation with u = R|g|, holding the random-noise variance fixed as a small-error approximation.
+
+| Magnitude of antisymmetric fractional gain error | Equivalent differential rate bound | Approximate exposure |
+|---:|---:|---:|
+| 0 | 0 | 1297 s |
+| 0.075% | 0.0015 e⁻/s | 1352 s |
+| 0.20% | 0.0040 e⁻/s | 1452 s |
+| 0.50% | 0.0100 e⁻/s | 1740 s |
+
+A 0.075% error in each bin in opposite directions corresponds to a 0.15% difference between bin gains. It uses essentially the full residual budget for the illustrative 1352 s target. Assigning the whole budget to detector response leaves zero allowance for residual background or additional timing overhead. If both apertures have response errors, compute the difference of their signed errors with its uncertainty.
+
+Measure dark-subtracted response in both detector positions at several illuminated count levels spanning the pilot. Use the same spectrum, aperture and gain setting as the comparison, and hold out illumination levels when checking a fitted nonlinearity correction. Estimate the signed rate error for balanced and shifted mixtures. Feed the residual after calibration into the count forecast instead of using a generic full-range linearity specification.
+
+```python
+for gain_error in (0., .00075, .002, .005):
+    rate_bound = 2 * gain_error
+    time = z**2 * 4.5 / (delta - 2 * rate_bound)**2
+    print(gain_error, rate_bound, round(time))
+```
