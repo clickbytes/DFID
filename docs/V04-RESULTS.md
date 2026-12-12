@@ -36,3 +36,23 @@ Each CLI experiment takes `--output NEW_DIRECTORY`. The original archives reflec
 See the [depth channel mixing design](DEPTH-CHANNEL-DESIGN.md) for a quantitative follow-up under the existing synthetic budget model.
 
 The next decision is whether an instrument can obtain the kinds of independent depth measurements assumed here. A follow-up should declare a synthetic measurement operator, vary transverse and depth structure and test held-out scenes at specified budgets. Timeline uncertainty and calibration should remain explicit in any later comparison of environmental fingerprints.
+
+## Full source replay
+
+The [verified source revision](https://github.com/clickbytes/DFID/commit/e5ea4bcaa9f4176f8ab8ad063e2f0c06f5612fd3) passed the full local verification from a clean Git archive with .NET 10 and no optional reference checkouts. The [GitHub Actions run](https://github.com/clickbytes/DFID/actions/runs/48967806902) also passed. Run from the archive root and choose new output directories.
+
+```sh
+python3 tools/check_docs.py
+python3 tools/check_references.py
+./sim/verify.sh
+python3 tools/check_depth_channel_design.py --simulate --cli ./sim/dfid
+python3 tools/check_fingerprint_covariance.py
+./sim/volume.sh runs/volumes
+./sim/depth.sh runs/depth
+./sim/research.sh development runs/ci
+(cd sim/runs/ci && sha256sum --quiet -c SHA256SUMS)
+./sim/research.sh replay runs/heldout-session
+(cd sim/runs/heldout-session && sha256sum --quiet -c SHA256SUMS)
+```
+
+The held-out replay reproduced the archived JSON results for the archive audit, forecast evaluation, ranking and virtual placement. It retained the recorded science, instrument and CPU screen decisions. The archive status remained NO_GO and the placement decision remained WITHHELD. These are regression results based on the [opened evidence archive](../sim/evidence/2026-12-12/REPORT.md). The replay adds no new holdout or hardware measurements.
