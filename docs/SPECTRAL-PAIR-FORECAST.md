@@ -494,3 +494,35 @@ for n in (1600, 6400):
         power = norm.sf((norm.ppf(.95) * null_sd - .25) / alternative_sd)
         print(n, fraction_sd, f"{null_sd:.4f}", f"{power:.3%}")
 ```
+
+## Background exposure required for a source-fraction estimate
+
+Estimate the source fraction as f̂ = 1 − B̂/R̂, where R is the total science-aperture rate and B is the matched blank rate. With independent Poisson exposures of duration Tₛ and Tᵦ, respectively, first-order propagation gives
+
+    Var(f̂) ≈ B/(R² Tᵦ) + B²/(R³ Tₛ).
+
+The second term is the total-rate measurement uncertainty. Even an arbitrarily long blank exposure cannot bring the total variance below that term at fixed science live time.
+
+For a science rate of 2 e⁻/s and 800 s of science exposure, the nominal science aperture yields 1600 electrons. The following table compares two illustrative background rates. Blank seconds are equivalent live seconds per science aperture and values are rounded upward.
+
+| Blank rate | Target source-fraction SD | Blank exposure if R is exact | Blank exposure with R estimated from science |
+|---:|---:|---:|---:|
+| 1.0 e⁻/s | 0.02 | 625 s | 1026 s |
+| 0.8 e⁻/s | 0.02 | 500 s | 667 s |
+| 1.0 e⁻/s | 0.05 | 100 s | 107 s |
+| 0.8 e⁻/s | 0.05 | 80 s | 84 s |
+
+With one matched blank observed during the same 800 s, the noisier case falls short of a two-percentage-point SD target. Two independent concurrent blank apertures offer 1600 equivalent blank seconds and clear the statistical requirement. Confirm the equivalence of the blank and science backgrounds before interpreting that precision as accuracy. Correlated apertures, calibration errors or read noise reduce the benefit. The result budgets total background uncertainty, which differs from the earlier differential spectral-background budget.
+
+```python
+from math import ceil
+
+total_rate, science_seconds = 2., 800
+for precision in (.02, .05):
+    for blank_rate in (1., .8):
+        blank_term = blank_rate / total_rate**2
+        science_term = blank_rate**2 / (total_rate**3 * science_seconds)
+        known_rate = blank_term / precision**2
+        measured_rate = blank_term / (precision**2 - science_term)
+        print(blank_rate, precision, ceil(known_rate), ceil(measured_rate))
+```
