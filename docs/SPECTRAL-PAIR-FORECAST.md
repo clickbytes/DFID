@@ -25,6 +25,21 @@ The aligned false-alarm rates are 4.83%, 4.65% and 4.92% for the three counts. A
 
 Use stable reference lines in each acquisition or interleave acquisitions and estimate differential drift. Include null pairs measured across positions and sessions. Compare the observed false-alarm rate to this forecast after fitting calibration on a separate session. The table uses fixed offsets and zero read noise. Publish the offset distribution and propagate its uncertainty before using the forecast for instrument selection.
 
+## Sensitivity to a bounded calibration error
+
+Keep the reference aligned and suppose the target offset lies anywhere in [−0.1, +0.1] line SD. Since the right-bin probability increases monotonically with offset, the highest false-alarm rate occurs at +0.1 and the lowest power occurs at −0.1. Choose the smallest integer threshold meeting the 5% limit at the worst null offset.
+
+| N per region | Separation D | Threshold for bounded drift | Power when aligned | Lowest power over offset range |
+|---:|---:|---:|---:|---:|
+| 400 | 1 | 31 | 6.9% | 2.4% |
+| 400 | 2 | 29 | 20.9% | 12.4% |
+| 1600 | 1 | 76 | 9.4% | 1.0% |
+| 1600 | 2 | 67 | 52.5% | 26.4% |
+| 6400 | 1 | 207 | 17.3% | 0.2% |
+| 6400 | 2 | 171 | 96.5% | 66.6% |
+
+Among these six cases, none reaches 80% worst-case power. At 6400 events and D = 1, the worst alternative has a smaller expected count difference than the worst null. This happens because their right-bin probabilities are 0.5062 and 0.5176, respectively. Within this two-bin model the sets of possible right-bin probabilities overlap, so a uniformly reliable test needs additional calibration information. These bounds apply to a fixed target offset range and the stated background model.
+
 ## Reproduce the calculation
 
 The upper tail sums over every possible reference right count. This calculation uses Python, NumPy and SciPy.
@@ -55,4 +70,9 @@ for n in (400, 1600, 6400):
         rates = (tail(k, .5), tail(k, alternative), tail(k, shifted),
                  tail(k, shifted, shifted))
         print(n, k, separation, *(round(rate * 100, 2) for rate in rates))
+
+        robust_k = next(j for j in range(k, n + 1) if tail(j, shifted) <= .05)
+        worst_alternative = right_probability(separation, .25, -.1)
+        print(robust_k, round(100 * tail(robust_k, alternative), 1),
+              round(100 * tail(robust_k, worst_alternative), 1))
 ```
