@@ -107,3 +107,44 @@ for n in (400, 1600, 6400):
                 high = bound
         print("offset bound", round(low, 6))
 ```
+
+## Throughput needed to justify higher spectral resolution
+
+Scan 100 to 16,000 detections per region in steps of 100. At each point use the deterministic count threshold for the worst null offset and score the worst alternative offset. Report the first tested count reaching 80% power. Compare designs at equal elapsed time with each rate including background. This comparison assumes both designs preserve the same source-to-background ratio.
+
+| Maximum residual drift in line SD | D = 1 first passing count | D = 2 first passing count | D = 2 count as fraction of D = 1 count |
+|---:|---:|---:|---:|
+| 0 | 5400 | 1800 | 0.333 |
+| 0.025 | 13,600 | 2400 | 0.176 |
+| 0.05 | No pass through 16,000 | 3400 | — |
+| 0.1 | No pass through 16,000 | 9300 | — |
+
+At a residual drift bound of 0.025 observed line SD in both designs, the higher-resolution arm meets the target in about the same live time if its usable detection rate is 17.6% of the lower-resolution rate. With zero drift the corresponding rate is 33.3%. These figures use the first passing grid points as exposure settings. The observations stop at fixed detected counts for this conditional model. To forecast performance at fixed elapsed time, integrate over the joint count distribution and include detector readout, overhead and any change in sky background. If improving resolution changes the observed profile width, convert a shared drift in wavelength units into the separate line SD units before comparing.
+
+The following code adds the count scan to the preceding reproduction. The convolution gives the distribution of target right count plus N minus reference right count. The rejected bins are the largest counts whose combined null mass stays within 5%.
+
+```python
+from scipy.signal import fftconvolve
+
+def worst_power(n, separation, bound):
+    counts = np.arange(n + 1)
+    reference = binom.pmf(counts, n, .5)[::-1]
+
+    def distribution(contrast, offset):
+        p = right_probability(separation, contrast, offset)
+        return fftconvolve(binom.pmf(counts, n, p), reference).clip(0)
+
+    null = distribution(0, bound)
+    alternative = distribution(.25, -bound)
+    rejected_bins = np.searchsorted(np.cumsum(null[::-1]), .05, side="right")
+    return alternative[len(alternative) - rejected_bins:].sum()
+
+for bound in (0, .025, .05, .1):
+    for separation in (1, 2):
+        passing_count = next(
+            (n for n in range(100, 16001, 100)
+             if worst_power(n, separation, bound) >= .8),
+            None,
+        )
+        print(bound, separation, passing_count)
+```
