@@ -14,4 +14,6 @@ Per feature: definition and units, support geometry, scale, effective spatial/sp
 Use shared comparable features and declared units/basis. Candidate distance D²=delta^T C_delta^+ delta on supported covariance directions only, with C_delta=C_A+C_B−C_AB−C_BA when estimates share data. Handle exact constraints and missing directions separately; never hide a discrepancy in a singular null direction. A posterior distribution metric may be chosen instead. If covariance is absent, do not calculate this score. Rank stability under alternate models, selection, missingness and prior sensitivity; calibrate chance matches and evaluate held-out regions. Return insufficient coverage or ambiguous rank where appropriate. No similarity score is a life probability.
 
 ## Proposed sequence
+
+The [evidence handoff](FINGERPRINT-EVIDENCE-PLAN.md) maps the C-series controls to an OBS dry run.
 Reference SOL-500 → local Milky Way candidate supports → matched-scale M31 candidate supports → calibrated observations → inverse modelling → declared epoch alignment → uncertainty-aware feature comparison → candidate next tracer with expected benefit per cost. No actual region ranking in this concept. Use GERG/ASAP/PRISM/TRUTH; see [upstream map](DEPENDENCIES.md) and [fictional example](../examples/fingerprint-example.json).
