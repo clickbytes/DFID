@@ -40,11 +40,11 @@ def confidence_hits(seed, slabs):
                for _ in range(slabs * 32**2))
 
 
-def bootstrap_indices():
-    """Frozen seeded .NET subtractive generator, 40 complete seeds per draw."""
+def bootstrap_indices(seed=192801, size=len(SEEDS), resamples=2000):
+    """Frozen seeded .NET subtractive generator, one index per cluster in each draw."""
     modulus = 2147483647
     state = [0] * 56
-    a = state[55] = 161803398 - 192801
+    a = state[55] = 161803398 - seed
     b = 1
     for i in range(1, 55):
         state[(21*i) % 55] = b
@@ -53,12 +53,12 @@ def bootstrap_indices():
         for i in range(1, 56):
             state[i] = (state[i]-state[1+(i+30) % 55]) % modulus
     i, j = 0, 21
-    for _ in range(2000):
+    for _ in range(resamples):
         sample = []
-        for _ in SEEDS:
+        for _ in range(size):
             i, j = i % 55 + 1, j % 55 + 1
             state[i] = (state[i]-state[j]) % modulus
-            sample.append(int(state[i] / modulus * len(SEEDS)))
+            sample.append(int(state[i] / modulus * size))
         yield sample
 
 
