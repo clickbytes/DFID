@@ -68,6 +68,7 @@ These entries backfill the earlier studies. The [concept revision](docs/REVISION
 | F034 | Rate sensitivity | With 60% of the combined rate in the target aperture, equal-rate thresholds gave 6.60% and 5.28% false alarms. At 40% even known rates left power below 64% at the same live durations. | [Unequal rates](docs/COUNT-CONDITIONED-EXPOSURE.md#when-the-two-apertures-have-unequal-rates) |
 | F035 | Conditional count model | With the reference probability fixed at 0.5, conditioning on both totals held false alarms below 5% in six representative count pairs, while faint-target power stayed near 63%. | [Separate totals](docs/COUNT-CONDITIONED-EXPOSURE.md#condition-on-both-recorded-totals) |
 | F036 | Two-sample model | At 6400 counts per aperture the Fisher test rejected equal observed fractions in 24.50% of unequal-background cases with identical source contrasts. Interpreting this as an intrinsic difference would misclassify the source. | [Unknown spectra](docs/COUNT-CONDITIONED-EXPOSURE.md#two-unknown-spectra) |
+| F037 | Bounded source fractions | At 6400 counts per aperture and ±0.05 bounds, conservative intrinsic-contrast power fell from 84.30% at central source fractions to 36.45% at an allowed endpoint pair. | [Contrast bounds](docs/SOURCE-CONTRAST-BOUNDS.md) |
 
 ## Recording and reuse
 
