@@ -15,3 +15,20 @@ Run the bounded uniform prior and the sparse mixture independently on each obser
 For each of 18 estimator × grid contrasts, average gains across the five structured scenes within each seed, then across seeds to get g. Use the same 4,000 whole-seed bootstrap draws for every contrast. Draw 40 indices with replacement in ascending seed order using the seeded .NET Random(74999) stream and Next(40). For each draw take the maximum of g*−g across all 18 contrasts, where g* is the resampled mean. Set q to the larger of zero and the 95th percentile of these maxima by linear interpolation at zero-based index 0.95 × 3999.
 
 Report g−q as an **approximate one-sided simultaneous 95% lower bound** across the 18 aggregate contrasts. For each estimator report every sampled budget with bound strictly above zero and the smallest such grid value, or null if none qualifies. Allow nonmonotone results. No continuous crossing estimate, extrapolation or selection using point estimates. Individual scenes including the control have no simultaneous guarantee. With 40 clusters the bootstrap is approximate and covers seed variation conditional on this fixed scene panel and synthetic model only.
+
+## Replication and audit
+
+From `sim` with the local .NET SDK on PATH, run the development checks first. These use four development seeds (700–703), a separate bootstrap stream and a constructed two-seed control with an exact joint correction, a tie and a nonmonotone qualifying set.
+
+```sh
+dotnet run --project tests/Curve -c Release -- --json | python3 -B tests/budget_curve.py --development
+```
+
+For authorized replication use a fresh directory. The CLI accepts only the byte-identical protocol. The offline Python audit accepts a previously captured folder independently of the CLI.
+
+```sh
+dotnet run --project src/Cli -c Release -- experiment curve protocols/budget-curve-v1.json runs/curve
+python3 -B tests/budget_curve.py runs/curve
+```
+
+The archive holds protocol, provenance, arm allocations, observation digests, fitted weights, both voxel RMSEs per cell, joint bounds, decisions and a Markdown summary. The offline audit verifies checksums, exposure arithmetic, all cell keys, paired gains, common bootstrap penalty and sampled-budget decisions. It takes the saved cell scores as inputs. Recovering the observation arrays or independently validating those scores requires replay.
