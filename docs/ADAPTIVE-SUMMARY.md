@@ -2,7 +2,7 @@
 
 **Decision on 12 December 2026.** Keep the simple background rule (`RatePair`) and the one-step planner (`Myopic`) as benchmarks. The evidence does not support adopting the tested Monte Carlo policy. The next experiment should measure whether the background changes between calibration and observation, and what it costs to detect that change.
 
-[Findings at the reviewed revision](https://github.com/clickbytes/DFID/blob/b96f9122169adae12a122a8074fe0a4edb064356/FINDINGS.md) · [Study design](ADAPTIVE-OBSERVATION.md) · [Replay guide](../tools/AdaptivePilot/README.md) · [Next experiment](NEXT-RESEARCH.md#next-test-of-background-transfer)
+[Findings at the reviewed revision](https://github.com/clickbytes/DFID/blob/b96f9122169adae12a122a8074fe0a4edb064356/FINDINGS.md) · [Study design](ADAPTIVE-OBSERVATION.md) · [Recorded counts and decisions](../releases/adaptive-data-v1/README.md) · [Replay guide](../tools/AdaptivePilot/README.md) · [Next experiment](NEXT-RESEARCH.md#next-test-of-background-transfer)
 
 ## What the simulator asked
 
@@ -62,6 +62,10 @@ dotnet run --project tools/AdaptivePilot -c Release -- trace 9 177
 dotnet run --project tools/AdaptivePilot -c Release -- trace 9 294
 ```
 
-For a complete check, follow the [environment and storage instructions](../tools/AdaptivePilot/README.md) and run `./tools/AdaptivePilot/verify.sh full`. A clean checkout of [f407ff9](https://github.com/clickbytes/DFID/commit/f407ff9e0c11e289aac67f56463ede5ef87d3e2a) reproduced all eight manifests, the CSV summaries and four interval tables without submodules in 3 min 25 s on the development host. Git stores the compact evidence and hashes. The command regenerates about 2.5 GiB of local output. This runtime measures the replay on one host. The exposure durations are simulated.
+To inspect the saved records, [download one study or all four](../releases/adaptive-data-v1/README.md). The data guide includes the binary layouts and an example that recomputes the background transfer intervals from recorded counts.
+
+To regenerate the data, follow the [environment and storage instructions](../tools/AdaptivePilot/README.md) and run `./tools/AdaptivePilot/verify.sh full` from the repository root. The command writes about 2.5 GiB of local output. Git stores the compact evidence and hashes.
+
+On 12 December 2026 two checkouts without submodules reproduced all eight manifests, the CSV summaries and four interval tables. The run at [f407ff9](https://github.com/clickbytes/DFID/commit/f407ff9e0c11e289aac67f56463ede5ef87d3e2a) took 3 min 25 s. At the [data release revision](https://github.com/clickbytes/DFID/commit/0efe981476ff0bcd5a01bcc89b2a88f53d72b844) the first process was interrupted. A restart from the beginning with a fresh output directory completed in 3 min 20 s. These times measure replay on one development host. The exposure durations are simulated.
 
 All opened cases are regression evidence. Freeze fresh streams and the [monitor comparison](NEXT-RESEARCH.md#next-test-of-background-transfer) before another assessment. The [main simulator milestone](VIRTUAL-INSTRUMENT-PLAN.md#first-implementation-milestone) still requires its own count export and review. The reserved v0.5 evaluation streams remain unopened. No physical instrument or astronomical observation was tested.

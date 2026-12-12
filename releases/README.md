@@ -10,6 +10,12 @@ The Git history holds source, experiment protocols, [reviewed evidence](../docs/
 | [0.2.0](https://github.com/clickbytes/DFID/releases/tag/sim-v0.2.0) | 3b6d975 | Depth study, flow diagram and raw volume example | [SHA256SUMS](0.2.0/SHA256SUMS) |
 | [0.1.0](https://github.com/clickbytes/DFID/releases/tag/sim-v0.1.0) | 9892722 | Original pilot, intermediate source snapshots, implementation flow and replay | [SHA256SUMS](0.1.0/SHA256SUMS) |
 
+## Research data
+
+[Adaptive observation data v1](adaptive-data-v1/README.md) contains the raw synthetic counts and policy decisions for 16,515,072 sessions, plus a separate ambiguity control. [Download the four archives](https://github.com/clickbytes/DFID/releases/tag/adaptive-data-v1) individually or as a set. Use the [committed checksums](adaptive-data-v1/SHA256SUMS) and [source revision](https://github.com/clickbytes/DFID/tree/0efe981476ff0bcd5a01bcc89b2a88f53d72b844) for verification. Research data have a separate tag from the simulator.
+
+## Historical packages
+
 The two historical pilot archives have local SDK and checkout paths redacted in environment.txt. Their checksums reflect those edits. The recorded scientific outputs are unchanged. The 0.3.0 verification note describes the local validation before publication.
 
 ## Reproduce the 0.3.0 example

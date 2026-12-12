@@ -1,6 +1,6 @@
 # Replaying the adaptive observation experiments
 
-See the [results and evidence map](../../docs/ADAPTIVE-SUMMARY.md) for the adoption decision and session counts.
+See the [results and evidence map](../../docs/ADAPTIVE-SUMMARY.md) for the adoption decision and session counts. To audit saved observations without running the generator, [download the raw data and verify the checksums](../../releases/adaptive-data-v1/README.md).
 
 The [one-hour study](../../docs/ADAPTIVE-RESULTS.md) compares a learned scheduler with simpler ways of allocating a fixed observing budget. A separate [feedback test](../../docs/FEEDBACK-PILOT.md) isolates the effect of seeing the penultimate exposure. The [resource study](../../docs/ADAPTIVE-BUDGET.md) varies elapsed time, count rates and background transfer. The [stability test](../../docs/ADAPTIVE-TRANSFER.md) asks when a true tie becomes a false win. All scenes are synthetic. This standalone console project has no dependency on the main simulator, submodules or external data.
 
