@@ -1,0 +1,7 @@
+# C7 · Reconstruction error versus observation budget
+
+Freeze before execution. Use the C3 scene and detector pipeline on fresh seeds 120000–120015 inclusive, all six existing scene families and the common 64³ emission-time truth. Use side 16, 32 or 64 and one or four depth averages. Use independent Gaussian noise at reference SD 0.02, setup 0.05 per read and read variance fraction 0.25. Sweep total field budgets 1024, 2048, 4096 and 8192. Reuse normal draws across budgets at fixed scene, seed and design. Keep the existing uniform-prior estimator.
+
+Record every score and exposure, giving 2,304 rows. Verify pairing, cost identity, variance and replay. Calculate structured-scene mean voxel RMSE for each budget and design across the five nonuniform scenes and 16 seeds. Use the uniform scene as a separate descriptive control. Mark a design as dominated if another sampled design costs no more and has no larger mean error, with at least one strict inequality. Retain all ties. At each sampled budget compare the lowest-error design with the C3 reference of side 16 and one depth average at the same budget. Report the mean gain and positive paired-cluster count for the selected design as descriptive. Selection and scoring use the same cases.
+
+Report the extra budget and incremental mean RMSE reduction between adjacent frontier points. The resulting efficiency is an observed difference per unit of synthetic budget. The frontier covers only sampled candidates. No continuous optimum, significance test, hardware cost or physical gate follows.
