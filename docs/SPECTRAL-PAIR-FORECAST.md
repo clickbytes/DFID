@@ -430,3 +430,30 @@ for overhead in (0, 20, 40):
     maximum = (delta - z * (4.5 / (1352 - overhead))**.5) / (2 * delta)
     print(overhead, f"{maximum:.2%}")
 ```
+
+## Background dilution can mimic a contrast difference
+
+With symmetric background and aligned wavelengths, let f be the source fraction of all detections in an aperture. Its right-bin fraction is 0.5 + fc g/2, where c is intrinsic source contrast and g = 2Φ(D/2)−1. Equal intrinsic contrasts can produce different right-bin probabilities if the source fractions differ. Equal detected totals alone do not control this effect.
+
+Take both intrinsic contrasts to be 0.25, with D = 2 and a reference source fraction of 0.5. Use the same fixed-count thresholds as the balanced null calculation. The table gives false alarms for the claim that the target intrinsic contrast is larger.
+
+| Detections per aperture | Target source fraction 0.5 | Target source fraction 0.6 | Target source fraction 0.7 |
+|---:|---:|---:|---:|
+| 400 | 4.8% | 7.7% | 11.8% |
+| 1600 | 4.6% | 11.5% | 23.6% |
+| 6400 | 4.9% | 24.5% | 61.0% |
+
+A control with both contrasts at zero cannot reveal this bias since f then drops out. Add a matched nonzero-contrast pair with deliberately different background fractions to the bench. For known source fractions use the forward model to estimate c in each aperture. Fit or propagate the uncertainty in background fraction from the independent blank measurement. As the source fraction approaches zero the contrast becomes weakly identified and an interval or abstention should reflect that.
+
+```python
+gain = 2 * norm.cdf(1) - 1
+q = .5 + .5 * .25 * gain / 2
+for n, threshold in ((400, 24), (1600, 48), (6400, 94)):
+    counts = np.arange(n + 1)
+    reference = binom.pmf(counts, n, q)
+    probabilities = []
+    for fraction in (.5, .6, .7):
+        p = .5 + fraction * .25 * gain / 2
+        probabilities.append(reference @ binom.sf(counts + threshold - 1, n, p))
+    print(n, *(f"{value:.1%}" for value in probabilities))
+```
