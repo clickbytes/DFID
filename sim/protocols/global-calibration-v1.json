@@ -1,0 +1,19 @@
+{
+  "schema": "dfid-global-calibration/1",
+  "side": 16,
+  "scenes": ["uniform", "gaussian-cloud", "filaments", "overlapping-clouds", "moving-cloud", "multi-component"],
+  "first_seed": 71000,
+  "count": 600,
+  "distance_ly": 1000,
+  "reception_year": 0,
+  "column_sd": 0.05,
+  "four_sd": 0.1,
+  "offset_sd": 0.005,
+  "offset_stream": "global-calibration/v1",
+  "coverage_floor": 0.92,
+  "coverage_ceiling": 0.98,
+  "naive_tolerance": 0.07,
+  "gain_floor": 0.1,
+  "bootstrap_seed": 71999,
+  "resamples": 4000
+}
