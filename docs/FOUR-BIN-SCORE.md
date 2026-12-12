@@ -83,3 +83,71 @@ for weight in (0,lam):
         assert not hits or hits==list(range(hits[0],76))
         print(h,B/K,known, int(known*100)+1,hits[:1])
 ```
+
+## Can a separate band measure source share?
+
+The four-bin design uses edges at ±2 for both the drift score and the central fraction. A second pair of edges could measure source share where it is less sensitive to drift. Keep S unchanged. Try the central band [−a,a] with a = 1.5 through 5 in steps of 0.25. For a ≠ 2 the sorted edges −a, −2, 0, 2, a define six bins after ordering. All photons still enter the score, including those outside the central band. Compare with the four-bin case a = 2 using the same raw wavelengths.
+
+Use the F048 estimated-share bounds with central probability Cₐ(t) = Φ(a−t) − Φ(−a−t) and true Gaussian blank mass 2Φ(a/w) − 1. Only blank observations enter inference. Test all six shift limits, first at w = 2, then with both widths set to 1.8 and to 2.2 as sensitivity checks. This exploratory grid uses the same science and blank quotas and no readout penalty. Select by the first certified difference on the grid, retaining ties. Settings where the source and blank intervals cannot be separated remain unresolved.
+
+As a control move the score edge to a as well, retaining four bins. Recompute λ by replacing φ(1) + φ(3) in its denominator with φ(1−a) + φ(1+a). The derivative retains a single positive root at 1 because the hyperbolic cosine now has argument at. Multiply both score radii by max(1, λ−1) to account for the range of the new weights. This control separates the benefit of a second edge from that of moving an existing edge.
+
+### Results for separate edges
+
+**F049 · Exploratory channel comparison.** The entries are the first certified contrast differences at w = 2. A dash means no certificate on the tested grid.
+
+| Shift bound | Best four bins | Six bins at a = 3.25 | Best six bins | Best a for six bins |
+|---:|---:|---:|---:|---|
+| 0 | 0.30 | 0.30 | 0.29 | 2.25, 2.50, 2.75, 3.00 |
+| 0.005 | 0.31 | 0.31 | 0.30 | 2.25, 2.50, 2.75, 3.00 |
+| 0.010 | 0.33 | 0.31 | 0.30 | 2.75, 3.00 |
+| 0.025 | 0.38 | 0.33 | 0.32 | 3.00 |
+| 0.050 | 0.49 | 0.35 | 0.35 | 3.25 |
+| 0.100 | — | 0.44 | 0.43 | 3.50 |
+
+At h = 0.05 the best separate edge stayed at 3.25 in all three width scenarios. At w = 1.8 the sufficient difference fell from 0.74 to 0.44 and at w = 2.2 from 0.41 to 0.31. The result is specific to this score family and these conservative bounds. Moving the four-bin edge alone never improved on a = 2 across the tested cases. With h = 0, the simpler aligned procedure in F047 already certifies 0.18. Keep that baseline.
+
+Independent review repeated all 270 settings with fixed score edges. At w = 2 and h = 0.05 the margin rises from −0.008363 at 0.34 to only +0.000349 at 0.35. The small positive margin warrants a sensitivity check before relying on that last grid step.
+
+Test a = 3.25 offline as a candidate for uncertain registration. Preserve the symmetric boundaries −3.25, −2, 0, 2, 3.25 in line SD units, including both tails. At fixed raw sampling the two additional grouped channels cost no new exposures. A detector reading six channels separately can introduce additional noise. This calculation does not price it.
+
+Use the same F045 definitions followed by this block at base a985502. A single `python3 -` run took about 1.2 s, evaluating 540 settings including the duplicate at a = 2 and 76 contrast values per setting. The output uses hundredths and reserves 100 for unresolved. The flag is true for shared edges. Output columns after that flag are the result at 2, the result at 3.25, the grid minimum and all minimizing edges with a certificate.
+
+```python
+import numpy as np
+from math import log
+n=124389
+def first(a,w,h,shared):
+    edge=a if shared else 2
+    lam=2*norm.pdf(1)/(norm.pdf(1-edge)+norm.pdf(1+edge))
+    scale=max(1,lam-1)
+    def H(t):
+        return 2*norm.cdf(t)-1-lam*(norm.cdf(t-edge)-norm.cdf(-t-edge))
+    K=H(1)
+    def central(t):
+        return norm.cdf(a-t)-norm.cdf(-a-t)
+    small,large=central(1+h),central(1-h)
+    b=2*norm.cdf(a/w)-1
+    B=K-min(H(1-h),H(1+h))
+    def limits(f,c,m):
+        bl,bh=envelope(m,b)
+        zl=envelope(n,b+f*(small-b))[0]
+        zh=envelope(n,b+f*(large-b))[1]
+        if bh>=small or zl<=bh:
+            return -1,1
+        fl=(zl-bh)/(large-bh)
+        fh=min(1,(zh-bl)/(small-bl))
+        radius=f*B+scale*sum(sqrt(2*log(12/p)/n) for p in (.05,.18))
+        corners=[(f*K*c+x)/(q*K) for x in (-radius,radius) for q in (fl,fh)]
+        return np.min(corners,axis=0)-B/K,np.max(corners,axis=0)+B/K
+    lower=limits(.6,np.arange(25,101)/100,21103)[0]
+    upper=limits(.5,.25,26429)[1]
+    hits=np.flatnonzero(lower>upper)
+    return int(hits[0]) if hits.size else 100
+for w in (2,1.8,2.2):
+    for h in (0,.005,.01,.025,.05,.1):
+        for shared in (True,False):
+            grid={i/4:first(i/4,w,h,shared) for i in range(6,21)}
+            best=min(grid.values())
+            print(w,h,shared,grid[2],grid[3.25],best,[a for a,x in grid.items() if x==best<100])
+```

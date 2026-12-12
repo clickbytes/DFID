@@ -80,6 +80,7 @@ These entries backfill the earlier studies. The [concept revision](docs/REVISION
 | F046 | Rate stress test | A 0.5% loss in all rates caps fixed-quota power at 58.06% in the one-hour example. Selecting once by totals retains ≥80.36% power at contrast difference 0.18 for unchanged spectral shapes. | [Rate protection](docs/SCIENCE-BLANK-TIME.md#protecting-the-comparison-against-rate-errors) |
 | F047 | Shift control | At opposite source shifts of ±0.10 line SD the aligned one-hour rule falsely declares an increase with probability ≥80.36% for one equal pair. Enclosing shifts up to 0.01 SD still certifies a 0.25 increase under the alternative. | [Shift robustness](docs/SHIFT-ROBUSTNESS.md#a-false-discovery-and-its-control) |
 | F048 | Four-bin score | At ±0.05 line SD, weighting the outer channels reduced the first certified difference from 0.20 to 0.10 with known shares and 0.56 to 0.49 with estimated shares under matched concentration bounds. At alignment it lost sensitivity. | [Channel weights](docs/FOUR-BIN-SCORE.md#finite-count-comparison) |
+| F049 | Offline channel design | At h = 0.05 line SD, separate edges for shift scoring and share estimation lowered the nominal sufficient contrast difference from 0.49 to 0.35. This compares one score family without read noise. | [Separate edges](docs/FOUR-BIN-SCORE.md#results-for-separate-edges) |
 
 ## Recording and reuse
 
