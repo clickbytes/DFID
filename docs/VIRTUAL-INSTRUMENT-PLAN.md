@@ -10,6 +10,8 @@ The [seven research questions](NEXT-RESEARCH.md) contain the literature and pinn
 |---|---|---|
 | [C1–C8](V04-RESULTS.md) and [S04](INSTRUMENT.md) | Synthetic spatial and detector controls with known truth | Reproduce the baseline and preserve its units and seeds for regression |
 | [F019 and F020](NEXT-RESEARCH.md) | An aggregation counterexample and four Python count checks | Independent .NET replay and additional held-out cases |
+| [F051–F053 development controls](COUNT-DEVELOPMENT.md) | Stream failures, a frozen sampling contract and 40000 paired trial records | Exact per-stream comparison before evaluation |
+| [F054 ambiguity](TWO-BIN-SHIFT-LIMIT.md), [F055–F056 costs](REGISTRATION-CHOICE.md) and [F057 read noise](REGISTRATION-READOUT.md) | A two-bin ambiguity, calibration costs and readout sensitivity | Measure detector coverage, transfer and read covariance |
 | [Paired spectral forecast](SPECTRAL-PAIR-FORECAST.md) and [readout analysis](SPECTRAL-READOUT-INFORMATION.md) | Conditional predictions for specified instruments | Joint tests with stochastic counts and real response curves |
 | [Bench protocol](SPECTRAL-BENCH-PROTOCOL.md) | Acquisition schedule and decision rules | Equipment selection, calibration and new sessions |
 | [Archive audit](ARCHIVE.md) | M31 eligibility blockers | Verified permissions, calibration and independent evaluation lineage |
@@ -62,7 +64,7 @@ Exchange the order of two optically thin emitters with the same apparent profile
 | Monte Carlo | Use independent scene, detector and calibration random streams. Pair competing modes on the same scenes. | Publish per-cell trials, detection counts, false alarms, interval coverage, bias, RMSE and availability. |
 | Reporting | Export the input parameters, model revision, random stream identifiers, results and checksums to a fresh run directory. | Regenerate every summary from archived rows and disclose omitted or invalid comparisons. |
 
-First run the [four F020 controls](NEXT-RESEARCH.md#independent-count-check). Use 1600 detections per aperture, equal source and background fractions, D = 2 and a rejection threshold of 48. For 10,000 independent trials per condition the simultaneous prediction ranges are 403–530 aligned null alarms, 7562–7817 detections at contrast 0.25, 1489–1710 alarms with target-only shift and 402–530 with shared shift. Both shifts are +0.1 observed line SD. Freeze seeds before sampling. Investigate an excursion using the saved run and distribution before changing a rule.
+First run the [four F020 controls](NEXT-RESEARCH.md#independent-count-check). Use 1600 detections per aperture, a source probability of one half per event, D = 2 and a rejection threshold of 48. For 10,000 independent trials per condition the simultaneous prediction ranges are 403–530 aligned null alarms, 7562–7817 detections at contrast 0.25, 1489–1710 alarms with target-only shift and 402–530 with shared shift. Both shifts are +0.1 observed line SD. Freeze seeds before sampling. Investigate an excursion using the saved run and distribution before changing a rule.
 
 For the next control use Poisson totals, simultaneous apertures, symmetric known background, negligible read noise and target drift bounded by 0.025 line SD. The exact one-second grid crosses 80% power at 1352 s for D = 1 and 10 events/s per aperture, and 1160 s for D = 2 and 2 events/s. These are analytical benchmarks. Evaluate empirical rates with uncertainty at the declared times. [Fixed-time derivation](SPECTRAL-PAIR-FORECAST.md#forecast-for-a-fixed-exposure-with-random-photon-totals)
 
@@ -94,6 +96,24 @@ Use CPU as the reproducible baseline and compare GPU with equivalent error toler
 
 Use the existing C# projects. Core owns units, observation contracts and unknown states. Simulation owns synthetic truth and response sampling. Application coordinates experiments, inference and scoring. Machine accounts for resource scenarios. Cli parses options and writes reports. Give inference the measurements, response, calibration and permitted metadata. Restrict truth access to generation and evaluation. Keep the pinned repositories optional. [Existing project layout](../sim/README.md) · [Upstream contracts](UPSTREAM-CONTRACTS.md)
 
+### First implementation milestone
+
+The following work is proposed for a separate implementation decision. Keep the scope to the four fixed-count cells. Leave photon arrival timing, hardware simulation and camera acquisition for later decisions.
+
+| Order | Responsibility | Review check |
+|---|---|---|
+| 1 | Core defines the count inputs, support identity and explicit unknown state. | Aggregation gives +0.12 and −0.20 for the [two weighting rules](SPECTRAL-COUNT-PROTOCOL.md#question-and-controls). Zero flux stays unknown. A missing region changes support. |
+| 2 | Simulation maps a development label, trial and event to the [specified stream word](COUNT-SAMPLING.md#stream-and-event-layout). | Reproduce the first block and complete record digest of each of the eight streams. Changing batch boundaries and traversal order must preserve the records. |
+| 3 | Application compares signed right counts using only paired observations. | Reproduce all 40000 [development decisions](COUNT-DEVELOPMENT.md#decision-boundary-check). Check −48, 47, 48 and 49 individually. Exclude source labels, seeds and generated truth from inference. |
+| 4 | Cli records the run parameters, runtime, rows, summaries and checksums. | Retally from archived rows. Refuse missing or duplicate keys, mismatched totals, illegal counts and a changed tally. Preserve failed runs. |
+| 5 | A reviewer compares the sampling implementation and protocol with the independent fixture. | Open reserved evaluation streams only after review. Use prediction intervals on fresh draws. Never require the development hit counts on new streams. |
+
+The Machine project has no new responsibility in this milestone. Keep the measured result invariant under machine policy. If the software succeeds while reproducing excessive false alarms, report both outcomes. The [uncertainty check](COUNT-DEVELOPMENT.md#what-the-rates-support) illustrates the distinction.
+
+**Verification checkpoint.** In a clean checkout at 9a26269 without optional submodules, the F030–F053 reproduction commands matched the archived results. The combined verification process received SIGTERM during the simulator suite. Running the suite again separately completed through C8. The remaining [simulator workflow](../.github/workflows/simulator.yml) commands, research checksums and optional strict historical plane hashes passed on Linux with .NET SDK 10.0.405 and runtime 10.0.16. Some scientific controls intentionally report negative decisions. The evaluation labels remain unopened.
+
+### Existing checks
+
 From the repository root, reproduce existing evidence with the following commands. The first two check documentation and reference mappings. The remaining commands exercise existing simulator controls.
 
 ```sh
@@ -109,5 +129,7 @@ To reproduce the published Python count control alone, run the following from th
 ```sh
 sed -n '/^\x60\x60\x60python$/,/^\x60\x60\x60$/p' docs/NEXT-RESEARCH.md | sed '1d;$d' | python3
 ```
+
+The [forecast replay](SPECTRAL-FORECASTS.md#reproduce-f030f050) reads a pinned Git revision. Use a checkout containing that history. The [development replay](COUNT-DEVELOPMENT.md#full-reproduction) uses only the files in the current checkout and has a separate [quick retally](COUNT-DEVELOPMENT.md#evidence-and-quick-retally).
 
 For each study deliver a frozen protocol, raw or synthetic input identifiers, calibration and truth lineage, observation rows, a decision table and reproduction instructions. Link the report from [FINDINGS.md](../FINDINGS.md) using the next free ID. Preserve negative results and cite the exact revision in any publication.

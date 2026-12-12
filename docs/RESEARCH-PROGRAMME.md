@@ -14,6 +14,18 @@ Follow the [implementation and research flow](IMPLEMENTATION-FLOW.md) for delive
 
 **Starting point.** The [DFID.Sim console module](../sim/README.md) contains a geometry check, a two-case static synthetic instrument, blind inference, scoring and a discrete-event cost model. It includes an [agent brief](../sim/AGENTS.md), reproducible pilot and tests. The concept repository retains the [software design](SIMULATOR-PLAN.md) and [ownership map](DEPENDENCIES.md). The [reviewed run](../sim/evidence/2026-12-12/REPORT.md) covers a synthetic study, a CPU screen and an explicit abstention on hardware ranking. No P03–P11 gate is closed by the pilot.
 
+## v0.5 · Virtual instrument development
+
+**Current question.** How small a change in the mixture of two sources can survive background light, wavelength error and finite exposure? The [first count experiment](SPECTRAL-COUNT-PROTOCOL.md) has an analytical reference and a [Python development fixture](COUNT-DEVELOPMENT.md). All four development counts agreed with predictions. Detection fell short of 80%, and shifting the target alone raised false alarms above 5%. The simulator replication and independent evaluation remain pending.
+
+| Decision | Evidence | Next action |
+|---|---|---|
+| Can an independent implementation reproduce the experiment? | [Stream diagnostics](COUNT-STREAM-AUDIT.md) and [sampling contract](COUNT-SAMPLING.md) | Compare all eight development streams and all 40000 paired decisions before evaluation. |
+| Is the two-channel measurement sufficient? | [Identical count distributions](TWO-BIN-SHIFT-LIMIT.md) at a known registration bound | Include an unknown answer for ambiguous measurements. Compare more channels with an independent wavelength reference. |
+| What should the bench measure first? | [Exposure and calibration forecasts](SPECTRAL-FORECASTS.md), [read-noise sensitivity](REGISTRATION-READOUT.md) | Measure background transfer, drift, usable rates, spectral coverage and covariance before ranking hardware. |
+
+Use the [console handoff](VIRTUAL-INSTRUMENT-PLAN.md#console-handoff-and-evidence) for implementation order. A successful replication is evidence about the software. Physical validation and astronomical comparisons require their own evidence.
+
 ## v0.4 · Information recovery
 
 The [preview 2 synthesis](V04-RESULTS.md) links all eight pilot reports. Each pilot uses a frozen protocol, evaluation cases and a decision rule.
