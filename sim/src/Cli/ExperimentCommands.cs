@@ -18,6 +18,7 @@ internal static class ExperimentCommands
         dfid experiment allocation REFERENCE_SD SETUP READ_FRACTION BUDGET
         dfid experiment global PROTOCOL NEW_DIRECTORY
         dfid experiment curve PROTOCOL NEW_DIRECTORY
+        dfid experiment resolution --output NEW_DIRECTORY
         dfid experiment budget PROTOCOL NEW_DIRECTORY
         dfid experiment host-locality PROTOCOL
         dfid experiment host-locality-check
@@ -34,6 +35,7 @@ internal static class ExperimentCommands
     {
         switch (args)
         {
+            case ["experiment","resolution","--output",var output]: ResolutionCommand.Run(output); break;
             case ["experiment","compare", .. var comparison]: ComparisonCommand.Run(comparison); break;
             case ["experiment","planes", var settings, var planeDir]: PlaneCommand.Run(settings, planeDir); break;
             case ["experiment","sparse", var readings]: Sparse(readings); break;

@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Text.Json;
 using System.Globalization;
 using DFID.Sim.Cli;
@@ -37,7 +38,7 @@ try
         case ["experiment", ..]: ExperimentCommands.Run(args); break;
         case ["memory", ..]: MemoryCommands.Run(args); break;
         case ["machine", ..]: MachineCommands.Run(args); break;
-        case ["--version"]: Console.WriteLine(typeof(ExperimentCommands).Assembly.GetName().Version?.ToString(3)); break;
+        case ["--version"]: Console.WriteLine(typeof(ExperimentCommands).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]); break;
         case ["--help"]: Console.WriteLine(usage); Console.WriteLine(MemoryCommands.Usage); Console.WriteLine(ExperimentCommands.Usage); break;
         case ["cpu-stream", var inputStream, var plan, var result]: StreamCommand.Run(inputStream, plan, [], result); break;
         case ["stream", var stream, var policy, .. var devices]: StreamCommand.Run(stream, policy, devices); break;
