@@ -4,6 +4,7 @@ The Git history holds source, experiment protocols, [reviewed evidence](../docs/
 
 | Simulator | Source revision | Files | Integrity |
 |---|---|---|---|
+| [0.4.0-preview.1](https://github.com/clickbytes/DFID/releases/tag/sim-v0.4.0-preview.1) | 79bbcb1 | [C1 and C2 results](../docs/SPRINT-V04.md), [Linux x64 preview](https://github.com/clickbytes/DFID/releases/download/sim-v0.4.0-preview.1/DFID-0.4.0-preview.1-linux-x64.tar.gz), source and evidence | [SHA256SUMS](0.4.0-preview.1/SHA256SUMS) |
 | [0.3.0](https://github.com/clickbytes/DFID/releases/tag/sim-v0.3.0) | 62e613b | [Linux x64](https://github.com/clickbytes/DFID/releases/download/sim-v0.3.0/DFID-0.3.0-linux-x64.tar.gz), [Research report (PDF)](https://github.com/clickbytes/DFID/releases/download/sim-v0.3.0/DFID-0.3.0-report.pdf), [six-scene example](0.3.0/results/REPORT.md), [verification notes](0.3.0/DFID-0.3.0-verification.txt) and source | [SHA256SUMS](0.3.0/SHA256SUMS) |
 | [0.2.0](https://github.com/clickbytes/DFID/releases/tag/sim-v0.2.0) | 3b6d975 | Depth study, flow diagram and raw volume example | [SHA256SUMS](0.2.0/SHA256SUMS) |
 | [0.1.0](https://github.com/clickbytes/DFID/releases/tag/sim-v0.1.0) | 9892722 | Original pilot, intermediate source snapshots, implementation flow and replay | [SHA256SUMS](0.1.0/SHA256SUMS) |
