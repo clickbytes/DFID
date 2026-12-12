@@ -32,3 +32,35 @@ Use the first session to estimate calibration and simulate the second session fr
 For a positive detection result, the proposed screening targets are an upper 95% confidence bound of 5% on false alarms and a lower 95% confidence bound of 80% on power for the fixed contrast. A variance or drift discrepancy first points to measurement-model revision. A failure confined to the low-signal fine readout arm motivates a comparison with coarse physical readout at matched elapsed time. Report calibration transfer failures even when a spectral fit converges. Reserve a fresh evaluation session after each model revision.
 
 The [paired forecast](SPECTRAL-PAIR-FORECAST.md) provides the operating-point calculations. The [readout study](SPECTRAL-READOUT-INFORMATION.md) provides the shape, allocation and low-light comparisons. Report which assumptions held in the bench data and which tests remain conditional on synthetic profiles.
+
+## Planning the number of independent trials
+
+Select one primary acquisition condition before validation. For simultaneous 95% confidence on the false-alarm and power claims, use exact one-sided 97.5% bounds for each rate. The table gives the first tested equal sample size per truth class with at least an 80% chance of passing both bounds at the assumed true rates. Each trial is a fresh end-to-end comparison, including the noisy reference spectrum if the analysis uses one.
+
+| True false-alarm rate | True power | Trials per class | Maximum false alarms | Minimum detections | Chance of passing both |
+|---:|---:|---:|---:|---:|---:|
+| 1% | 95% | 142 | 2 | 124 | 82.9% |
+| 2% | 90% | 312 | 8 | 264 | 82.3% |
+| 3% | 85% | 829 | 29 | 686 | 80.1% |
+
+For the middle scenario, plan 624 comparisons for the primary condition. If every comparison requires two independent spectra, this is 1248 science and reference captures before calibration overhead. Repeated digital groupings of a single capture do not increase the trial count. Shared reference frames or session-level effects may induce dependence. The binomial budget applies to independent comparisons, so estimate session variation in the pilot before choosing a final design. Additional confirmatory conditions require their own error allocation.
+
+Reproduce with exact binomial tails. The chance of passing both criteria is the product of the two acceptance probabilities for independent null and alternative samples. Search every integer sample size because discreteness can change the chance of passing unevenly.
+
+```python
+from scipy.stats import binom
+
+for false_alarm, power in ((.01, .95), (.02, .90), (.03, .85)):
+    for n in range(1, 5000):
+        maximum_false = int(binom.ppf(.025, n, .05))
+        if binom.cdf(maximum_false, n, .05) > .025:
+            maximum_false -= 1
+        minimum_true = int(binom.isf(.025, n, .8)) + 1
+        pass_chance = (
+            binom.cdf(maximum_false, n, false_alarm)
+            * binom.sf(minimum_true - 1, n, power)
+        )
+        if pass_chance >= .8:
+            print(n, maximum_false, minimum_true, f"{pass_chance:.1%}")
+            break
+```
