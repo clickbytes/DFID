@@ -1,0 +1,21 @@
+{
+    "decision": "NO_GO",
+    "dataset": "LGLBS HI strict M31 moment 1",
+    "kind": "archive",
+    "manifest_sha256": "887a3358e0a303d620f3ec22a75c631328a63443d289ef0671f8fc636b50f786",
+    "catalog_sha256": "8c9dc41e0b03d8859f3585d1d3db85c54a3bf3c035ed87ca4fe654d30c5800e0",
+    "review_id": null,
+    "blockers": [
+        "UNVERIFIED_DATA_LICENSE",
+        "MISSING_CALIBRATION",
+        "TRACERS_NOT_DISTINCT",
+        "UNVERIFIED_HOLDOUT_LINEAGE",
+        "MISSING_RESIDUAL_INPUT_DIGEST",
+        "MISSING_APPROVAL"
+    ],
+    "evidence": [
+        "https://github.com/clickbytes/GERG/blob/fb958865da5adeff6cd497fa44f8e31014bd3939/FINDINGS.md#L18-L19",
+        "https://github.com/clickbytes/GERG/blob/fb958865da5adeff6cd497fa44f8e31014bd3939/data/README.md#L5",
+        "https://github.com/clickbytes/GERG/blob/fb958865da5adeff6cd497fa44f8e31014bd3939/data/inputs.tsv#L10"
+    ]
+}

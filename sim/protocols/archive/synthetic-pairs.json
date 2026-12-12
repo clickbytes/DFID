@@ -1,0 +1,13 @@
+{
+  "schema": "dfid-s07-pairs/1",
+  "dataset": "fictional-pairs",
+  "calibration_id": "identity-v1",
+  "unit": "arbitrary",
+  "tracer": "secondary",
+  "rows": [
+    {"region":"A","lineage":"test-a","observed":0,"sigma":1,"candidate":1,"baseline":2},
+    {"region":"B","lineage":"test-b","observed":4,"sigma":2,"candidate":2,"baseline":0},
+    {"region":"C","lineage":"test-c","observed":2,"sigma":1,"candidate":2,"baseline":1},
+    {"region":"D","lineage":"test-d","observed":-3,"sigma":1,"candidate":-2,"baseline":-3}
+  ]
+}

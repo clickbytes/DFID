@@ -15,7 +15,9 @@ internal static class Files
     };
 
     public static T Read<T>(string path) =>
-        JsonSerializer.Deserialize<T>(File.ReadAllBytes(path), Options) ?? throw new JsonException("Null input.");
+        Parse<T>(File.ReadAllBytes(path));
+    public static T Parse<T>(byte[] bytes) =>
+        JsonSerializer.Deserialize<T>(bytes, Options) ?? throw new JsonException("Null input.");
     public static string Json<T>(T value) => JsonSerializer.Serialize(value, Options);
 
     private record Fixture(string Schema, bool Synthetic, string Frame, double SideLy, double CenterDistanceLy,
