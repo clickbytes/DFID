@@ -41,7 +41,7 @@ Use the [instrument study](INSTRUMENT-INFORMATION.md) for detector frame counts 
 
 ## Capture manifest
 
-Use one row per raw exposure. Record the acquisition ID, session and block IDs, UTC timestamp, raw path and SHA-256, arm, exposure and elapsed seconds, gain setting, detector temperature, channel mode, detector position, wavelength calibration ID, aperture and background definitions. Retain reference captures and bad-channel masks as linked records. A truth table keyed by acquisition ID contains realized source rates, contrast, uncertainty and applied shift. Predictions retain the frozen calibration ID and declare their supported estimand, interval, score and abstention status. Unknown entries have explicit status fields.
+Use one row per raw exposure. Record the acquisition ID, session and block IDs, UTC timestamp, raw path and SHA-256, arm, requested duration, measured live integration time, timing uncertainty, elapsed seconds, readout and switching overhead, gain setting, detector temperature, channel mode, detector position, wavelength calibration ID, aperture and background definitions. Retain reference captures and bad-channel masks as linked records. A truth table keyed by acquisition ID contains realized source rates, contrast, uncertainty and applied shift. Predictions retain the frozen calibration ID and declare their supported estimand, interval, score and abstention status. Unknown entries have explicit status fields.
 
 ## Decision procedure
 

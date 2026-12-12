@@ -692,3 +692,38 @@ for separation, rate in ((1, 10), (2, 2)):
         print(separation, tolerance, seconds[first_measured + tolerance],
               seconds[first_fixed + tolerance], int(fixed[first_fixed]))
 ```
+
+## Finite precision of exposure metadata
+
+Keep the ±30 s scheduling window. Assume the measured integer time m differs from the true integer live time by at most e seconds. For each possible m intersect [m−e,m+e] with the scheduled window and require a common threshold across the intersection. This lets the analysis choose a threshold using only the reported time and schedule. The calculation covers all allowed readings, including readings just outside the schedule window.
+
+| Maximum timing error e | Earliest schedule at D = 1 | Earliest schedule at D = 2 |
+|---:|---:|---:|
+| 0 s | 1385 s | 1190 s |
+| 1 s | 1388 s | 1197 s |
+| 2 s | 1391 s | 1197 s |
+| 5 s | 1400 s | 1205 s |
+| 10 s | 1412 s | 1212 s |
+| 15 s | 1423 s | 1220 s |
+| 30 s | 1456 s | 1235 s |
+
+At e = 5 s the earlier savings of 71 and 45 s shrink to 56 and 30 s relative to a fixed threshold. These illustrative bounds require a clock error limit established independently of the observed photon counts. If only a timestamp resolution is available, the bound is unknown until shutter timing and reporting bias have been measured.
+
+To reproduce, append the following block inside the preceding outer loop after calculating lower and upper. An infeasible individual second rules out a window even with exact timing.
+
+```python
+    for error in (0, 1, 2, 5, 10, 15, 30):
+        for start in range(len(seconds) - 60):
+            end = start + 61
+            if np.any(lower[start:end] > upper[start:end]):
+                continue
+            feasible = True
+            for reported in range(start - error, end + error):
+                possible = slice(max(start, reported - error), min(end, reported + error + 1))
+                if lower[possible].max() > upper[possible].min():
+                    feasible = False
+                    break
+            if feasible:
+                print(separation, error, seconds[start + 30])
+                break
+```

@@ -63,6 +63,7 @@ These entries backfill the earlier studies. The [concept revision](docs/REVISION
 |---|---|---|---|
 | F030 | Exact count model | At D = 1 and 10 events/s, power dropped from 80.012% to 79.900% as the integer threshold increased from 390 to 391. The first crossing was 1352 s. Every tested second from 1355 through 1500 passed. | [Exposure grid](docs/SPECTRAL-PAIR-FORECAST.md#does-extra-time-always-preserve-the-first-passing-result) |
 | F031 | Timing sensitivity | With ±30 s variation and a shared integration window, knowing actual live time reduced the earliest feasible schedule by 71 s at D = 1 and 45 s at D = 2. This assumes fixed rates and count-independent timing. | [Duration study](docs/SPECTRAL-PAIR-FORECAST.md#value-of-measuring-actual-exposure-duration) |
+| F032 | Timing sensitivity | Within ±30 s schedule variation and ±5 s timing error, the earliest feasible schedules were 1400 and 1205 s. A bounded clock error still saved 56 and 30 s respectively against one fixed threshold. | [Clock error](docs/SPECTRAL-PAIR-FORECAST.md#finite-precision-of-exposure-metadata) |
 
 ## Recording and reuse
 
