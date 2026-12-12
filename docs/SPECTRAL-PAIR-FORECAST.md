@@ -169,3 +169,37 @@ The table assumes simultaneous acquisition of both apertures and a hypothetical 
 At q = 0.20 and drift bound 0.025, the live times are 1360 s for D = 1 and 1200 s for D = 2. A D = 2 calibration duty of 15% of total elapsed time, with no D = 1 overhead, would extend the higher-resolution elapsed time to approximately 1412 s and reverse the ranking. With other overheads absent, that arm can devote at most 160/1360 ≈ 11.8% of its elapsed time to calibration and still tie. The objective here is time to nominal counts. A fixed elapsed test still needs the distribution of delivered counts and realized calibration errors.
 
 In the lab, log the rates and duty cycle together with the achieved residual drift for each arm. Changing calibration duty can change the drift bound and therefore the required count. Recompute the count target for the measured operating point before choosing an acquisition mode.
+
+## Forecast for a fixed exposure with random photon totals
+
+For a fixed live time T, model the two bin counts in each aperture as independent Poisson variables with mean total N = RT per aperture. Under a constant total rate, use the statistic (target right + reference left) − (target left + reference right). Its distribution is Skellam, the difference of two independent Poisson variables with means N(p+0.5) and N(1.5−p), with p given by the target right-bin probability. The aligned reference has p = 0.5. Include every exposure without conditioning on a detected total.
+
+Use the same bounded drift of 0.025 line SD. Set the rejection threshold from the +0.025 null and score power at −0.025. Search live times in one-second increments.
+
+| Separation D | Events/s per aperture | First passing live time | Count-difference threshold | Worst-case power |
+|---:|---:|---:|---:|---:|
+| 1 | 10 | 1352 s | 390 | 80.01% |
+| 2 | 2 | 1160 s | 127 | 80.03% |
+
+The higher-resolution arm has 192 s of overhead headroom, about 14.2% of the lower-resolution elapsed time with zero baseline overhead. The earlier conditional calculation gave 160 s, with a different statistic and a coarser count grid. The fixed-exposure result assumes equal known rates for the two apertures within an arm, equal background ratios and negligible read noise. A rate imbalance produces a changed response and must be represented in the likelihood or bounded in calibration.
+
+Append the following to the paired forecast reproduction.
+
+```python
+import numpy as np
+from scipy.stats import skellam
+
+seconds = np.arange(1, 1501)
+for separation, rate in ((1, 10), (2, 2)):
+    expected = rate * seconds
+
+    def count_difference(contrast, offset):
+        p = right_probability(separation, contrast, offset)
+        return skellam(expected * (p + .5), expected * (1.5 - p))
+
+    null = count_difference(0, .025)
+    threshold = null.isf(.05) + 1
+    power = count_difference(.25, -.025).sf(threshold - 1)
+    first = np.flatnonzero(power >= .8)[0]
+    print(separation, seconds[first], int(threshold[first]), f"{power[first]:.2%}")
+```
