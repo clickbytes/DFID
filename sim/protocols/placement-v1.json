@@ -1,0 +1,19 @@
+{
+  "schema": "dfid-placement/1",
+  "banks": 2,
+  "bank_working_bytes": 65536,
+  "block_bytes": 256,
+  "metadata_per_block": 32,
+  "control_bytes": 16,
+  "coherence_per_block": 8,
+  "commit_bytes": 8,
+  "link_bytes_per_ns": 16,
+  "message_ns": 30,
+  "bank_bytes_per_ns": 32,
+  "cpu_ops_per_ns": 16,
+  "local_ops_per_ns": 4,
+  "dispatch_ns": 8,
+  "admission_ns": 5,
+  "selection_ns": 15,
+  "commit_ns": 10
+}
