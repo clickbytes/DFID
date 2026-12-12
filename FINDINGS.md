@@ -74,6 +74,7 @@ These entries backfill the earlier studies. The [concept revision](docs/REVISION
 | F040 | Analytical control | With 1600 counts per aperture the F038 pair retained at least 95.57% power for a shared background width of 1.9–2.1. Allowing separate widths reduced worst power to 25.73% after adjusting the cutoff. | [Paired counts](docs/SOURCE-CONTRAST-BOUNDS.md#when-both-apertures-see-the-same-background) |
 | F041 | Calibration budget | For the F038 pair a screen with 30,000 stable blank counts per path bounds false alarms at 4.98% across the stated range and power from below at 85.43% for matched backgrounds. | [Blank transfer](docs/BLANK-TRANSFER.md#results-for-stable-blanks) |
 | F042 | Exact blank model | For the F038 pair the original screen suffices at 6400 blank events per path. Changing both cutoffs allows 500 with ≤4.874% false alarms and ≥81.50% matched power. One 400-event rule fails. | [Exact screen](docs/BLANK-TRANSFER.md#what-the-exact-blank-distribution-saves) |
+| F043 | Composite null | With aligned symmetric templates, 102400 science and 30000 blank events per aperture suffice to certify ≥80% power at two specified alternatives and ≤5% false declarations across the model null. Lower tested budgets remain unresolved. | [Intrinsic recovery](docs/INTRINSIC-RECOVERY.md#a-sufficient-count-budget) |
 
 ## Recording and reuse
 
