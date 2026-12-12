@@ -29,3 +29,4 @@ python3 -B tests/depth_budget.py evidence/depth-budget-v1
 python3 tests/sparse_cli.py
 python3 -B tests/host_tiling.py evidence/host-tiling-v1/capture.json
 dotnet run --project tests/Planes -c Release
+python3 -B tests/plane_cli.py evidence/planes-v1
