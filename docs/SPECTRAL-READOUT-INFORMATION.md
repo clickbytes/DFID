@@ -47,3 +47,36 @@ for separation in (.5, 1, 2, 4):
     print(separation, f"{two_bins:.6f}", f"{contrast:.6f}",
           f"{profile:.6f}", f"{profile / contrast:.2%}")
 ```
+
+## Finite wavelength channels
+
+Partition the range from −4 to +4 line SD into equal intervals and include each exterior tail in the adjacent end bin. Apply the partition to individual photon wavelengths with the same conditional event budget. The table gives the percentage of continuous **fitted-shift** information recovered by each nested partition.
+
+| Line separation D | 2 channels | 4 channels | 8 channels | 16 channels | 32 channels |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 0% | 65.81% | 77.07% | 93.71% | 98.33% |
+| 2 | 0% | 80.62% | 81.02% | 94.62% | 98.51% |
+| 4 | 0% | 85.48% | 95.72% | 98.87% | 99.66% |
+
+Sixteen channels are the first tested partition to retain at least 90% in all three cases. At D = 1, 93.71% of the fitted-shift information still amounts to only about 1.8% of continuous information with known shift. The channel count is a compression result for this range, line shape and calibration model. It excludes read-noise penalties and throughput changes. Use this partition as an offline comparison on the same recorded samples before changing acquisition settings.
+
+To reproduce, append the following to the preceding script inside its outer loop after calculating the continuous profile. The contrast and shift derivatives are integrated analytically by differences of the CDF and PDF at the channel boundaries. Projecting one weighted derivative onto the orthogonal complement of the other avoids subtracting two almost equal Fisher terms.
+
+```python
+    import numpy as np
+
+    if separation < 1:
+        continue
+    for channels in (2, 4, 8, 16, 32):
+        edges = np.r_[-np.inf, np.linspace(-4, 4, channels + 1)[1:-1], np.inf]
+        half = separation / 2
+        left, right = norm.cdf(edges + half), norm.cdf(edges - half)
+        mass = np.diff((left + right) / 4 + norm.cdf(edges / 2) / 2)
+        contrast_score = np.diff((right - left) / 4) / np.sqrt(mass)
+        shift_integral = -(norm.pdf(edges + half) + norm.pdf(edges - half)) / 4
+        shift_score = np.diff(shift_integral) / np.sqrt(mass)
+        projection = contrast_score - shift_score * (
+            (contrast_score @ shift_score) / (shift_score @ shift_score)
+        )
+        print(separation, channels, f"{(projection @ projection) / profile:.2%}")
+```
