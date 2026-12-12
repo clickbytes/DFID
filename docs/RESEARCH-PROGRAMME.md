@@ -1,5 +1,7 @@
 # DFID.Sim research programme
 
+See the [findings register](../FINDINGS.md) for citable results, limits and supporting reports.
+
 See [the 0.3.0 research report](SPRINT-V03.md) for the B1–B9 execution flow and decisions. See [the v0.2 study](SPRINT-V02.md) for the A1–A5 execution flow, archived controls and next experiments.
 
 Follow the [implementation and research flow](IMPLEMENTATION-FLOW.md) for delivery order, prerequisites and stop decisions.
