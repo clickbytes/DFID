@@ -21,6 +21,7 @@ try
         case ["machine", ..]: DFID.Sim.Cli.MachineCommands.Run(args); break;
         case ["--help"]: Console.WriteLine(usage); break;
         case ["calibrate", var protocol]: DFID.Sim.Cli.CalibrationCommand.Run(protocol); break;
+        case ["instrument", var settings, var target]: DFID.Sim.Cli.InstrumentCommands.Run(settings, target); break;
         case ["geometry", "--scenario", var path, "--format", "json"]:
             Console.WriteLine(Json(new CalculateGeometry(StaticAlignedGeometry.Calculate).Run(Scenario(path))));
             break;
