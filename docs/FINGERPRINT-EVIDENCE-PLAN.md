@@ -19,3 +19,14 @@ DFID compares galactic environments on declared support, at matched resolution a
 5. Declare an OBS result as OBS. For a separate physical study obtain approval for the data, tracers, provenance and calibration. Follow the [archive contract](ARCHIVE.md) for admission and use [GERG and other upstream interfaces](DEPENDENCIES.md) for existing data and methods.
 
 The current [synthetic ranking fixture](../sim/protocols/s06-control.json) exercises the console audit. The [research programme](RESEARCH-PROGRAMME.md) lists the evidence steps. This handoff describes how to prepare inputs and evaluate results, without selecting real candidates or closing the optional research gates.
+
+## Existing synthetic dry run
+
+From a built checkout, run the OBS fixture and its negative controls.
+
+```sh
+./sim/dfid rank-score sim/protocols/s06-control.json
+python3 sim/tests/evaluation.py
+```
+
+The two toy scenarios both ranked A, B and C in that order. The planted candidate A had recall at 1 of 1 in both scenarios, compared with shuffled recall of 0.34 over 200 permutations. A different resolution, selection, epoch or support invalidates the affected comparison. The tests also check that a null feature, missing cross-covariance and singular covariance suppress the affected score. Changes to values that reverse the order or produce a tie produce instability or ambiguity. These are control outcomes for the software contract. They provide no estimate of ranking reliability on real regions.
