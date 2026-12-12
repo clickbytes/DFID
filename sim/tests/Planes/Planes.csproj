@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Simulation/Simulation.csproj" />
+    <None Update="dense-v1.sha256" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
