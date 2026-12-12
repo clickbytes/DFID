@@ -93,3 +93,52 @@ for separation, rate, live in ((1, 10, 1358), (2, 2, 1167)):
                  for cut in (original, oracle) for p in (null, alternative)]
         print(separation, share, *(f"{value:.2%}" for value in rates))
 ```
+
+## Condition on both recorded totals
+
+Keep the target and reference detection counts separately. Given observed totals nₜ and nᵣ, the target-right and reference-left counts are independent binomials with parameters (nₜ, p) and (nᵣ, 0.5). The sum X has their convolution as its conditional distribution. This removes the unknown ratio of aperture rates from threshold selection. It still assumes the aligned reference has a right-bin probability of exactly 0.5, the same source fraction in both apertures and independent photon arrivals.
+
+The table evaluates representative recorded totals near the expectations in the previous example. Each row is conditional on the displayed counts. For each pair choose the smallest integer k such that Pr(X ≥ k) ≤ 0.05 at the worst null shift. Power uses the opposite shift. Treat a missing aperture as unavailable for a paired comparison.
+
+| D | Target total | Reference total | k | False alarms | Power |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 10864 | 16296 | 13764 | 4.98% | 63.59% |
+| 1 | 13580 | 13580 | 13776 | 4.97% | 80.11% |
+| 1 | 16296 | 10864 | 13788 | 4.97% | 91.05% |
+| 2 | 1867 | 2801 | 2397 | 4.80% | 63.20% |
+| 2 | 2334 | 2334 | 2398 | 4.92% | 80.25% |
+| 2 | 2801 | 1867 | 2400 | 4.75% | 90.90% |
+
+Each conditional false-alarm probability satisfies the bound. Applying this same rule across all possible count pairs preserves that bound after averaging over their distribution. Power still falls sharply for a faint target. This conditional calculation does not establish an 80% power guarantee over random totals. The reference distribution here is specified in advance. When the baseline contrast itself is unknown, it must be estimated or eliminated in a separate two-sample model.
+
+```python
+import numpy as np
+from scipy.signal import fftconvolve
+from scipy.stats import binom, norm
+
+for separation, total in ((1, 27160), (2, 4668)):
+    def probability(contrast, offset):
+        half = separation / 2
+        return .25 + .25 * ((1 + contrast) * norm.cdf(half + offset)
+                            + (1 - contrast) * norm.cdf(-half + offset))
+
+    for share in (.4, .5, .6):
+        target = round(total * share)
+        reference = total - target
+        counts = np.arange(reference + 1)
+        mass = binom.pmf(counts, reference, .5)
+
+        def tail(p):
+            target_mass = binom.pmf(np.arange(target + 1), target, p)
+            return np.cumsum(fftconvolve(target_mass, mass)[::-1])[::-1]
+
+        null_p = probability(0, .025)
+        null = tail(null_p)
+        k = np.flatnonzero(null <= .05)[0]
+        for threshold in (k - 1, k):
+            direct = mass @ binom.sf(threshold - counts - 1, target, null_p)
+            assert abs(direct - null[threshold]) < 1e-10
+        assert null[k] <= .05 < null[k - 1]
+        power = tail(probability(.25, -.025))[k]
+        print(separation, target, reference, k, f"{null[k]:.2%}", f"{power:.2%}")
+```
