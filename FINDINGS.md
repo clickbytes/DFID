@@ -126,6 +126,9 @@ The [forecast guide](docs/SPECTRAL-FORECASTS.md) explains which results apply to
 | F068 | Paired assessment | At unequal source fractions a rate-based pair of extra exposures improved worse-order success over equal time by 14.88–15.48 points across 12 settings. A one-step planner added 0.64–0.94 points. All 12 paired lower bounds were positive for both changes. | [One-hour gains](docs/ADAPTIVE-RESULTS.md#f068--the-value-of-repeating-a-blank) |
 | F069 | Policy rejection | The two-step Monte Carlo policy trailed the one-step policy in 17 of 18 settings with simultaneous bounds. One setting was unresolved. None of the four primary policies cleared 80% correct on unequal fractions. | [Independent assessment](docs/ADAPTIVE-RESULTS.md#f069--should-we-use-monte-carlo-control) |
 | F070 | Readout control | A guard returned unknown on 8,192 indistinguishable triples. Mislabelled counts produced the same 68 winner declarations on each of the three assignments. | [Readout identity](docs/ADAPTIVE-RESULTS.md#f070--readout-identity) |
+| F071 | Matched feedback | Updating the final action improved worse-order success over committing it early in five of 21 settings with simultaneous bounds. There was no supported advantage over the matched one-step planner. | [Feedback test](docs/FEEDBACK-PILOT.md#f071--what-the-final-observation-changed) |
+| F072 | Exposure control | At 75% and 25% source fractions, replacing one 624 s science slot with a blank improved worse-order success by 11.56–12.04 percentage points at fixed cost. | [Extra blank](docs/FEEDBACK-PILOT.md#f072--isolating-the-value-of-the-extra-blank) |
+| F073 | Schedule ceiling | With 75% and 25% source fractions, the simultaneous upper bounds on any of 19 plans producing a correct result were below 76.86% for all tested distinct pairs under the frozen estimator. | [Schedule limit](docs/FEEDBACK-PILOT.md#f073--a-limit-for-all-19-schedules) |
 
 ## Recording and reuse
 

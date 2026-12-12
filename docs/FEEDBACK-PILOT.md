@@ -50,3 +50,55 @@ Use the model and recorded policy digest from [pilot 1](ADAPTIVE-ASSESSMENT.md),
 - Require the 80% correct, 5% wrong and 5% tie criteria in every setting with simultaneous bounds. Require strictly positive lower bounds on the worse-order gain over Locked and Immediate in every setting for general feedback and horizon claims respectively. For adoption also require that Lookahead beats Myopic on that criterion. A sign supported only in some settings applies only there. If the upper bound on the optimistic ceiling falls below 80% in any cell, no policy in this finite schedule family can meet the target there under this estimator. A higher ceiling does not establish feasibility.
 
 Before interpreting a result, check the exact frozen policy inputs, all schedules and decisions, all first-action matches between Lookahead and Locked, the ceiling and tally counts and the [draw diagnostics](ADAPTIVE-PILOT.md#acceptance-for-the-fixed-replay). A failed check triggers review on the same recorded inputs. The earlier assessment is never pooled into this sample.
+
+## Results from the matched test
+
+### F071 · What the final observation changed
+
+On 1,376,256 distinct-pair sessions, Lookahead and Locked chose the same first action by design. Access to the next reading changed the last action 375,166 times and the final answer 6,665 times. There were 3,867 gains and 2,798 losses. These are counts of paired changes over the tested mixture of cases. The decision below uses simultaneous bounds per setting.
+
+| Source fractions, either order | Settings | Range of observed gains in worse-order success over Locked | Settings with positive lower bound |
+|---|---:|---:|---:|
+| 50% and 50% | 3 | +0.02 to +0.06 points | 0 |
+| 75% and 25% | 6 | +0.25 to +0.31 points | 5 |
+| 60% and 40% | 6 | −0.13 to +0.20 points | 0 |
+| 56.25% and 43.75% | 6 | −0.09 to +0.05 points | 0 |
+
+Lookahead also improved on OpenLoop in five settings with simultaneous bounds. No setting supported a positive gain over Immediate or the original Myopic. The matched test finds a small benefit from access to the next reading in some conditions. It does not show a general advantage from planning two steps ahead.
+
+### F072 · Isolating the value of the extra blank
+
+RatePair and ScienceOnly have the same number of reads, initial exposures and overhead. When the measured blank rates differ by more than 12.5 events/s, they differ in just one decision. RatePair uses a 624 s slot to measure the background on the brighter background path. ScienceOnly measures that region instead.
+
+| Source fractions, either order | Observed gain in worse-order success | Positive lower bounds |
+|---|---:|---:|
+| 50% and 50% | 0 points | 0 / 3 |
+| 75% and 25% | +11.56 to +12.04 points | 6 / 6 |
+| 60% and 40% | +4.57 to +4.97 points | 6 / 6 |
+| 56.25% and 43.75% | +1.48 to +1.68 points | 6 / 6 |
+
+This comparison isolates a particular change in allocation under stationary conditions. The [first assessment](ADAPTIVE-RESULTS.md#f068--the-value-of-repeating-a-blank) also changed the number of exposures and the split between paths. Those effects should not all be attributed to the additional blank.
+
+### F073 · A limit for all 19 schedules
+
+**With 75% and 25% source fractions, even choosing after seeing all outcomes would miss 80%.** In the 12 distinct-pair cells at those fractions, the share with any correct plan was 75.35–75.89%. The largest simultaneous upper bound was 76.851% (rounded up). For example, on setting 7 with B closer, only 24,866 out of 32,768 sessions had any schedule returning the correct winner. On the other 7,902 sessions changing only the choice among these schedules cannot help.
+
+For every coupled observation history, success of any feasible scheduler implies that at least one of the recorded terminal decisions is correct. The frequency of that event bounds what a scheduler can achieve in this model, including schedules selected using the intermediate readings. This argument depends on stationary independent increments, the frozen estimator and the specified action menu. It does not bound all possible instruments, estimators or observation times.
+
+All eight tested policies cleared the joint success and error criteria in the other 15 settings. All failed in the six settings with 75% and 25% source fractions. The largest upper bounds on wrong decisions and on winners on ties were below 0.034% and 1.69% respectively. The missed decisions reflect abstention. For the six difficult settings, test a change in measurement resources or in the estimator before investing in a larger learning model.
+
+## Assessment replay and evidence
+
+The [committed assessment](https://github.com/clickbytes/DFID/commit/863c526e56a1fc6dae7cf44cd43b0b24a5b656a7) used the same environment as pilot 1. The [cell outcomes](evidence/feedback-v1/feedback.csv), [paired counts and intervals](evidence/feedback-v1/intervals.csv) and [checksums](evidence/feedback-v1/feedback.sha256) cover all settings. Setting k contains cells 3k, 3k+1 and 3k+2. The raw binary layout is 18 cumulative count pairs as in [pilot 1](ADAPTIVE-RESULTS.md#precision-and-replay), eight pairs of plan and result bytes in CSV order, then one byte for any correct schedule on a distinct pair. Tie rows have a zero placeholder for that last flag.
+
+The .NET run took 18.16 s. The Python audit took 9.93 s and checked every one of the 16,515,072 scheduled decisions across 2,064,384 sessions. Maximum absolute standardised mean and variance errors were 4.3368 and 3.5730. All cases ran. The report took 0.68 s. A second check recomputed all 1,302 elementary probabilities from binary offsets and checked interval endpoints against inverse beta functions to 1e−12. These sessions are now available for regression.
+
+After the [training replay](#training-record), run from the repository root.
+
+```sh
+dotnet "$app" feedback "$work/train/policy.csv" "$work/planning/planning.csv" "$work/feedback"
+python3 -B "$lab/feedback_audit.py" "$work/feedback"
+python3 -B "$lab/feedback_report.py" "$work/feedback" "$work/feedback-intervals.csv"
+diff docs/evidence/feedback-v1/feedback.sha256 "$work/feedback/SHA256SUMS"
+diff docs/evidence/feedback-v1/intervals.csv "$work/feedback-intervals.csv"
+```
