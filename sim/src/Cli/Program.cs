@@ -15,6 +15,8 @@ dfid study development|holdout PROTOCOL NEW_DIRECTORY
 dfid reconstruct OBSERVATION
 dfid evaluate TRUTH ESTIMATE
 dfid replay TRACE MACHINE serial|des
+dfid forecast-score FILE
+dfid rank-score FILE
 """;
 
 try
@@ -51,6 +53,12 @@ try
             IReplay replay = new Replay(machine, args[3] == "serial");
             Console.WriteLine(Json(new { model = "uncalibrated-v1", mode = args[3], machine, workload,
                 timing = replay.Run(workload) }));
+            break;
+        case ["forecast-score", var input]:
+            Console.WriteLine(Json(ForecastAudit.Run(Read<ForecastInput>(input))));
+            break;
+        case ["rank-score", var input]:
+            Console.WriteLine(Json(RankAudit.Run(Read<RankingInput>(input))));
             break;
         default: throw new ArgumentException(usage);
     }
