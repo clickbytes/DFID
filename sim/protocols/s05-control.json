@@ -1,0 +1,28 @@
+{
+  "schema": "dfid-forecast-audit/1",
+  "synthetic": true,
+  "variable": "toy intensity",
+  "unit": "arbitrary",
+  "frame": "local synthetic",
+  "origin_year": -10,
+  "model_id": "fixture-prediction",
+  "source_id": "fixture-scenes",
+  "baseline_id": "fixture-simple",
+  "budget_unit": "counts",
+  "min_coverage": 0.9,
+  "max_balance_error": 0.001,
+  "horizons": [
+    {"years": 1, "cases": [
+      {"scene":"A","initial":0,"truth":3,"baseline":2,"forecast":2.5,"lower95":2,"upper95":3,"budget":{"before":20,"net_change":-2,"after":18}},
+      {"scene":"B","initial":5,"truth":4,"baseline":5,"forecast":4.5,"lower95":4,"upper95":5,"budget":{"before":12,"net_change":0,"after":12}}
+    ]},
+    {"years": 2, "cases": [
+      {"scene":"A","initial":0,"truth":1,"baseline":0,"forecast":3,"lower95":1,"upper95":5,"budget":{"before":20,"net_change":-3,"after":17}},
+      {"scene":"B","initial":5,"truth":6,"baseline":5,"forecast":3,"lower95":0,"upper95":6,"budget":{"before":12,"net_change":0,"after":12}}
+    ]},
+    {"years": 4, "cases": [
+      {"scene":"A","initial":0,"truth":2,"baseline":1,"forecast":2,"lower95":1,"upper95":3,"budget":{"before":20,"net_change":0,"after":20}},
+      {"scene":"B","initial":5,"truth":4,"baseline":5,"forecast":4,"lower95":3,"upper95":5,"budget":{"before":12,"net_change":0,"after":12}}
+    ]}
+  ]
+}

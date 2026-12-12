@@ -24,6 +24,8 @@ dfid archive replay MANIFEST APPROVALS PAIRS
 dfid instrument SETTINGS NEW_DIRECTORY
 dfid cpu-stream STREAM POLICY M06_RESULT
 dfid stream STREAM POLICY PROFILE [PROFILE ...]
+dfid forecast-score FILE
+dfid rank-score FILE
 """;
 
 try
@@ -66,6 +68,12 @@ try
             IReplay replay = new Replay(machine, args[3] == "serial");
             Console.WriteLine(Json(new { model = "uncalibrated-v1", mode = args[3], machine, workload,
                 timing = replay.Run(workload) }));
+            break;
+        case ["forecast-score", var input]:
+            Console.WriteLine(Json(ForecastAudit.Run(Read<ForecastInput>(input))));
+            break;
+        case ["rank-score", var input]:
+            Console.WriteLine(Json(RankAudit.Run(Read<RankingInput>(input))));
             break;
         default: throw new ArgumentException(usage);
     }

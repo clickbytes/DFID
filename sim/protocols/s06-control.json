@@ -1,0 +1,181 @@
+{
+  "schema": "dfid-rank-audit/1",
+  "synthetic": true,
+  "top_k": 1,
+  "shuffle_seed": 32111,
+  "planted_ids": ["A"],
+  "scenarios": [
+    {
+      "id": "base",
+      "reference": {
+        "id": "R",
+        "source_id": "fixture-R",
+        "method_id": "base",
+        "support": {
+          "mode": "OBS",
+          "frame": "toy",
+          "epoch_years": [-5],
+          "shape": "sphere-radius",
+          "scale_ly": 2,
+          "resolution_id": "toy-1",
+          "selection_id": "toy-2",
+          "completeness_id": "complete"
+        },
+        "basis": [{"definition_id":"toy-a","unit":"a"},{"definition_id":"toy-b","unit":"b"}],
+        "values": [0,0],
+        "covariance": [[1,0.25],[0.25,1]]
+      },
+      "candidates": [
+        {
+          "region": {
+            "id": "A",
+            "source_id": "fixture-A",
+            "method_id": "base",
+            "support": {
+              "mode": "OBS",
+              "frame": "toy",
+              "epoch_years": [-5],
+              "shape": "sphere-radius",
+              "scale_ly": 2,
+              "resolution_id": "toy-1",
+              "selection_id": "toy-2",
+              "completeness_id": "complete"
+            },
+            "basis": [{"definition_id":"toy-a","unit":"a"},{"definition_id":"toy-b","unit":"b"}],
+            "values": [1,0],
+            "covariance": [[1,0.25],[0.25,1]]
+          },
+          "cross_covariance": [[0.5,0.1],[0.15,0.5]]
+        },
+        {
+          "region": {
+            "id": "B",
+            "source_id": "fixture-B",
+            "method_id": "base",
+            "support": {
+              "mode": "OBS",
+              "frame": "toy",
+              "epoch_years": [-5],
+              "shape": "sphere-radius",
+              "scale_ly": 2,
+              "resolution_id": "toy-1",
+              "selection_id": "toy-2",
+              "completeness_id": "complete"
+            },
+            "basis": [{"definition_id":"toy-a","unit":"a"},{"definition_id":"toy-b","unit":"b"}],
+            "values": [2,1],
+            "covariance": [[1,0.25],[0.25,1]]
+          },
+          "cross_covariance": [[0.5,0.1],[0.15,0.5]]
+        },
+        {
+          "region": {
+            "id": "C",
+            "source_id": "fixture-C",
+            "method_id": "base",
+            "support": {
+              "mode": "OBS",
+              "frame": "toy",
+              "epoch_years": [-5],
+              "shape": "sphere-radius",
+              "scale_ly": 2,
+              "resolution_id": "toy-1",
+              "selection_id": "toy-2",
+              "completeness_id": "complete"
+            },
+            "basis": [{"definition_id":"toy-a","unit":"a"},{"definition_id":"toy-b","unit":"b"}],
+            "values": [0,4],
+            "covariance": [[1,0.25],[0.25,1]]
+          },
+          "cross_covariance": [[0.5,0.1],[0.15,0.5]]
+        }
+      ]
+    },
+    {
+      "id": "alternate",
+      "reference": {
+        "id": "R",
+        "source_id": "fixture-R",
+        "method_id": "alternate",
+        "support": {
+          "mode": "OBS",
+          "frame": "toy",
+          "epoch_years": [-5],
+          "shape": "sphere-radius",
+          "scale_ly": 2,
+          "resolution_id": "toy-1",
+          "selection_id": "toy-2",
+          "completeness_id": "complete"
+        },
+        "basis": [{"definition_id":"toy-a","unit":"a"},{"definition_id":"toy-b","unit":"b"}],
+        "values": [0,0],
+        "covariance": [[1,0.25],[0.25,1]]
+      },
+      "candidates": [
+        {
+          "region": {
+            "id": "A",
+            "source_id": "fixture-A",
+            "method_id": "alternate",
+            "support": {
+              "mode": "OBS",
+              "frame": "toy",
+              "epoch_years": [-5],
+              "shape": "sphere-radius",
+              "scale_ly": 2,
+              "resolution_id": "toy-1",
+              "selection_id": "toy-2",
+              "completeness_id": "complete"
+            },
+            "basis": [{"definition_id":"toy-a","unit":"a"},{"definition_id":"toy-b","unit":"b"}],
+            "values": [0.8,0],
+            "covariance": [[1,0.25],[0.25,1]]
+          },
+          "cross_covariance": [[0.5,0.1],[0.15,0.5]]
+        },
+        {
+          "region": {
+            "id": "B",
+            "source_id": "fixture-B",
+            "method_id": "alternate",
+            "support": {
+              "mode": "OBS",
+              "frame": "toy",
+              "epoch_years": [-5],
+              "shape": "sphere-radius",
+              "scale_ly": 2,
+              "resolution_id": "toy-1",
+              "selection_id": "toy-2",
+              "completeness_id": "complete"
+            },
+            "basis": [{"definition_id":"toy-a","unit":"a"},{"definition_id":"toy-b","unit":"b"}],
+            "values": [2,1],
+            "covariance": [[1,0.25],[0.25,1]]
+          },
+          "cross_covariance": [[0.5,0.1],[0.15,0.5]]
+        },
+        {
+          "region": {
+            "id": "C",
+            "source_id": "fixture-C",
+            "method_id": "alternate",
+            "support": {
+              "mode": "OBS",
+              "frame": "toy",
+              "epoch_years": [-5],
+              "shape": "sphere-radius",
+              "scale_ly": 2,
+              "resolution_id": "toy-1",
+              "selection_id": "toy-2",
+              "completeness_id": "complete"
+            },
+            "basis": [{"definition_id":"toy-a","unit":"a"},{"definition_id":"toy-b","unit":"b"}],
+            "values": [0,4],
+            "covariance": [[1,0.25],[0.25,1]]
+          },
+          "cross_covariance": [[0.5,0.1],[0.15,0.5]]
+        }
+      ]
+    }
+  ]
+}
