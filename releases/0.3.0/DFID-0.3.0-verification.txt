@@ -1,0 +1,45 @@
+DFID.Sim 0.3.0   |   Local verification record   |   12 December 2026
+Git main 62e613bd667bad68c9258e86fa0bd9432eb230f9
+Linux x86-64, SDK 10.0.405, .NET 10.0.16, Release
+
+We checked a clean copy without optional submodules and a checkout with all
+nine reference sources. To repeat the checks with the SDK installed, run
+
+    python3 tools/check_docs.py
+    python3 tools/check_references.py
+    ./sim/verify.sh
+    ./sim/volume.sh runs/volumes
+    ./sim/depth.sh runs/depth
+    ./sim/research.sh development runs/ci
+    (cd sim/runs/ci && sha256sum --quiet -c SHA256SUMS)
+
+All steps exited with code 0. For six series, scores.json and validation.json
+matched the archives in sim/evidence byte for byte. An independent calculation
+checked the B2 schedules. The B4, B7 and B8 CPU and memory analyses used the
+original samples. Once the data have been opened, replay is a regression test.
+
+After extracting the Linux archive, we verified SHA256SUMS, tested with
+PATH=/nonexistent and repeated all six series using the distribution build.
+Missing-data tests preserved the masks. With a 128-byte bank, all rows of
+the 256³ grid fell back to the CPU with unchanged reconstruction results.
+Validation rejected nine modified archive copies even after their checksums
+were recomputed. Cases included a missing row, altered score and wrong decision.
+
+Portability check on the same Linux host
+GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2,-FMA,-AVX
+Maximum absolute differences in numeric fields of validation.json
+    budget  6.94e-18
+    planes  0
+    global  1.90e-19
+    curve   1.39e-17
+
+Decisions were unchanged. Exact historical hashes apply to the reference
+environment. We did not test a second physical machine.
+
+We retained negative findings. B1 missed the interval coverage threshold.
+B4 did not demonstrate a CPU speedup. Software verification cannot establish
+the physical feasibility of the observatory.
+
+The original local checks included rendered Markdown, the diagram and the
+PDF report. They preceded the push, hosted GitHub Actions runs and any review
+of the published GitHub page. See docs/SPRINT-V03.md for sources and limits.

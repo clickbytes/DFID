@@ -4,7 +4,7 @@ The Git history holds source, experiment protocols, [reviewed evidence](../docs/
 
 | Simulator | Source revision | Files | Integrity |
 |---|---|---|---|
-| [0.3.0](https://github.com/clickbytes/DFID/releases/tag/sim-v0.3.0) | 62e613b | [Linux x64](https://github.com/clickbytes/DFID/releases/download/sim-v0.3.0/DFID-0.3.0-linux-x64.tar.gz), [Polish report](https://github.com/clickbytes/DFID/releases/download/sim-v0.3.0/DFID-0.3.0-raport.pdf), [six-scene example](0.3.0/results/REPORT.md), verification notes and source | [SHA256SUMS](0.3.0/SHA256SUMS) |
+| [0.3.0](https://github.com/clickbytes/DFID/releases/tag/sim-v0.3.0) | 62e613b | [Linux x64](https://github.com/clickbytes/DFID/releases/download/sim-v0.3.0/DFID-0.3.0-linux-x64.tar.gz), [Research report (PDF)](https://github.com/clickbytes/DFID/releases/download/sim-v0.3.0/DFID-0.3.0-report.pdf), [six-scene example](0.3.0/results/REPORT.md), [verification notes](0.3.0/DFID-0.3.0-verification.txt) and source | [SHA256SUMS](0.3.0/SHA256SUMS) |
 | [0.2.0](https://github.com/clickbytes/DFID/releases/tag/sim-v0.2.0) | 3b6d975 | Depth study, flow diagram and raw volume example | [SHA256SUMS](0.2.0/SHA256SUMS) |
 | [0.1.0](https://github.com/clickbytes/DFID/releases/tag/sim-v0.1.0) | 9892722 | Original pilot, intermediate source snapshots, implementation flow and replay | [SHA256SUMS](0.1.0/SHA256SUMS) |
 
@@ -23,4 +23,4 @@ See the [study guide](../docs/SPRINT-V03.md) for the corresponding machine setti
 
 ## Publish future versions
 
-Keep public deliverables in this repository. Commit the reviewed code, English documentation, reproducible inputs, evidence and release manifest. Stage generated archives in an ignored directory under sim/runs. Attach the binaries, PDFs and larger examples to the simulator release matching the exact source commit. Include a SHA256SUMS file with the same contents as the committed manifest. Verify the uploaded files against that manifest and update the index. Keep earlier releases intact.
+Keep public deliverables in this repository. Use English for release descriptions, filenames, reports, diagrams, verification records and packaged documentation. Commit the reviewed code, English documentation, reproducible inputs, evidence and release manifest. Stage generated archives in an ignored directory under sim/runs. Attach the binaries, PDFs and larger examples to the simulator release matching the exact source commit. Include a SHA256SUMS file with the same contents as the committed manifest. Verify the uploaded files against that manifest and update the index. Keep earlier releases intact.
