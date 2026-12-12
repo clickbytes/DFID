@@ -1,0 +1,14 @@
+{
+  "schema":"dfid-volume-coverage/1",
+  "side":32,
+  "scenes":["uniform","gaussian-cloud","filaments","overlapping-clouds","moving-cloud","multi-component"],
+  "first_seed":56000,
+  "count":40,
+  "distance_ly":1000,
+  "reception_year":0,
+  "sd":0.05,
+  "lower_acceptance":0.94,
+  "upper_acceptance":0.96,
+  "bootstrap_seed":192801,
+  "resamples":2000
+}
