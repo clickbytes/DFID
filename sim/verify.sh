@@ -37,3 +37,4 @@ python3 -B tests/plane_memory.py audit evidence/plane-memory-v1/capture.json
 python3 tests/comparison.py
 dotnet run --project tests/Curve -c Release
 python3 -B tests/budget_curve.py evidence/budget-curve-v1
+python3 tests/resolution.py
