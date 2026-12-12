@@ -81,6 +81,8 @@ with tempfile.TemporaryDirectory() as work:
                       ('trials', tmp / 'first/trials.json')]:
         assert hashlib.sha256(path.read_bytes()).hexdigest() == manifest[key + '_sha256']
     trials = read(tmp / 'first/trials.json')
+    z = [(t['probe'] - int(t['truth']=='near')) / t['sd'] for t in trials if t['method']=='probe']
+    assert len(set(z)) == 2400 and abs(statistics.mean(z)) < .1 and .85 < statistics.variance(z) < 1.15
     assert trials == read(tmp / 'second/trials.json')
     assert len(trials) == 7200 and {t['seed'] for t in trials} == set(range(100))
     groups = {(x['sd'], x['method']): x for x in summary['cells']}

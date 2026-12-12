@@ -68,7 +68,7 @@ internal static class InstrumentArchive
         }
         Write("report", new
         {
-            schema = "dfid-s04-report/1", scope = "synthetic development controls",
+            schema = "dfid-s04-report/2", scope = "synthetic development controls",
             runtime = Environment.Version.ToString(), trace_scope = "static CPU projection only",
             run.QualityPassed, run.EquivalentImages, run.ProbeCorrect, run.Cases, mapping
         });

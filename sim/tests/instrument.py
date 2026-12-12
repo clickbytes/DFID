@@ -49,6 +49,7 @@ def response_checks(path):
     assert report['cases']['missing']['missing'] > 0
     assert all(v['passed'] for v in report['cases'].values())
     pairs = {}
+    masked = [set() for _ in range(settings["side"]**2)]
     residuals = {mode: [] for mode in ('poisson', 'read', 'combined')}
     for index, row in enumerate(report['mapping']):
         name = f'{index:03d}.json'
@@ -60,6 +61,10 @@ def response_checks(path):
         total = sum(truth['columns'])
         assert probe['near_column_sum'] == (total if truth['depth'] == 'near' else 0)
         pairs.setdefault(truth['seed'], {})[truth['depth']] = obs
+        if truth['depth'] == 'near':
+            for i, count in enumerate(obs['missing']['calibrated_electrons']):
+                if count is None:
+                    masked[i].add(truth['columns'][i])
         for mode, image in obs.items():
             assert set(image) == {'side', 'calibrated_electrons'}
             side = 16 if mode in ('sampling', 'combined') else 32
@@ -85,6 +90,9 @@ def response_checks(path):
         assert math.isclose(obs['psf']['calibrated_electrons'][0], 2*(0.8*a[0] + 0.1*(a[1]+a[32])))
         assert obs['sampling']['calibrated_electrons'][0] == 2*(a[0]+a[1]+a[32]+a[33])
         assert all(v >= 0 and v == int(v) for v in obs['poisson']['calibrated_electrons'])
+    # Offset-seeded mask v1 never hid non-neighbouring intensities at the same pixel.
+    diverse = sum(any(2 <= abs(a-b) <= 7 for a in levels for b in levels) for levels in masked)
+    assert diverse > 200, diverse
     assert set(pairs) == set(range(42, 58))
     assert all(p['near'] == p['far'] for p in pairs.values())
     for mode, zs in residuals.items():

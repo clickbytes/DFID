@@ -12,7 +12,7 @@ python3 tests/instrument.py
 
 This command checks how six synthetic instrument effects change the projection of two depth hypotheses. It produces a development workload for [acquisition replay](IMPLEMENTATION-FLOW.md). No held-out or archive data enter the command. S03 qualification and archival transfer remain separate research decisions.
 
-## Protocol v1
+## Protocol v2
 
 The [default settings](../sim/protocols/s04.json) select 16 pairs of static sheets, starting at texture seed 42. Each pair generates two 32³ projections with identical surface brightness at opposite depths. The first-plane probe uses a separate exact sum. Its positive control asks whether that extra information can distinguish the sheets in this limited model. The same noise streams are applied to both projections. This verifies equality of response for equal inputs. It does not simulate two independent exposures of the sky.
 
@@ -24,9 +24,9 @@ Each frame includes an ideal reference, one ablation per effect and a combined e
 4. Multiply by a known gain in detector counts per electron. Gain varies linearly across pair indices from 1 to `end_gain`. Calibration divides by that gain. The nominal residual instead assumes unit gain to expose sensitivity to drift.
 5. Omit individual detector samples independently with probability `missing_fraction`. Null means missing in both raw and calibrated arrays. A recorded zero is valid.
 
-Poisson, read and mask streams use .NET seeded generators with texture seed offsets 1000, 2000 and 3000. The output permutation uses 9000 plus the first seed. This separation is a reproducibility aid. Only provide the selected observation to a blinded consumer, since truth and metadata remain available in the enclosing development directory.
+Poisson, read and mask streams use distinct SHA-256 keys for each purpose and texture seed. The low 31 bits of the first little-endian word seed the corresponding .NET generator. The output permutation uses 9000 plus the first seed. This separation is a reproducibility aid. For a blinded study, export only the combined array under a neutral identifier. The development file also contains the ideal response and must stay outside the inference process.
 
-The schema is `dfid-s04/1`. Accept side 4–64, bin 1–4 dividing side, pairs 2–32 and consecutive seeds within 0–99. The wing and missing fractions lie in [0,1]. Charge scale lies in [0.25,4], read deviation in [0.01,100] and final gain in [0.5,2]. The maximum expected charge is 576 electrons per bin. Frame interval must be a positive integer in virtual nanoseconds with a total duration fitting a signed 64-bit integer.
+The schema is `dfid-s04/2`. Accept side 4–64, bin 1–4 dividing side, pairs 2–32 and consecutive seeds within 0–99. The wing and missing fractions lie in [0,1]. Charge scale lies in [0.25,4], read deviation in [0.01,100] and final gain in [0.5,2]. The maximum expected charge is 576 electrons per bin. Frame interval must be a positive integer in virtual nanoseconds with a total duration fitting a signed 64-bit integer.
 
 ## Frozen development checks
 
@@ -50,12 +50,14 @@ The standardized residual is corrected charge minus expected charge divided by p
 
 ## Development record, 2026-12-12
 
-The commands above on SDK 10.0.405 and runtime 10.0.16 reproduced the pilot's six timing fixtures and met the development thresholds. The combined response had 3680 valid and 416 missing samples after pair deduplication. Its standardized residual mean was 0.018886 and variance 0.988832. An all-missing setting and an undersized noisy exposure each failed the gate as expected.
+The original additive seed offsets correlated masks with brightness. Across the 16 unique sheets, zero pixel locations lost two brightness levels separated by 2–7 integer units. Version 1 passed the aggregate tests but failed this regression. Its [report](../sim/evidence/2026-12-12/instrument-v1-rejected.json) is rejected. Version 2 has 378 such locations, above the regression threshold of 200 on this fixture. This test detects the observed pathology and does not prove statistical independence.
+
+The commands above on SDK 10.0.405 and runtime 10.0.16 reproduced the pilot's six timing fixtures and met the development thresholds. The combined response had 3698 valid and 398 missing samples after pair deduplication. Its standardized residual mean was −0.009929 and variance 1.016488. An all-missing setting and an undersized noisy exposure each failed the gate as expected.
 
 | Artifact | SHA-256 |
 |---|---|
-| Protocol file | `9d1ae5a2c382d68e2727e8c3e5bf43ab99ee62c8b6778bc8c64b7a66855af340` |
+| Protocol file | `658992d3acd3911170e722b74889c2a4c4d56f81bf2682efeb2d2818c73030bf` |
 | Stream | `4b1fdce4fa324c56f3312e33741e96fa0423fd5bd81171340930c2cac31f21e7` |
-| Report | `4e8aa65c531731a5d441d60ffd5f4c81470eeeb6789260684d7c30938f201cbc` |
+| Report | `9be3f7514a7a8083878ef5d2e5ab88275adfdb4a5a64bc092dbecaf4b7aaf7c8` |
 
 These controls use exact gain knowledge, paired synthetic noise and a simple two-depth model. The next integration decision is whether the timing model qualifies for M09 replay. A passing response check alone cannot justify a hardware ranking.

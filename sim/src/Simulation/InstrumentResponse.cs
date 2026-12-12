@@ -1,3 +1,6 @@
+using System.Buffers.Binary;
+using System.Security.Cryptography;
+using System.Text;
 using DFID.Sim.Application;
 using DFID.Sim.Core;
 
@@ -5,6 +8,13 @@ namespace DFID.Sim.Simulation;
 
 public sealed class InstrumentResponse : IInstrumentResponse
 {
+    private static Random Stream(string channel, int seed)
+    {
+        string key = FormattableString.Invariant($"dfid-s04/2/{channel}/{seed}");
+        byte[] digest = SHA256.HashData(Encoding.UTF8.GetBytes(key));
+        return new Random(BinaryPrimitives.ReadInt32LittleEndian(digest) & int.MaxValue);
+    }
+
     public DetectorImage Capture(Observation input, InstrumentSettings settings, int pair, Response effect)
     {
         bool Active(Response single) => effect == Response.Combined || effect == single;
@@ -12,9 +22,9 @@ public sealed class InstrumentResponse : IInstrumentResponse
         double wing = Active(Response.Psf) ? settings.PsfWingFraction : 0;
         var expected = Integrate(input, bin, wing, settings.ElectronsPerUnit);
         int seed = settings.FirstSeed + pair;
-        var photons = new Random(1000 + seed);
-        var electronics = new Random(2000 + seed);
-        var mask = new Random(3000 + seed);
+        var photons = Stream("poisson", seed);
+        var electronics = Stream("electronics", seed);
+        var mask = Stream("mask", seed);
         double gain = Active(Response.Drift)
             ? 1 + (settings.EndGain - 1) * pair / (settings.Pairs - 1) : 1;
         var raw = new double?[expected.Length];

@@ -7,7 +7,7 @@ public sealed record InstrumentSettings(string Schema, int Side, int FirstSeed, 
 {
     public void Validate()
     {
-        if (Schema != "dfid-s04/1" || Side is < 4 or > 64 || Pairs is < 2 or > 32 ||
+        if (Schema != "dfid-s04/2" || Side is < 4 or > 64 || Pairs is < 2 or > 32 ||
             FirstSeed < 0 || FirstSeed > 100 - Pairs || FrameIntervalNs <= 0 ||
             FrameIntervalNs > long.MaxValue / (Pairs * 2) ||
             !(PsfWingFraction is >= 0 and <= 1 && Bin is >= 1 and <= 4 && Side % Bin == 0 &&
