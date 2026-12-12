@@ -38,3 +38,4 @@ python3 tests/comparison.py
 dotnet run --project tests/Curve -c Release
 python3 -B tests/budget_curve.py evidence/budget-curve-v1
 python3 tests/resolution.py
+python3 tests/noise.py

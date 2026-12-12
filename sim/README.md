@@ -4,7 +4,7 @@ Read [AGENTS.md](AGENTS.md) to continue development and the [research programme]
 
 ## Quick start for 0.4.0-preview.1
 
-The [resolution pilot](../docs/SPRINT-V04.md) runs C1 and C2 together. The stable 0.3.0 binary predates this command.
+The [C3 noise pilot](../docs/NOISE-RESULTS.md) runs with a fixed field budget. The [resolution pilot](../docs/SPRINT-V04.md) runs C1 and C2 together. The stable 0.3.0 binary predates this command.
 
 Use Linux with .NET 10 SDK. Run from the checkout root. The optional Git checkouts are unnecessary. Output directories must be new.
 

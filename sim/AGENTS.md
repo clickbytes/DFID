@@ -3,6 +3,7 @@
 Work from the sim directory of the DFID checkout. The user authorized this CLI research sandbox inside DFID. The parent science and evidence limits remain in force. Read README.md, ../docs/RESEARCH-PROGRAMME.md and ../docs/SIMULATOR-PLAN.md first. Scientific semantics live in ../docs/TEMPORAL-RECONSTRUCTION.md and ../docs/FINGERPRINTS.md. See ../docs/DEPENDENCIES.md and ../docs/GRAPH-PLAN.md before integration. Keep documentation and code in English. Keep the engine console-only. Do not change sibling repositories, duplicate upstream solvers or promote software checks to research gates.
 
 ## Resume here
+The [C3 results](../docs/NOISE-RESULTS.md) test the C1 designs under independent noise at a fixed field budget. Replay with `python3 tests/noise.py` from sim. Seeds 82000–82031 are open for regression.
 
 Start with the [0.4 preview report](../docs/SPRINT-V04.md) and [C1/C2 protocol](../docs/RESOLUTION-PROTOCOL.md). Run `./verify.sh` and `python3 tests/resolution.py --full` from sim. Seeds 81000–81007 are open for regression only. Preserve the fixed-detector control and the fine reference field. Freeze a separate protocol before C3.
 
