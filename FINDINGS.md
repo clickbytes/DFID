@@ -77,6 +77,7 @@ These entries backfill the earlier studies. The [concept revision](docs/REVISION
 | F043 | Composite null | With aligned symmetric templates, 102400 science and 30000 blank events per aperture suffice to certify ≥80% power at two specified alternatives and ≤5% false declarations across the model null. Lower tested budgets remain unresolved. | [Intrinsic recovery](docs/INTRINSIC-RECOVERY.md#a-sufficient-count-budget) |
 | F044 | Count forecast | At 102400 science events per path the first certified contrast difference on a 0.01 grid fell from 0.42 to 0.19 when blanks increased from 3000 to 30000. This bound assumes stable calibration. | [Contrast curve](docs/INTRINSIC-RECOVERY.md#contrast-against-science-and-blank-counts) |
 | F045 | Elapsed-time model | At illustrative science rates of 100 events/s, four sequential exposures in one hour certified a difference of 0.18 at 25–40% blank time on a five-point grid, versus 0.19 for equal time. | [Time split](docs/SCIENCE-BLANK-TIME.md#results) |
+| F046 | Rate stress test | A 0.5% loss in all rates caps fixed-quota power at 58.06% in the one-hour example. Selecting once by totals retains ≥80.36% power at contrast difference 0.18 for unchanged spectral shapes. | [Rate protection](docs/SCIENCE-BLANK-TIME.md#protecting-the-comparison-against-rate-errors) |
 
 ## Recording and reuse
 

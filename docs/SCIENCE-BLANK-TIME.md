@@ -63,3 +63,53 @@ for seconds in (1800,3600,7200):
         print(seconds,factor,grid[50],best,[j for j,x in grid.items() if x and x==best],
               [j for j,x in grid.items() if x is None])
 ```
+
+## Protecting the comparison against rate errors
+
+**F046 · Failure and recovery.** Keep the nominal 30% split for one hour. Vary all four true rates by the same factor while preserving their spectra. Under independent Poisson arrivals the probability of satisfying all quotas is the product of the four survival probabilities. The mandatory unknown outcome below quota makes this an **upper bound** on power for the original rule, even for an arbitrarily clear spectral signal.
+
+| Delivered fraction of forecast | Chance of reaching all original quotas |
+|---:|---:|
+| 100% | 98.03% |
+| 99.9% | 95.92% |
+| 99.75% | 88.59% |
+| 99.5% | 58.06% |
+| 99% | 1.98% |
+| 98% | Below 0.000001% |
+
+An independent reviewer identified the 99.5% failure. The original quotas are close to the expected counts, especially in the two science exposures. A small reduction in rate can consume most of that gap. This is a failure of a fixed acceptance rule. The photons still contain spectral information.
+
+### Choose one level using totals alone
+
+Before acquisition freeze the rows below. After acquisition, use the **highest** row whose four quotas fit the observed totals, with the largest quotas at the top. Return unknown if none fits. Select exactly once, before looking at spectral marks. Use the same mark-independent sampling as above. Never retry a lower row after seeing a spectral result.
+
+| Design rate fraction | Science quota per path | Target blank | Reference blank | First supported difference |
+|---:|---:|---:|---:|---:|
+| 100% | 124389 | 21103 | 26429 | 0.18 |
+| 99% | 123141 | 20891 | 26162 | 0.18 |
+| 95% | 118147 | 20039 | 25097 | 0.19 |
+| 90% | 111906 | 18975 | 23766 | 0.19 |
+| 80% | 99425 | 16847 | 21103 | 0.21 |
+| 75% | 93186 | 15784 | 19773 | 0.22 |
+| 50% | 62006 | 10474 | 13127 | 0.28 |
+
+Conditioning on the totals fixes the selected row while preserving the spectral law. Thus the 5% size bound holds in each stratum and after averaging over totals. For any row, if every true rate reaches at least its design fraction, that row or a higher one is available with probability ≥0.98. Every higher row also clears the listed contrast difference on the tested grid. Conditional power is then ≥0.82. Consequently the 99.5% case recovers a lower bound of 80.36% at difference 0.18 through the 99% row. This is a different precommitted rule from F045. The result requires stable normalized spectra. For instance, dimming the source alone can change the source share and invalidate the power calculation.
+
+Replay after defining `quota` above with the modified F043 definitions. Base a613821, same environment and command, about 0.4 s. The last three extreme losses are stress cases. Floating-point products can underflow there. No zero probability is inferred.
+
+```python
+from math import prod
+means=(125300,125300,21480,26850)
+def quotas(level):
+    return tuple(quota(level*v) for v in means)
+def complete(level,actual):
+    return prod(poisson.sf(q-1,actual*v) for q,v in zip(quotas(level),means))
+for level in (1,.99,.95,.9,.8,.75,.5):
+    n,_,t,r=quotas(level)
+    upper=box(n,r,.5,.25,g)[1]
+    hits=[d for d in range(76) if box(n,t,.6,(25+d)/100,g)[0]>upper]
+    assert hits==list(range(hits[0],76))
+    print(level,n,t,r,hits[0]/100,complete(level,level))
+for actual in (1,.999,.9975,.995,.99,.98,.95,.9,.75,.5):
+    print(actual,complete(1,actual))
+```
