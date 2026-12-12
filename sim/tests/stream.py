@@ -41,3 +41,25 @@ with tempfile.TemporaryDirectory() as work:
     invoke(dict(stream,frame_interval_ns=2**63-1),design,2)
     invoke(stream,dict(design,policies={'bad':dict(base,capacity=0)}),2)
 print('PASS bounded acquisition, stalls, simultaneous arrivals, conservation and abstention')
+
+with tempfile.TemporaryDirectory() as work:
+    frozen = root/'evidence/2026-12-12/calibration.json'
+    kernel = json.loads(frozen.read_text())
+    def replay(stream, calibration, code=0):
+        proc = subprocess.run([root/'dfid','cpu-stream', save('stream',stream),
+                               root/'protocols/m09-v1.json',save('m06',calibration)],
+                              text=True, capture_output=True)
+        assert proc.returncode == code, proc.stderr
+        if not code:
+            return json.loads(proc.stdout)
+    assert replay(stream,kernel)['status']=='WITHHELD'
+    stream['frames'] = [dict(tiles=32,read_bytes=4096,operations=1024,write_bytes=128)] * 32
+    measured = replay(stream,kernel)
+    assert measured['status']=='CPU_KERNEL_ONLY'
+    assert measured['scenarios']['median']['service_ns']==21116
+    assert replay(dict(stream,quality_passed=False),kernel)['status']=='WITHHELD'
+    replay(stream,dict(kernel,qualified=False),2)
+    kernel['holdout'][0]['run']['projection']['ns']=[1]*41
+    replay(stream,kernel,2)
+    assert replay(stream,dict(kernel,qualified=False))['status']=='WITHHELD'
+print('PASS CPU screen recomputation, failed controls and scope checks')

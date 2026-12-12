@@ -7,15 +7,21 @@ internal static class StreamCommand
 {
     private record Experiment(string Schema, Dictionary<string, CapturePolicy> Policies);
 
-    public static void Run(string source, string protocol, string[] devices)
+    public static void Run(string source, string protocol, string[] devices, string? evidence = null)
     {
         var stream = Read<FrameStream>(source);
         stream.Validate();
         var design = Read<Experiment>(protocol);
         if (design.Schema != "dfid-acquisition/1" || design.Policies is not { Count: >= 1 and <= 16 } ||
             design.Policies.Any(x => string.IsNullOrWhiteSpace(x.Key) || x.Value is null) ||
-            devices.Length is < 1 or > 16)
+            (evidence is null && devices.Length is < 1 or > 16))
             throw new ArgumentException("Expected 1..16 named policies and 1..16 devices.");
+        foreach (var policy in design.Policies.Values) policy.Validate(stream.Frames.Length);
+        if (evidence != null)
+        {
+            Console.WriteLine(Json(MeasuredStream.Assess(evidence, stream, design.Policies)));
+            return;
+        }
         var trace = MachineTrace.From(stream.Frames[0]);
         var sweep = devices.Select(path =>
         {

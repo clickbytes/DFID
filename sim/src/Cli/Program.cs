@@ -19,6 +19,7 @@ dfid calibrate PROTOCOL
 dfid machine trace SIDE SEED
 dfid machine replay TRACE PROFILE
 dfid instrument SETTINGS NEW_DIRECTORY
+dfid cpu-stream STREAM POLICY M06_RESULT
 dfid stream STREAM POLICY PROFILE [PROFILE ...]
 """;
 
@@ -29,6 +30,7 @@ try
     {
         case ["machine", ..]: MachineCommands.Run(args); break;
         case ["--help"]: Console.WriteLine(usage); break;
+        case ["cpu-stream", var inputStream, var plan, var result]: StreamCommand.Run(inputStream, plan, [], result); break;
         case ["stream", var stream, var policy, .. var devices]: StreamCommand.Run(stream, policy, devices); break;
         case ["calibrate", var protocol]: CalibrationCommand.Run(protocol); break;
         case ["instrument", var settings, var target]: InstrumentCommands.Run(settings, target); break;
