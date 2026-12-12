@@ -119,6 +119,8 @@ The [forecast guide](docs/SPECTRAL-FORECASTS.md) explains which results apply to
 
 ## Adaptive observation
 
+The [study summary](docs/ADAPTIVE-SUMMARY.md) connects F063–F078 to the protocols, counts, evidence and next experiment.
+
 | ID | Evidence | Finding and scope | Source |
 |---|---|---|---|
 | F064 | Synthetic fixed schedules | Under measured blank subtraction, spending longer on the higher background changed worse-order success from 46.85% to 50.54% at unequal fractions and from 89.97% to 85.67% at equal fractions. | [One-hour test](docs/ADAPTIVE-RESULTS.md#f064--paying-for-the-background) |

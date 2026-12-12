@@ -16,6 +16,8 @@ Follow the [implementation and research flow](IMPLEMENTATION-FLOW.md) for delive
 
 ## v0.5 · Virtual instrument development
 
+The [adaptive observation report](ADAPTIVE-SUMMARY.md) covers the separate scheduling experiments and their limits. Its evidence map separates training, comparator selection and assessment.
+
 **Current question.** How small a change in the mixture of two sources can survive background light, wavelength error and finite exposure? The [first count experiment](SPECTRAL-COUNT-PROTOCOL.md) has an analytical reference and a [Python development fixture](COUNT-DEVELOPMENT.md). All four development counts agreed with predictions. Detection fell short of 80%, and shifting the target alone raised false alarms above 5%. The simulator replication and independent evaluation remain pending.
 
 | Decision | Evidence | Next action |

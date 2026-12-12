@@ -12,6 +12,8 @@ DFID is a conceptual computational observatory that combines calibrated astronom
 
 The [console simulator](sim/README.md) runs synthetic experiments up to 256³. The [0.4 preview results](docs/V04-RESULTS.md) cover resolution, observation cost, uncertainty and transfer across synthetic scenes. The [0.3.0 research report](docs/SPRINT-V03.md) covers observation costs, calibration, spatial uncertainty and measured CPU memory use. The original [feasibility report](sim/evidence/2026-12-12/REPORT.md) and [depth study](docs/SPRINT-V02.md) remain available. No hardware ranking or astronomical transfer is established.
 
+**[Adaptive observation results](docs/ADAPTIVE-SUMMARY.md).** In the one-hour synthetic study, repeating a background measurement helped more than changing the final exposure in response to new data. The tested reinforcement learning policy trailed a one-step planner in 17 of 18 settings. [Inspect two sessions in the console](tools/AdaptivePilot/README.md#watch-one-session) or [replay the studies](tools/AdaptivePilot/README.md).
+
 [Simulator releases](releases/README.md) · [Stable Linux x64 (0.3.0)](https://github.com/clickbytes/DFID/releases/download/sim-v0.3.0/DFID-0.3.0-linux-x64.tar.gz) · [Research report (PDF)](https://github.com/clickbytes/DFID/releases/download/sim-v0.3.0/DFID-0.3.0-report.pdf) · [Example results](releases/0.3.0/results/REPORT.md)
 
 ![DFID system: old light, calibrated observation, multidimensional reconstruction, evolution and environmental comparison](assets/07-dfid-hero.svg)

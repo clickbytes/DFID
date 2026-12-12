@@ -26,6 +26,8 @@ With 10,000 synthetic comparisons per case, shifting only the target spectrum pr
 
 ## What did the scheduler learn?
 
+[Read the results and evidence map](docs/ADAPTIVE-SUMMARY.md) · [Run the console examples](tools/AdaptivePilot/README.md#watch-one-session)
+
 Imagine having two exposures left and a faint region nearly hidden by background light. Should we use both exposures on the region, or spend one measuring the background alone? A background-only exposure is called a **blank**. When the sources supplied 75% and 25% of the light in the two regions, replacing one 624-second observation with a blank improved the lower of the two success rates by [11.56–12.04 percentage points](docs/FEEDBACK-PILOT.md#f072--isolating-the-value-of-the-extra-blank).
 
 Letting the software change the last exposure after seeing the previous one gave a much smaller gain, about 0.3 points in those cases. The tested Monte Carlo reinforcement learning policy trailed the one-step planner in [17 of 18 settings](docs/ADAPTIVE-RESULTS.md#f069--should-we-use-monte-carlo-control). Even a choice made with hindsight among [all 19 schedules](docs/FEEDBACK-PILOT.md#f073--a-limit-for-all-19-schedules) could not reach 80% in the difficult cases at one hour with the same estimator. [Watch a choice help and another hurt](docs/FEEDBACK-PILOT.md#watch-the-last-choice-change).
