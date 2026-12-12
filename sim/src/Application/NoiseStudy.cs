@@ -9,9 +9,9 @@ public static class NoiseStudy
     public static IEnumerable<int> Seeds => Enumerable.Range(82000, 32);
     public static IReadOnlyList<double> NoiseLevels { get; } = Array.AsReadOnly(new[] {0, 0.005, 0.02, 0.05});
 
-    public static (double Exposure, double ReadingSd) Allocation(int side, int slabs, double referenceSd)
+    public static (double Exposure, double ReadingSd) Allocation(int side, int slabs, double referenceSd, double fieldBudget = FieldBudget)
     {
-        double ray = FieldBudget / (side * side);
+        double ray = fieldBudget / (side * side);
         var allocation = new ObservationBudget(referenceSd == 0 ? 1 : referenceSd, Setup, ReadFraction)
             .Allocate(slabs, ray);
         return (allocation.ExposurePerReading, referenceSd == 0 ? 0 : allocation.NoiseSd);

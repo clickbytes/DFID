@@ -4,10 +4,14 @@ namespace DFID.Sim.Simulation;
 
 public static class NoiseCases
 {
-    public static IEnumerable<NoiseScore> Generate()
+    public static IEnumerable<NoiseScore> Generate() =>
+        Generate(NoiseStudy.Seeds, NoiseStudy.NoiseLevels, NoiseStudy.FieldBudget);
+
+    public static IEnumerable<NoiseScore> Generate(IEnumerable<int> seeds,
+        IReadOnlyList<double> noiseLevels, double fieldBudget)
     {
         foreach (string scene in VolumeStudy.Scenes)
-        foreach (int seed in NoiseStudy.Seeds)
+        foreach (int seed in seeds)
         {
             var truth = VolumeGenerator.Generate(scene, ResolutionStudy.TruthSide, seed, 1000, 0);
             foreach (int side in ResolutionStudy.Sides)
@@ -17,9 +21,9 @@ public static class NoiseCases
                 {
                     var exact = VolumeGenerator.Observe(coarse, side, slabs, seed, 0, 0)
                         .Select(value => value!.Value).ToArray();
-                    foreach (double referenceSd in NoiseStudy.NoiseLevels)
+                    foreach (double referenceSd in noiseLevels)
                     {
-                        var (exposure, sd) = NoiseStudy.Allocation(side, slabs, referenceSd);
+                        var (exposure, sd) = NoiseStudy.Allocation(side, slabs, referenceSd, fieldBudget);
                         var readings = VolumeGenerator.ReadMeans(exact, side, slabs, seed, sd, 0);
                         var estimate = VolumeInference.Infer(side, slabs, readings, sd);
                         double rmse = ResolutionStudy.Score(truth, estimate.Mean, side, side, slabs);
