@@ -63,6 +63,8 @@ For example, at h = 0.025 even the best possible two-bin decision cannot meet bo
 
 This boundary concerns **independent bounded shifts**, known source shares of one half and unknown absolute contrasts. It is not a universal camera tolerance. A known reference contrast, common shift, more channels or independent calibration changes the experiment. The [four-bin study](FOUR-BIN-SCORE.md) uses a different uncertainty model. Its count costs should not be compared directly to this table.
 
+A [matched design comparison](REGISTRATION-CHOICE.md) prices two ways to add the missing information.
+
 ## Replay
 
 From the repository root at base f90874e run the block with `python3 -` (Python 3.13.5, SciPy 1.15.3). The root and count calculations each took about 0.2 s. The second loop prints both necessary bounds before rounding.
