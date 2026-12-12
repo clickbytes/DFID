@@ -33,6 +33,39 @@ for p in owned_files("*.md"):
         if href.startswith(("http://","https://","mailto:","#")): continue
         target=href.split("#",1)[0]
         if target: check((p.parent/target).exists(),f"{p.relative_to(root)}: broken {href}")
+def check_findings():
+    register = (root / "FINDINGS.md").read_text(encoding="utf-8")
+    identifiers = set()
+    for number, line in enumerate(register.splitlines(), 1):
+        if not line.startswith("|") or line.startswith(("| ID |", "|---")):
+            continue
+        location = f"FINDINGS.md line {number}"
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        if len(cells) != 4 or not all(cells):
+            errors.append(f"{location}: expected ID, evidence, finding and source")
+            continue
+        identifier, _, _, source = cells
+        check(bool(re.fullmatch(r"F[0-9]{3,}", identifier)), f"{location}: invalid ID")
+        check(identifier not in identifiers, f"{location}: duplicate {identifier}")
+        identifiers.add(identifier)
+        links = re.findall(r"\]\(([^)]+)\)", source)
+        local = [link for link in links if "://" not in link and not link.startswith("#")
+                 and (root / link.split("#", 1)[0]).resolve().is_relative_to(root)
+                 and (root / link.split("#", 1)[0]).is_file()]
+        check(bool(local),
+              f"{location}: link to a local report or archived run")
+        for link in local:
+            path, _, anchor = link.partition("#")
+            report = root / path
+            if anchor and path.endswith(".md") and report.is_file():
+                headings = re.findall(r"^#+ (.+)$", report.read_text(encoding="utf-8"), re.M)
+                slugs = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+                check(anchor in slugs, f"{location}: missing section {link}")
+    check(bool(identifiers), "FINDINGS.md: empty register")
+
+
+check_findings()
+
 readme=(root/"README.md").read_text(encoding="utf-8")
 check(len(re.findall(r"^## (?:0[1-9]|1[0-4]) — ",readme,re.M))==14,"README headings")
 figs=re.findall(r"!\[[^\]]+\]\((assets/[^)]+\.svg)\)",readme)
@@ -88,4 +121,4 @@ check(set(load("examples/voxel.json")["domains"])==set("GCQPMITKF"),"8D+F")
 check(math.isclose(1.22*550e-9/2*180/math.pi*3600,.0692,rel_tol=.01),"Rayleigh angle")
 if errors:
     print("\n".join(errors));sys.exit(1)
-print("DFID concept checks passed: XML/JSON, relative file links, 14 sections, 13 primary/16 total SVGs, DAG, implementation and research flows, geometry, decay, 8D+F and fingerprint boundary.")
+print("DFID concept checks passed: XML/JSON, findings, relative file links, 14 sections, 13 primary/16 total SVGs, DAG, implementation and research flows, geometry, decay, 8D+F and fingerprint boundary.")
