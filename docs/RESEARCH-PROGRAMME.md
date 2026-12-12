@@ -8,6 +8,21 @@ Follow the [implementation and research flow](IMPLEMENTATION-FLOW.md) for delive
 
 **Starting point.** The [DFID.Sim console module](../sim/README.md) contains a geometry check, a two-case static synthetic instrument, blind inference, scoring and a discrete-event cost model. It includes an [agent brief](../sim/AGENTS.md), reproducible pilot and tests. The concept repository retains the [software design](SIMULATOR-PLAN.md) and [ownership map](DEPENDENCIES.md). The [reviewed run](../sim/evidence/2026-12-12/REPORT.md) covers a synthetic study, a CPU screen and an explicit abstention on hardware ranking. No P03–P11 gate is closed by the pilot.
 
+## v0.4 · Information recovery
+
+The [frozen protocol](RESOLUTION-PROTOCOL.md) and [preview results](SPRINT-V04.md) cover C1 and C2. Later studies each need a separate protocol, new evaluation cases and a decision rule before execution.
+
+| Study | Question | Status |
+|---|---|---|
+| C1 | Does a larger output grid help when detector readings stay fixed? | Pilot complete |
+| C2 | How many binary profiles yield identical layer means? | Pilot complete |
+| C3 | Do gains survive measurement noise under fixed exposure? | Proposed |
+| C4 | What changes when partial observations share errors? | Proposed |
+| C5 | Are uncertainty intervals calibrated by scene and density? | Proposed |
+| C6 | How does uncertainty grow when predicting a reference epoch? | Proposed |
+| C7 | Which measurements offer the largest gain per unit cost? | Proposed |
+| C8 | Do results transfer to unseen scene families? | Proposed |
+
 ## Evidence and experiment design
 
 Maintain two separate records per run. One records what can be learned about the scene. The other records the resources required for that workload. A correct timing estimate cannot establish scientific validity. Faster execution of a biased reconstruction confers no scientific advantage.

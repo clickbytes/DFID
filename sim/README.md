@@ -2,13 +2,17 @@
 
 Read [AGENTS.md](AGENTS.md) to continue development and the [research programme](../docs/RESEARCH-PROGRAMME.md) for experimental decisions. This module is part of the [DFID checkout](../README.md). It shares the parent examples and research documents.
 
-## Quick start for 0.3.0
+## Quick start for 0.4.0-preview.1
+
+The [resolution pilot](../docs/SPRINT-V04.md) runs C1 and C2 together. The stable 0.3.0 binary predates this command.
 
 Use Linux with .NET 10 SDK. Run from the checkout root. The optional Git checkouts are unnecessary. Output directories must be new.
 
 ```sh
 (cd sim && dotnet build -c Release)
 ./sim/dfid --version
+./sim/dfid experiment resolution --output sim/runs/resolution
+cat sim/runs/resolution/validation.json
 ./sim/dfid experiment compare --universe gaussian-cloud --grid 256 --distance 1000ly \
   --budget 1 --setup 0.05 --read-fraction 0.25 --bank-bytes 65536 --seed 42 --output sim/runs/example
 cat sim/runs/example/REPORT.md
