@@ -10,6 +10,8 @@ DFID is a conceptual computational observatory that combines calibrated astronom
 
 The [console simulator](sim/README.md) runs synthetic experiments up to 256³. The [0.3.0 research report](docs/SPRINT-V03.md) covers observation costs, calibration, spatial uncertainty and measured CPU memory use. The original [feasibility report](sim/evidence/2026-12-12/REPORT.md) and [depth study](docs/SPRINT-V02.md) remain available. No hardware ranking or astronomical transfer is established.
 
+[Simulator releases](releases/README.md) · [Linux x64 download](https://github.com/clickbytes/DFID/releases/download/sim-v0.3.0/DFID-0.3.0-linux-x64.tar.gz) · [Polish research report](https://github.com/clickbytes/DFID/releases/download/sim-v0.3.0/DFID-0.3.0-raport.pdf) · [Example results](releases/0.3.0/results/REPORT.md)
+
 ![DFID system: old light, calibrated observation, multidimensional reconstruction, evolution and environmental comparison](assets/07-dfid-hero.svg)
 
 [Science](#02--old-light-changing-matter) · [Reconstruction](#07--reconstruction-interpolation-retrodiction-and-forecast) · [Fingerprints](#10--galactic-spatiotemporal-fingerprints) · [Instrument](#11--the-observatory) · [All figures](assets/README.md)

@@ -1,0 +1,1 @@
+{"schema":"dfid-planes/1","side":256,"scenes":["uniform","gaussian-cloud","filaments","overlapping-clouds","moving-cloud","multi-component"],"seed":42,"distance_ly":1000,"reception_year":0,"reference_sd":0.05,"setup_per_reading":0.05,"read_variance_fraction":0.25,"budget_per_ray":1}

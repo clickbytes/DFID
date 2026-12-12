@@ -28,3 +28,7 @@ Read the [implementation and research flow](../docs/IMPLEMENTATION-FLOW.md) and 
 Keep one reason to change per component. Use batch-level contracts. Avoid exposing device handles, file paths or serializer settings in Core. A fixed seed is reproducible within a recorded runtime. Retain raw fixtures across runtime upgrades. Treat scenarios as trusted local files and keep paths within disposable run directories. The current CLI separates inputs by convention and tests. It provides no process sandbox.
 
 Optional Git references are under `../references/`. See the checkout commands and reading order in [Dependencies](../docs/DEPENDENCIES.md). Keep them read-only and preserve their pinned revisions.
+
+## Release handoff
+
+Use the [repository release index](../releases/README.md) for public deliverables and checksums. Link to the repository and its release assets when reporting published work.
