@@ -41,6 +41,8 @@ In the shifted case, assuming symmetry and measuring only the total produced 4,0
 
 ## Precision and replay
 
+For one command covering the pilot and both follow-up studies see the [replay guide](../tools/AdaptivePilot/README.md). The commands below run the stages separately.
+
 These comparisons use the [full table](evidence/adaptive-v1/fixed.csv) from all 27 development cells. The [checksums](evidence/adaptive-v1/fixed.sha256) include the complete binary record, which can be regenerated locally. The first column maps to the [cell order](ADAPTIVE-PILOT.md#development-cells-and-random-numbers). For each setting there are two correct rates, two wrong rates and one winner rate on ties. Across 9 settings, 4 schedules and 4 estimators there are 720 such rates.
 
 As an exploratory uncertainty check, use binomial Clopper–Pearson intervals with 0.025/720 per tail. Bonferroni coverage is at least 95% under independent sessions within each cell. Correlation between schedules does not invalidate this union bound. The 2,177/4,096 and 52/4,096 declarations on ties in F065 give intervals of 50.03–56.25% and 0.69–2.12% respectively. Even zero observed wrong choices allows up to 0.25% at this precision. These bounds cover repeated simulated draws under the specified model. They do not address model error.

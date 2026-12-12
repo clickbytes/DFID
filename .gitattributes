@@ -7,3 +7,9 @@ sim/*.sh text eol=lf
 sim/dfid text eol=lf
 sim/tests/Planes/*.txt text eol=lf
 releases/** text eol=lf
+
+# The adaptive observation replays compare published CSV files byte for byte.
+docs/evidence/adaptive-v1/** text eol=lf
+docs/evidence/feedback-v1/** text eol=lf
+docs/evidence/budget-v1/** text eol=lf
+tools/AdaptivePilot/verify.sh text eol=lf
