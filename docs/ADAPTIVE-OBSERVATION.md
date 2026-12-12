@@ -1,8 +1,20 @@
 # Can reinforcement learning improve an observing schedule?
 
-**Proposed software study.** Give a scheduler one simulated hour to help a fixed estimator choose the region closer to a known template. Its only output at each step is the next exposure. The estimator returns A, B or unknown. The simulator knows the true ordering and can score a training episode after it ends.
+**Use reinforcement learning to choose the next exposure.** A separate estimator chooses A, B or unknown. Only the simulator knows which region really is closer to the template and scores the episode after it ends. In the [one-hour pilot](ADAPTIVE-RESULTS.md#f069--should-we-use-monte-carlo-control) the tested Monte Carlo scheduler fell behind a simpler one-step planner. Keep the planner and the measured-rate rule as baselines.
 
-Start after the [four-cell console replay](VIRTUAL-INSTRUMENT-PLAN.md#first-implementation-milestone) and the [fixed-time ranking comparison](NEXT-RESEARCH.md#next-decision-after-the-count-replay). The [pilot protocol](ADAPTIVE-PILOT.md) records the first independent software checks. The first question is whether any available action can change the evidence for the decision.
+[Watch two decisions in the console](../tools/AdaptivePilot/README.md#watch-one-session) · [Run the full study](../tools/AdaptivePilot/README.md) · [Pilot protocol](ADAPTIVE-PILOT.md)
+
+| Step | What is visible | What happens |
+|---|---|---|
+| Start a session | Two measured backgrounds and one exposure of each region | The instrument retains hidden source fractions, true order and potential readings. |
+| Choose exposure five | Measured rates and the estimated separation relative to noise | Pick region A, region B, blank A or blank B. |
+| Choose exposure six | Updated rates and separation, plus the previous action | Choose again. A matched control locks this choice before reading exposure five. |
+| Decide | All paid observations | A fixed rule declares a winner only when the estimated difference exceeds its uncertainty margin. |
+| Score in simulation | Final answer and true order | A correct winner earns +1, a false winner −4 and unknown 0. Only training sessions update the policy. |
+
+The [matched test](FEEDBACK-PILOT.md#f071--what-the-final-observation-changed) found some benefit from seeing the fifth result but no supported advantage from planning two steps ahead. In difficult cases the [available schedules](FEEDBACK-PILOT.md#f073--a-limit-for-all-19-schedules) could not reach the one-hour target. [The 105-minute plan passed only at the smaller tested shifts](ADAPTIVE-TRANSFER.md). The next useful question is whether an extra measurement can reveal a change in the background early enough to improve the final choice.
+
+The studies below use a standalone research console and the [independent development check](COUNT-DEVELOPMENT.md#independent-net-replay). The [main simulator replay](VIRTUAL-INSTRUMENT-PLAN.md#first-implementation-milestone) is a separate open milestone.
 
 ## Analytical control before training
 

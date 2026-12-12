@@ -4,6 +4,8 @@ Use the stable ID and the linked source together when compiling a report. Preser
 
 ## Highlights
 
+- **F072 · Which exposure matters most?** At unequal source fractions of 75% and 25%, replacing one science exposure with a [background measurement](docs/FEEDBACK-PILOT.md#f072--isolating-the-value-of-the-extra-blank) gained about 12 percentage points. Updating the last choice in [F071](docs/FEEDBACK-PILOT.md#f071--what-the-final-observation-changed) gained about 0.3 points against a different control.
+- **F078 · Exposure time buys limited protection against drift.** The [105-minute comparison](docs/ADAPTIVE-TRANSFER.md#f078--how-far-the-repeat-held-up) passed the tested shifts through ±0.01 line SD but missed at ±0.02.
 - **F054 · More photons can leave a source change unknowable.** In the [two-channel example](docs/TWO-BIN-SHIFT-LIMIT.md), independent shifts can reproduce both count distributions of a genuinely different pair.
 - **F053 · A sampler can pass its checks while the measurement misses its target.** All four [development cells](docs/COUNT-DEVELOPMENT.md) matched predictions while power and drift tolerance fell short.
 - **F010 · Calibration can dominate photon count.** Under the same differential wavelength error, quadrupling detections raised false alarms from 16% to 39%.

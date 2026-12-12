@@ -20,7 +20,8 @@ Follow the [implementation and research flow](IMPLEMENTATION-FLOW.md) for delive
 
 | Decision | Evidence | Next action |
 |---|---|---|
-| Can an independent implementation reproduce the experiment? | [Stream diagnostics](COUNT-STREAM-AUDIT.md) and [sampling contract](COUNT-SAMPLING.md) | Compare all eight development streams and all 40000 paired decisions before evaluation. |
+| Can an independent implementation reproduce the experiment? | [F063](COUNT-DEVELOPMENT.md#independent-net-replay) matched the eight development streams and all 40,000 paired decisions. | Check the [sampling contract](COUNT-SAMPLING.md) in the main console before evaluation. |
+| Is learning the schedule useful? | The [matched test](FEEDBACK-PILOT.md) found a small benefit from updating the last choice in some settings. Extra background measurement mattered more at unequal fractions. | Retain simple baselines. [Test a measurement of residual background drift](NEXT-RESEARCH.md#next-test-of-background-transfer) before learning when to request it. |
 | Is the two-channel measurement sufficient? | [Identical count distributions](TWO-BIN-SHIFT-LIMIT.md) at a known registration bound | Include an unknown answer for ambiguous measurements. Compare more channels with an independent wavelength reference. |
 | What should the bench measure first? | [Exposure and calibration forecasts](SPECTRAL-FORECASTS.md), [read-noise sensitivity](REGISTRATION-READOUT.md) | Measure background transfer, drift, usable rates, spectral coverage and covariance before ranking hardware. |
 

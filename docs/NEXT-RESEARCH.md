@@ -2,7 +2,7 @@
 
 See the [proposed v0.5 console study](VIRTUAL-INSTRUMENT-PLAN.md) for the execution order, reference cases and acceptance criteria.
 
-Start with a software comparison of two projected emission mixtures. The first decision is whether an instrument can distinguish a change in relative source contributions from changes in calibration, background and region selection. These are proposed experiments. Existing evidence is indexed in the [findings register](../FINDINGS.md). The [reference inventory](UPSTREAM-CONTRACTS.md) records optional readings. The links below pin the specific upstream revisions.
+Start with a software comparison of two projected emission mixtures. The first decision is whether an instrument can distinguish a change in relative source contributions from changes in calibration, background and region selection. The [adaptive pilot](ADAPTIVE-OBSERVATION.md) now has synthetic results. The [next test](#next-test-of-background-transfer) concerns residual background changes. Existing evidence is indexed in the [findings register](../FINDINGS.md). The [reference inventory](UPSTREAM-CONTRACTS.md) records optional readings. The links below pin the specific upstream revisions.
 
 The [spectral forecast guide](SPECTRAL-FORECASTS.md) links the count and calibration studies, including negative controls and a replay at a fixed revision.
 
@@ -10,7 +10,7 @@ The [spectral forecast guide](SPECTRAL-FORECASTS.md) links the count and calibra
 
 **Which observation most improves the chance of choosing the closer candidate within one hour?** The [development replay](COUNT-DEVELOPMENT.md) checks sampling. [F059–F061](SPECTRAL-RANK-CONTROL.md) connect count ambiguity, calibration and ranking. Correct software can encounter an impossible choice, and a detector that distinguishes the candidates can still rank them incorrectly if the assumed source shares are wrong.
 
-First follow the [console handoff](VIRTUAL-INSTRUMENT-PLAN.md#first-implementation-milestone). Keep the original four cells and the 0.25 detection target unchanged. Then use the following proposed software comparison to select the next measurement. It needs a separate protocol before evaluation. No new holdouts are assigned here.
+For main simulator work follow the [console handoff](VIRTUAL-INSTRUMENT-PLAN.md#first-implementation-milestone). Keep the original four cells and the 0.25 detection target unchanged. A separate [standalone study](ADAPTIVE-PILOT.md) tested the four-band ranking and allocation questions below. A matched comparison with a calibrated two-bin design remains open.
 
 | Question | Comparison | Decision |
 |---|---|---|
@@ -24,7 +24,18 @@ First follow the [console handoff](VIRTUAL-INSTRUMENT-PLAN.md#first-implementati
 
 ### When to try reinforcement learning
 
-The [independent synthetic assessment](ADAPTIVE-RESULTS.md#f069--should-we-use-monte-carlo-control) found a small benefit from one-step planning over the rate rule at unequal fractions. It gave no basis for adopting the tested Monte Carlo policy. The next comparison should isolate how much the second choice adds over a schedule fixed after the initial blanks. The [adaptive observation study](ADAPTIVE-OBSERVATION.md) starts with one allocation after measuring the backgrounds, then gives a scheduler two successive choices. Keep the estimator fixed and compare with the best preselected schedule and a one-step planner at the same elapsed cost. [F062](ADAPTIVE-OBSERVATION.md#a-limit-on-adaptive-schedules) limits what any policy can achieve when the available measurements leave the candidate order ambiguous.
+The [independent synthetic assessment](ADAPTIVE-RESULTS.md#f069--should-we-use-monte-carlo-control) gave no basis for adopting the tested Monte Carlo policy. In the [matched experiment](FEEDBACK-PILOT.md#f071--what-the-final-observation-changed), using the next reading helped in five settings, but planning ahead had no supported gain over the matched one-step policy. At the most unequal source fractions even [a choice with hindsight](FEEDBACK-PILOT.md#f073--a-limit-for-all-19-schedules) fell short at one hour. Return to learning after demonstrating that an available observation can reveal the missing information. [F062](ADAPTIVE-OBSERVATION.md#a-limit-on-adaptive-schedules) gives a control for this requirement.
+
+### Next test of background transfer
+
+**Can a measurement taken during the science exposure tell us when the earlier blank has become misleading?** This is the next proposed software study. The [stability test](ADAPTIVE-TRANSFER.md#f078--how-far-the-repeat-held-up) supports a 105-minute RatePair reference at the tested offsets through 0.01 line SD. Both signs of 0.02 failed. A [persistent offset](ADAPTIVE-TRANSFER.md#f077--why-more-time-can-break-a-tie) can eventually make a true tie look like a certain winner.
+
+1. Reproduce the [transfer grid](ADAPTIVE-TRANSFER.md#design). Add changes shared by both paths and changes confined to one path. Keep centre shifts separate from total rate changes. Vary them independently of which region is closer.
+2. Compare the original blank, a second ordinary blank, a noisy measurement of the actual background during the observation and a diagnostic with exact knowledge of the residual. An ordinary blank that never sees the change is a negative control. A wavelength reference alone may miss a change in the background spectrum.
+3. Charge the monitoring option for lost science photons, read noise and elapsed time. Fit its correction on development sessions only. Report errors in the recovered background and the [ranking screen](#next-decision-after-the-count-replay) separately. Compare against spending that cost on more science.
+4. If even the exact correction misses the target, revisit sensitivity or the estimator. If only the exact correction works, quantify the required monitor precision. If the paid monitor helps, compare always using it with selecting it after the first readings. Require a paired improvement over the best preselected simpler schedule before adopting a learned policy.
+
+Freeze a new observation model, action costs, policy inputs, calibration uncertainty, streams and joint decision rule before fresh assessment. The previous draws are now regression data. No monitor has been built or validated.
 
 ## 1. Define the quantity being compared
 
@@ -54,7 +65,7 @@ Next switch to fixed duration and Poisson totals. Compare equal elapsed time wit
 
 ### Independent count check
 
-A Python reference run with NumPy 2.2.4 produced the following results in the four-cell order above. Columns give the exact probability, simulated rejections among 10,000 pairs and lower and upper prediction limits in counts. This checks sampling against the two-bin calculation. The .NET detector replay remains a proposed experiment.
+A Python reference run with NumPy 2.2.4 produced the following results in the four-cell order above. Columns give the exact probability, simulated rejections among 10,000 pairs and lower and upper prediction limits in counts. This checks sampling against the two-bin calculation. The [standalone .NET replay](COUNT-DEVELOPMENT.md#independent-net-replay) matched the separate F053 fixture. The main simulator replay remains pending.
 
 ```text
 4.653% 456 403 530

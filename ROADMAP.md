@@ -20,13 +20,21 @@ With 10,000 synthetic comparisons per case, shifting only the target spectrum pr
 
 **Can we choose the closer region, and can we tell when the data leave us guessing?** In a [one-feature example](docs/SPECTRAL-RANK-CONTROL.md), two regions look identical to a simple detector even when we swap which one is closer to the template. Keeping four wavelength bands separates that pair under ideal conditions. Background light can still reverse the choice.
 
-1. **Check the software.** Reproduce the [eight development streams and 40,000 paired decisions](docs/COUNT-DEVELOPMENT.md) in the .NET console. Review the sampling path before running fresh evaluation trials. A faithful replay should reproduce even the false alarms.
-2. **Check the decision.** Test the swapped pair and a genuine tie. Require an unknown answer when either winner fits the same data. With four bands, measure how often the system chooses correctly, chooses wrongly or abstains. Keep every abstention in the denominator.
-3. **Decide how to spend one hour of observing time.** [Compare equal and background-aware exposure times](docs/NEXT-RESEARCH.md#next-decision-after-the-count-replay) while charging for calibration. In one example with exact source shares, reallocating the same number of detections raised correct choices from 66.77% to 79.00%. That still misses 80%, and measuring those shares takes time.
+1. **Check the main simulator.** Reproduce the [eight development streams and 40,000 paired decisions](docs/COUNT-DEVELOPMENT.md) in the .NET console. Review the sampling path before running fresh evaluation trials. A faithful replay should reproduce even the false alarms.
+2. **Check how well the background measurement transfers.** Simulate a way to monitor the background during an observation. Charge for its time and noise. Repeat the test with both candidate orders and a true tie. [Next experiment](docs/NEXT-RESEARCH.md#next-test-of-background-transfer)
+3. **Decide whether another choice is worth learning.** Give the scheduler an action only if it can reveal something useful. Compare an early commitment, a one-step choice and a learned sequence at the same cost. [How to test it](docs/ADAPTIVE-OBSERVATION.md)
 
-The first step is the next proposed software change. The most useful research question is whether the gain from longer exposures on one path survives imperfect calibration. We can choose a camera and compare computing hardware once we have measured costs and a reliable way to rank candidates.
+## What did the scheduler learn?
 
-**What happened when the instrument could choose?** In a separate [one-hour software pilot](docs/ADAPTIVE-RESULTS.md#f068--the-value-of-repeating-a-blank), repeating the blank and the observation on the path with more background gained about 15 percentage points when the background levels differed. A one-step planner gained less than one more point. The tested reinforcement learning policy trailed that planner in 17 of 18 settings with simultaneous confidence bounds. The remaining comparison was inconclusive. The lowest success rate for the one-step planner was about 63%. Keep the simple schedules for comparison and test how to close the gap to 80%.
+Imagine having two exposures left and a faint region nearly hidden by background light. Should we use both exposures on the region, or spend one measuring the background alone? A background-only exposure is called a **blank**. When the sources supplied 75% and 25% of the light in the two regions, replacing one 624-second observation with a blank improved the lower of the two success rates by [11.56–12.04 percentage points](docs/FEEDBACK-PILOT.md#f072--isolating-the-value-of-the-extra-blank).
+
+Letting the software change the last exposure after seeing the previous one gave a much smaller gain, about 0.3 points in those cases. The tested Monte Carlo reinforcement learning policy trailed the one-step planner in [17 of 18 settings](docs/ADAPTIVE-RESULTS.md#f069--should-we-use-monte-carlo-control). Even a choice made with hindsight among [all 19 schedules](docs/FEEDBACK-PILOT.md#f073--a-limit-for-all-19-schedules) could not reach 80% in the difficult cases at one hour with the same estimator. [Watch a choice help and another hurt](docs/FEEDBACK-PILOT.md#watch-the-last-choice-change).
+
+### What changes with more time?
+
+![Minimum correct rankings at 90 and 105 minutes as the background moves between exposures. At a shift of 0.02 line standard deviations both schedules miss 80%.](docs/figures/adaptive-transfer.svg)
+
+In a new test, **105 minutes** gave the simple rule enough time to pass the tested shifts through 0.01 of a source line's standard deviation. At 0.02 it failed. Even with stable background, 90 minutes [passed once](docs/ADAPTIVE-BUDGET.md#f074--the-first-supported-time-on-this-grid) and [was inconclusive on repeat](docs/ADAPTIVE-TRANSFER.md#f078--how-far-the-repeat-held-up). These are simulated comparisons of one property with a known reference. A camera decision still needs measured drift, noise and throughput.
 
 ## From a simulated sky to an astronomical comparison
 
