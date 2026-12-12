@@ -24,6 +24,8 @@ Now move the wavelength scale slightly on just one exposure. Two identical patch
 
 **Computing in parallel.** We can measure memory use and execution time on the existing CPU workloads now. Once the measurement passes its accuracy tests, replay the same workload on candidate systems and include data transfer time. Choose hardware only when it preserves the scientific result and resolves a measured bottleneck. [Machine studies](FINDINGS.md#archived-controls-and-machine-results)
 
+A [worked example](docs/SOURCE-CONTRAST-BOUNDS.md#breaking-the-ambiguity-with-a-central-wavelength-band) shows why the choice of measurements matters. Two mixtures look identical when we count photons to the left and right of a wavelength. Counting how many land near the centre separates those two cases if we know the shape of the background. The bench needs to check that assumption.
+
 ## What could change our direction?
 
 | If we see this | What we do next |

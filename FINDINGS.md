@@ -70,6 +70,7 @@ These entries backfill the earlier studies. The [concept revision](docs/REVISION
 | F036 | Two-sample model | At 6400 counts per aperture the Fisher test rejected equal observed fractions in 24.50% of unequal-background cases with identical source contrasts. Interpreting this as an intrinsic difference would misclassify the source. | [Unknown spectra](docs/COUNT-CONDITIONED-EXPOSURE.md#two-unknown-spectra) |
 | F037 | Bounded source fractions | At 6400 counts per aperture and ±0.05 bounds, conservative intrinsic-contrast power fell from 84.30% at central source fractions to 36.45% at an allowed endpoint pair. | [Contrast bounds](docs/SOURCE-CONTRAST-BOUNDS.md) |
 | F038 | Exact ambiguity | For source-share centres 0.60 and 0.50, bounds of ±0.09356 (rounded) admit an equal-contrast pair with the same two-bin likelihood as contrasts 0.50 and 0.25. Longer exposure cannot distinguish that pair. | [Dilution witness](docs/SOURCE-CONTRAST-BOUNDS.md#an-exact-ambiguity-from-background-dilution) |
+| F039 | Spectral design | For the F038 pair a central-band test gave 87.71% power and 4.70% false alarms at 1600 target events. Increasing the assumed background width from 2 to an actual 2.1 raised false alarms to 16.83%. | [Central band](docs/SOURCE-CONTRAST-BOUNDS.md#breaking-the-ambiguity-with-a-central-wavelength-band) |
 
 ## Recording and reuse
 

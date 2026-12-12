@@ -89,3 +89,42 @@ assert isclose(common * (.60 + e), .50 * (.60 - e), abs_tol=1e-14)
 assert isclose(common * (.50 - e), .25 * (.50 + e), abs_tol=1e-14)
 print(e, common)
 ```
+
+## Breaking the ambiguity with a central wavelength band
+
+Retain the left and right halves and split each at a distance of two line SD from the midpoint. This four-bin acquisition preserves the original two totals and adds the fraction inside the central band. A three-bin partition with edges at −2 and +2 also measures the central fraction but merges the original left and right central counts. This exploratory comparison uses only the target aperture to distinguish the two specific F038 scenes.
+
+With lines at ±1 and unit width, either source line places Φ(1)−Φ(−3) of its events in the centre. Assume a centred Gaussian background of width w in line SD units. The corresponding background fraction is 2Φ(2/w)−1. For a known w = 2 these probabilities differ. The central count therefore carries information about the source fraction independent of the mixture contrast. The original signed difference then constrains the product of source fraction and contrast.
+
+At 1600 target events, choose the largest lower-tail critical count with at most 5% probability under the specific equal-contrast witness, assuming w = 2. Reject that witness for a central count of 1239 or fewer. Keep this threshold fixed as the true background width changes.
+
+| True background width | Central fraction under equal contrast | Central fraction under positive difference | False alarm | Power |
+|---:|---:|---:|---:|---:|
+| 1.9 | 0.79939 | 0.77460 | 0.74% | 50.13% |
+| 2.0 | 0.79179 | 0.76235 | 4.70% | 87.71% |
+| 2.1 | 0.78456 | 0.75071 | 16.83% | 98.74% |
+
+The nominal model breaks the exact two-bin ambiguity at the same photon count. A 5% width error in one direction triples the false-alarm rate, while the other direction costs more than 37 percentage points of power. This test distinguishes two specified scenes. A claim about arbitrary equal-contrast pairs would need a composite null covering their allowed source fractions and spectral shapes. The band choice is exploratory. Verify its response on held-out blank and single-line measurements before using it for selection.
+
+```python
+from math import sqrt
+from scipy.stats import norm, binom
+
+e = (3.3 - sqrt(3.3**2 - 1.2)) / 2
+line = norm.cdf(1) - norm.cdf(-3)
+
+def central(fraction, width):
+    background = 2 * norm.cdf(2 / width) - 1
+    return fraction * line + (1 - fraction) * background
+
+nominal = central(.60 + e, 2)
+k = int(binom.ppf(.05, 1600, nominal)) - 1
+assert binom.cdf(k, 1600, nominal) <= .05 < binom.cdf(k+1, 1600, nominal)
+for width in (1.9, 2., 2.1):
+    p = central(.60 + e, width)
+    q = central(.60 - e, width)
+    print(width, k, f"{p:.5f}", f"{q:.5f}",
+          f"{binom.cdf(k, 1600, p):.2%}", f"{binom.cdf(k, 1600, q):.2%}")
+```
+
+Independent review identified two failure controls. At w = 2 a different equal-contrast scene with target fraction 0.50643824 has the same central count probability as the alternative and triggers the rule about 87.71% of the time. At w = 2 / Φ⁻¹((1 + line)/2) ≈ 1.42343, the background and the equal mixture of the lines have identical central mass. By symmetry they match in each of the four bins. The entire four-bin distribution then depends on the product fc, and the original F038 pair is again indistinguishable.
