@@ -21,3 +21,7 @@ python3 tests/volume_cli.py
 python3 tests/volume_matrix.py evidence/volume-v1
 python3 -B tests/volume_coverage.py evidence/coverage-v1
 python3 tests/volume_placement.py
+dotnet run --project tests/Budget -c Release
+dotnet run --project tests/Depth -c Release
+dotnet run --project tests/Sparse -c Release
+python3 tests/volume_tiling.py evidence/tiling-v1/sweep.json

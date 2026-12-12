@@ -10,6 +10,10 @@ internal static class ExperimentCommands
             [--noise 0.05] [--missing 0] [--machine cpu-reference|gpu-model|local-model]
             [--repetitions 1] [--seed 42] [--reception-year 0] [--output results]
         Scenes: uniform, gaussian-cloud, filaments, overlapping-clouds, moving-cloud, multi-component
+        dfid experiment sparse OBSERVATIONS
+        dfid experiment allocation REFERENCE_SD SETUP READ_FRACTION BUDGET
+        dfid experiment budget PROTOCOL NEW_DIRECTORY
+        dfid experiment tiling PROTOCOL
         dfid experiment placement PROTOCOL
         dfid experiment infer OBSERVATIONS
         dfid experiment matrix --output NEW_DIRECTORY
@@ -20,6 +24,12 @@ internal static class ExperimentCommands
     {
         switch (args)
         {
+            case ["experiment","sparse", var readings]: Sparse(readings); break;
+            case ["experiment","allocation", var sd, var setup, var fraction, var budget]:
+                DepthBudgetCommand.Preview(sd, setup, fraction, budget); break;
+            case ["experiment","budget", var source, var folder]:
+                DepthBudgetCommand.Run(source, folder); break;
+            case ["experiment","tiling", var tiling]: TilingExperiment.Run(tiling); break;
             case ["experiment","placement",var placementPath]: PlacementExperiment.Run(placementPath); break;
             case ["experiment","--help"]: Console.WriteLine(Usage); break;
             case ["experiment","run", .. var flags]:
@@ -43,6 +53,21 @@ internal static class ExperimentCommands
                 break;
             default: throw new ArgumentException(Usage);
         }
+    }
+
+    private static void Sparse(string file)
+    {
+        var input = Read<VolumeReadings>(file);
+        if (input.Schema != "dfid-volume-readings/1" || !VolumeStudy.Sizes.Contains(input.Side))
+            throw new ArgumentException("Expected volume readings v1 at a supported resolution.");
+        var one = SparseInference.Infer(input.Side, 1, input.Columns, input.NoiseSd);
+        var four = SparseInference.Infer(input.Side, 4, input.Slabs, input.NoiseSd);
+        var (reconstruction, uncertainty) = VolumeArtifacts.Format(input, one.Estimate, four.Estimate);
+        Console.WriteLine(Json(new
+        {
+            schema = "dfid-sparse-fit/1", estimator = "plug-in uniform mixture", reconstruction, uncertainty,
+            column = new { one.Weight, one.Iterations }, slabs = new { four.Weight, four.Iterations }
+        }));
     }
 
     private static void Execute(string path, VolumeOptions request)
