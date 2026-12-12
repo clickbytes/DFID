@@ -2,6 +2,8 @@
 
 Use this draft to decide whether to extend the console simulator with a mixed-depth study. The [analytical design check](DEPTH-CHANNEL-DESIGN.md) gives the expected gain of every contrast direction and the budget needed for one prespecified test. The pilot would test voxel recovery and contrast uncertainty when measurements share unknown or imperfectly calibrated depth support. Start with known mixing and independent Gaussian readout. Evaluate unknown calibration in a later protocol.
 
+See the [instrument information study](INSTRUMENT-INFORMATION.md) for photon budgets, spectral controls and a proposed calibration bench.
+
 ## Proposed experiment
 
 1. Build a 64³ emission-time truth grid for each test case. Vary transverse detail independently from depth contrast. Select factors and seed ranges before generating evaluation fields. Keep all C-series scenes and seeds available for regression.
