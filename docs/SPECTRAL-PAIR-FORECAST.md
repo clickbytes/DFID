@@ -297,3 +297,27 @@ for blanks in (1, 2, 4, 8, float("inf")):
     time = (norm.ppf(.95) + norm.ppf(.80))**2 * (4 + 2 / blanks) / delta**2
     print(blanks, round(time))
 ```
+
+## Background transfer tolerance
+
+Use the parallel-blank approximation and let the residual differential background rate lie in [−u,+u] after applying the blank correction. The worst null can move upward by u in the count-difference rate and the worst alternative can move downward by u. Their separation falls from Δ to Δ−2u. The normal approximation then replaces Δ in the previous expression with Δ−2u, while the blank noise contribution uses the correlated variance multiplier. If the bounded sets overlap, more exposure cannot resolve the hypotheses uniformly using this statistic.
+
+| Blanks per aperture | Correlation between blank errors | Live time, u = 0 | Live time, u = 0.002 e⁻/s | Live time, u = 0.005 e⁻/s |
+|---:|---:|---:|---:|---:|
+| 4 | 0 | 1297 s | 1371 s | 1495 s |
+| 4 | 0.10 | 1341 s | 1417 s | 1544 s |
+| 4 | 0.20 | 1384 s | 1463 s | 1594 s |
+| 8 | 0.20 | 1326 s | 1402 s | 1528 s |
+
+Use 1352 s as an illustrative elapsed target inherited from the earlier perfectly matched lower-resolution scenario. With four uncorrelated blanks, meeting that target leaves a residual differential background budget of approximately 0.0015 e⁻/s before overhead. The same number of blanks with correlation 0.20 exceeds the time target even at zero residual bias. The 1352 s benchmark itself assumes a known symmetric background. Measure the uncertainty and elapsed cost of background prediction for both optical arms in a direct comparison.
+
+Estimate the **differential** residual across both science apertures. Compare this residual across held-out positions and sessions against the budget. The tabulated correlations are sensitivity scenarios for a fixed per-blank variance, without correlation between science noise and blank estimates.
+
+```python
+z = norm.ppf(.95) + norm.ppf(.80)
+for blanks, correlation in ((4, 0), (4, .10), (4, .20), (8, .20)):
+    noise = 4 + 2 * (1 + (blanks - 1) * correlation) / blanks
+    print(blanks, correlation,
+          *(round(z**2 * noise / (delta - 2 * u)**2) for u in (0, .002, .005)))
+print((delta - z * (4.5 / 1352)**.5) / 2)
+```
