@@ -1,5 +1,7 @@
 # DFID research priorities
 
+See the [proposed v0.5 console study](VIRTUAL-INSTRUMENT-PLAN.md) for the execution order, reference cases and acceptance criteria.
+
 Start with a software comparison of two projected emission mixtures. The first decision is whether an instrument can distinguish a change in relative source contributions from changes in calibration, background and region selection. These are proposed experiments. Existing evidence is indexed in the [findings register](../FINDINGS.md). The [reference inventory](UPSTREAM-CONTRACTS.md) records optional readings. The links below pin the specific upstream revisions.
 
 ## 1. Define the quantity being compared
