@@ -71,3 +71,33 @@ Retain every cell including misses and failures. Compare equal time, both fixed 
 ### Acceptance for the fixed replay
 
 Use namespace `check` for arithmetic checks and `independent` for the stream isolation check. Before interpreting the fixed study require the original F063 replay, the .NET checks and exact agreement with a second implementation on every decision and tally. Compare SciPy inverse-CDF counts for sessions 0, 1, 2,048 and 4,095 in each cell. For every cell and increment inspect mean and unbiased variance, standardised by their Poisson sampling standard deviations. Investigate any absolute score of 5.5 or larger. These are diagnostics for implementation errors. They cannot establish independence.
+
+## Learning specification 1
+
+Use the measured estimator above for every policy. A session is an episode. Only the simulator and post-decision scorer have access to true source fractions, true order and potential future observations. A policy receives blank counts before any science allocation, or the exposed cumulative counts at a slot boundary. Scores are computed on the final observations. There is no optional early stopping in this pilot.
+
+### Candidate policies
+
+Group the two measured blank rates by their difference, in events per second. Within 12.5 of each other use group 0. Above that difference use group 1 if A has the higher background and group 2 if B has the higher background. This development threshold is one quarter of the simulated unequal-rate gap. The strong separation between the three training conditions is a limitation. For the six-exposure plans, compute the absolute difference in response divided by its estimated standard deviation, and group it into [0,1), [1,2), [2,3), and [3,∞). Use the lowest group for invalid inputs. Use current blank rates after a repeat.
+
+| Policy | Input and decision |
+|---|---|
+| Equal, LongA, LongB, HigherBackground | The four fixed-study schedules |
+| RateSplit | Use equal time in group 0 and the higher-background rule otherwise |
+| LearnedSplit | Choose among the three allocations by average training reward in the initial background group |
+| Fixed00 to Fixed33 | All 16 pairs of actions in time order. Indices 0 to 3 mean science A, science B, blank A and blank B. |
+| RatePair | For group 0 add science A then B. Otherwise add a blank and a science exposure on the higher-background path. |
+| LearnedPair | Choose the pair with highest mean training return for the initial background group before using any science observations |
+| Variance | At each step choose the largest predicted reduction of response variance. For a component with current duration t and variance contribution v use v × 624/(t + 624), holding estimated rates and response fixed. |
+| Myopic | Fit the mean immediate reward of each action if the comparison ended after that action. Choose the largest estimate again on the final slot. |
+| MonteCarlo | Explore during training and update both selected actions with the realised terminal reward. Use the highest mean reward in each observed state at evaluation. |
+
+The two successive decisions use 60 table rows indexed by (previous action or none, background group, standardised difference group). Include the stage via the previous action. One-step values use all four possible actions after each training prefix, including all possible first actions. The learned split and pair use all three or sixteen alternatives respectively on copies of the training scene. The Monte Carlo learner sees only its two chosen actions and their terminal reward. All learned choices maximise the mean among visited actions, breaking ties by lowest action index. For a completely unseen state fall back to Variance, or the corresponding rate rule for a single decision. Keep visits and reward sums.
+
+### Training and selection
+
+For each of three training replicates use 8,192 sessions per cell, cycling through cells 0 to 26 for every session index. Namespaces use phase `fit0`, `fit1` or `fit2`. For exploration use the corresponding phase with `-actions` appended and the same cell index, drawing one block per session. In action order use a pair of uniforms for each step, the first for exploration and the second for a uniform action. Explore with probability 1 for the first 1,024 sessions per cell, 0.4 for the next 3,072 and 0.1 for the final 4,096. Use an undiscounted return. Penalise a mistake by 4 and additionally retrain the Monte Carlo learner with penalties 1 and 12 on fit0, using the same potential observations and exploration uniforms. These two alternatives and replicates 1 and 2 are sensitivity checks. Retain the original fit0 policy with penalty 4 for assessment, even if a different variant looks better.
+
+Use independent `select` streams with 4,096 sessions for each of the same 27 cells. Include all policies above, all Monte Carlo checks, and all three source orders. Keep the highest **minimum success rate across the 18 ordered cells** among the 26 baseline policies with observed wrong and tie-winner rates at most 5% in every relevant cell. Resolve ties by the order in the table then ascending action index. This picks a demanding comparator even if all policies miss 80%. Report the best fixed four-exposure and fixed six-exposure choices separately. A failure at selection does not license a lower assessment threshold.
+
+Use strict session separation. Reject altered tables or mismatched manifests. Verify choices and tally every session independently using the stored exposures and policy tables. Compare repeated training outputs before freezing the assessment. The training procedures share sessions, so comparisons among training variants are descriptive. No assessment streams have been assigned in this specification.

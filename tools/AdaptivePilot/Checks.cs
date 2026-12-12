@@ -39,7 +39,26 @@ static class Checks
         var other = new Instrument("independent", Scene.FromId(0));
         other.Start(0);
         Require(initial != other.FirstPair, "distinct namespaces");
-        Console.WriteLine("PASS bounds, abstention, order, elapsed costs, prefixes and stream isolation");
+        var table = new Values("probe", Decisions.States, 4);
+        Require(table.Next(initial, null) == Decisions.ReduceVariance(initial), "unseen state");
+        table.Observe(0, 3, 1);
+        table.Observe(0, 2, 1);
+        Require(table.Best(0) == 2, "tie order");
+        table.Observe(0, 2, -4);
+        Require(table.Best(0) == 3 && table.Best(1) == -1, "state isolation");
+        Require(Training.Reward(Choice.B, Choice.Unknown) == -4 &&
+                Training.Reward(Choice.B, Choice.A) == -4 &&
+                Training.Reward(Choice.Unknown, Choice.A) == 0 &&
+                Training.Reward(Choice.Unknown, Choice.Unknown) == 0 &&
+                Training.Reward(Choice.A, Choice.A) == 1, "reward");
+        Require(Decisions.Context(new(new(25, 50, 1), new(10, 15, 1))) == 1 &&
+            Decisions.Context(tie) == 0, "rate group");
+        for (int group = 0; group < 3; group++)
+        {
+            int pair = Decisions.RatePair(group);
+            Require(pair / 4 == new[] {0, 2, 3}[group] && pair % 4 == new[] {1, 0, 1}[group], "pair rule");
+        }
+        Console.WriteLine("PASS costs, prefixes, order, isolation, state fallback, rewards and ties");
     }
 
     static bool RejectsExtraExposure(Instrument test, Readings full)
