@@ -73,6 +73,7 @@ These entries backfill the earlier studies. The [concept revision](docs/REVISION
 | F039 | Spectral design | For the F038 pair a central-band test gave 87.71% power and 4.70% false alarms at 1600 target events. Increasing the assumed background width from 2 to an actual 2.1 raised false alarms to 16.83%. | [Central band](docs/SOURCE-CONTRAST-BOUNDS.md#breaking-the-ambiguity-with-a-central-wavelength-band) |
 | F040 | Analytical control | With 1600 counts per aperture the F038 pair retained at least 95.57% power for a shared background width of 1.9–2.1. Allowing separate widths reduced worst power to 25.73% after adjusting the cutoff. | [Paired counts](docs/SOURCE-CONTRAST-BOUNDS.md#when-both-apertures-see-the-same-background) |
 | F041 | Calibration budget | For the F038 pair a screen with 30,000 stable blank counts per path bounds false alarms at 4.98% across the stated range and power from below at 85.43% for matched backgrounds. | [Blank transfer](docs/BLANK-TRANSFER.md#results-for-stable-blanks) |
+| F042 | Exact blank model | For the F038 pair the original screen suffices at 6400 blank events per path. Changing both cutoffs allows 500 with ≤4.874% false alarms and ≥81.50% matched power. One 400-event rule fails. | [Exact screen](docs/BLANK-TRANSFER.md#what-the-exact-blank-distribution-saves) |
 
 ## Recording and reuse
 

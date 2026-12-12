@@ -33,6 +33,8 @@ flowchart TD
     H --> J[Profile qualified workloads]
 ```
 
+Before drawing an intrinsic contrast curve, check whether the selected readout can separate the [two indistinguishable scenes](SOURCE-CONTRAST-BOUNDS.md#an-exact-ambiguity-from-background-dilution). For their shared two-bin probabilities, report intrinsic ordering as unknown. Keep observed spectral differences separately. For any calibrated alternative, include [blank acquisition](BLANK-TRANSFER.md#what-the-exact-blank-distribution-saves) in elapsed time, count abstentions as missed detections and state the range of backgrounds covered. Leave unsupported points on the curve unfilled. These checks follow the frozen count replication.
+
 Record failed controls and any inconclusive decisions. After revision, reserve new independent evaluation data. Metadata review can run alongside synthetic work. Keep the [mixed-depth pilot](DEPTH-CHANNEL-PILOT-PLAN.md) as a separate test of a hypothetical response operator. An observed spectral channel has wavelength support. A distance assignment needs additional evidence.
 
 ## Seven work packages

@@ -14,7 +14,7 @@ Check false alarms ≤5% for every allowed background pair and power ≥80% for 
 
 For D ≤ 0.02 the chance of a joint declaration cannot exceed the science test's rejection probability. For D > 0.02 the chance cannot exceed the chance of passing the blank screen. The two bounds apply to disjoint parameter ranges, so take their maximum.
 
-The estimate is a sum of 2m independent signed indicators divided by m. Each term has range length 1/m. The one-sided Hoeffding bound at distance h is exp(−m h²). A 0.01 margin at 5% therefore needs at least ceil(log(20)/0.01²) = 29,958 events per path for this bound. Round up to 30,000. This is a sufficient budget for this argument. Tighter probability calculations may need fewer detections.
+The estimate is a sum of 2m independent signed indicators divided by m. Each term has range length 1/m. The one-sided Hoeffding bound at distance h is exp(−m h²). A 0.01 margin at 5% therefore needs at least ceil(log(20)/0.01²) = 29,958 events per path for this bound. Round up to 30,000. This is a sufficient budget for this argument. The [exact calculation below](#what-the-exact-blank-distribution-saves) reduces it.
 
 For |D| ≤ δ < 0.01 the probability of passing the blank screen is at least 1 − exp(−m (0.01 − δ)²). Multiply by the science power floor using conditional independence of blank and science samples at fixed background. If the optics change between exposures the common parameters may no longer apply.
 
@@ -57,4 +57,49 @@ for delta in (0,.001,.002):
     floor=min(tail(min(high,y+delta),x,-1,k) for x,y in cells)
     print(delta,floor,floor*(1-np.exp(-m*(.01-delta)**2)))
 print(tail(low,high,1,k),tail(high-d,high,1,k+1))
+```
+
+## What the exact blank distribution saves
+
+**F042 · Exploratory refinement.** First retain the F041 rule and replace the concentration bound with a binomial sum. Then vary the blank and science cutoffs. Let j be the largest allowed blank count difference (reference minus target) and k the largest allowed science difference (target minus reference). Both tests must pass. Blank failure gives unknown.
+
+| Blank counts per path | j | k | False alarm ceiling | Matched power floor |
+|---:|---:|---:|---:|---:|
+| 6400 | 64 | 11 | 1.685% | 80.21% |
+| 1000 | 37 | 11 | 4.785% | 86.93% |
+| 800 | 26 | 11 | 4.073% | 83.31% |
+| 400 | 16 | 11 | 5.812% | 80.87% |
+| 500 | 21 | 8 | 4.874% | 81.50% |
+
+At 6400 the original 0.01 screen suffices. Changing both cutoffs gives a working example with 500 blanks per path. The 400-count row genuinely fails at bT = low and bR = high, where false alarms reach 5.77%. These are selected settings from exploratory searches. The smallest sufficient count remains open. A looser blank screen can improve matched power while accepting greater risk of background mismatch. All rows retain the specific F038 scenes, independent samples and 1600 science counts per path. Their power floors apply to matched backgrounds only.
+
+For each of 400 × 400 rectangles, upper-bound science rejection at the lower target and upper reference probabilities. The blank rule has reversed signs, so upper-bound its acceptance at the opposite corner. Multiply the bounds within each rectangle, then take the maximum. Use the other corners for lower bounds along the matched diagonal. This covers the full range without assuming the product itself is monotone. Independent calculations agreed for the 6400, 1000 and 500 settings.
+
+Replay this block with `OPENBLAS_NUM_THREADS=1 python3 -` from the repository root, base 4e020b6 and the F041 environment. Runtime about 9.4 s for all five rows. No holdouts used.
+
+```python
+from scipy.stats import norm,binom
+import numpy as np
+from math import sqrt,log,ceil
+e=(3.3-sqrt(3.3**2-1.2))/2
+s=norm.cdf(1)-norm.cdf(-3)
+n=1600
+r=np.arange(n+1)
+low,high=2*norm.cdf(2/np.array([2.1,1.9]))-1
+edges=np.linspace(low,high,401)
+x,y=edges[:-1],edges[1:]
+def science(t,u,a,k):
+    pt=t+(.6+a*e)*(s-t)
+    pr=u+(.5-a*e)*(s-u)
+    return (binom.cdf(r+k,n,pt[:,None]) @ binom.pmf(r,n,pr[:,None]).T)
+def screen(m,j,t,u):
+    a=np.arange(m+1)
+    return binom.pmf(a,m,t[:,None]) @ binom.cdf(a+j,m,u[:,None]).T
+for m,j,k in [(6400,64,11),(1000,37,11),(800,26,11),(400,16,11),(500,21,8)]:
+    null=science(x,y,1,k)
+    alt=science(y,x,-1,k).diagonal()
+    upper=(null*screen(m,j,y,x)).max()
+    lower=(alt*screen(m,j,x,y).diagonal()).min()
+    print(m,j,upper,lower)
+    print("corner",null[0,-1]*screen(m,j,x[:1],y[-1:])[0,0])
 ```
