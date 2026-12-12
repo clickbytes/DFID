@@ -41,6 +41,22 @@ These forecasts compare projected emission components. D denotes line separation
 | F019 | Analytical control | For two regions with fluxes 9 and 1 and contrasts +0.2 and −0.6, integrated contrast is +0.12 while mean regional contrast is −0.20. The weighting changes the sign relative to zero. | [Aggregation](docs/NEXT-RESEARCH.md#1-define-the-quantity-being-compared) |
 | F020 | Monte Carlo control | All four 10,000-pair spectral cells fell inside simultaneous 99% prediction bounds. Target-only drift gave 1638 false alarms versus 456 when aligned. | [Count check](docs/NEXT-RESEARCH.md#independent-count-check) |
 
+## Archived controls and machine results
+
+These entries backfill the earlier studies. The [concept revision](docs/REVISION-v0.2.md) describes the initial science scope. The [study reports](docs/RESEARCH-PROGRAMME.md) retain the original protocol and run context.
+
+| ID | Evidence | Finding and scope | Source |
+|---|---|---|---|
+| F021 | Synthetic control | Across 200 seed clusters the image-only method abstained on every case. The ideal probe gained 0.12854 in Brier score at noise SD 0.5. Shuffling the probe reversed the gain. | [S03 and S04](sim/evidence/2026-12-12/REPORT.md#synthetic-depth-and-instrument-checks) |
+| F022 | Virtual acquisition | With median CPU service assumptions the regular stream dropped zero frames, the burst dropped 12 and a storage fault dropped seven. Storage costs were illustrative. Platform ranking remains open. | [Stream replay](sim/evidence/2026-12-12/REPORT.md#virtual-acquisition) |
+| F023 | Host measurement | Five of six integer layout models passed the timing threshold. The array-of-structures column model missed by up to 39.63% on held-out sizes, failing the overall screen. | [A1](docs/SPRINT-V02.md#machine-decision) |
+| F024 | Virtual placement | At 128³ all 128 original tiles exceeded the 64 KiB bank limit. Splitting rows into 55, 55 and 18 columns eliminated capacity fallback at four layers and saved 17,296,384 modelled link bytes against full-row adaptive placement. | [A5](docs/SPRINT-V02.md#machine-decision) and [B2](docs/TILING.md) |
+| F025 | Host measurement | On the tested CPU, budget-derived tiling slowed all eight primary cases by 1.03–34.97%. Plane traversal reduced paired medians by 10.81–41.16% in eight separate comparisons. | [B4](docs/HOST-TILING.md) and [B7](docs/HOST-LOCALITY.md) |
+| F026 | Synthetic control | At 256³ the plane scorer matched the decomposition of voxel MSE to within 2.1 × 10⁻¹⁶ absolute on a single shared seed. | [B5](docs/SPRINT-V03.md#b5-and-b8--memory-and-information-loss) |
+| F027 | Host measurement | The compact scorer reduced peak resident memory by 60.56–60.75% across five paired Linux runs. Scores and validation files matched byte for byte within every pair. | [B8](docs/PLANE-MEMORY.md) |
+| F028 | Simulation | For the four-layer global mean with a shared offset, interval coverage was 424/600 under independence and 570/600 with covariance. This applies to the whole-volume mean. | [B6](docs/GLOBAL-CALIBRATION.md) |
+| F029 | Simulation | With one reading at budget 1 as reference, the uniform four-layer estimator had a negative lower gain bound at budget 2.50 and a positive one at 3.00 on the sampled grid. | [B9](docs/SPRINT-V03.md#b9--which-budgets-improved-reconstruction) |
+
 ## Recording and reuse
 
 Append a row for each new material result, including null results, failed controls and reversals. Allocate the next unused F number. Keep old IDs stable. For corrections, link the superseding entry from the original row. Include the evidence type, conditions, outcome, limitation and a relative link to the reproducible report or archived run. Cite the register revision when exporting a document. Keep experimental proposals in the [research programme](docs/RESEARCH-PROGRAMME.md) or [bench protocol](docs/SPECTRAL-BENCH-PROTOCOL.md) until results exist.
