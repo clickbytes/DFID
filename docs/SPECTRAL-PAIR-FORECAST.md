@@ -457,3 +457,40 @@ for n, threshold in ((400, 24), (1600, 48), (6400, 94)):
         probabilities.append(reference @ binom.sf(counts + threshold - 1, n, p))
     print(n, *(f"{value:.1%}" for value in probabilities))
 ```
+
+## Precision after correcting for background dilution
+
+Estimate source contrast as 2(p̂−0.5)/(f̂g). In this screening forecast, the count fraction p̂ and an unbiased estimate of source fraction f̂ are independent, with source-fraction SD s. First-order propagation gives
+
+    Var(ĉ) ≈ 4p(1−p)/(N f²g²) + c²s²/f².
+
+For two independent apertures, add their variances. Use true source fractions 0.5 and 0.6, D = 2, reference contrast 0.25 and target contrast 0.50 under the alternative. Set the one-sided threshold with the null contrast of 0.25 in both regions. Assume the same s in both apertures. The forecast uses the alternative variance for power.
+
+| Detections per aperture | Source-fraction SD | Approximate null contrast-difference SD | Approximate power |
+|---:|---:|---:|---:|
+| 1600 | 0 | 0.0949 | 84.0% |
+| 1600 | 0.02 | 0.0958 | 83.1% |
+| 1600 | 0.05 | 0.1003 | 78.8% |
+| 1600 | 0.10 | 0.1151 | 67.3% |
+| 6400 | 0 | 0.0475 | >99.9% |
+| 6400 | 0.02 | 0.0492 | >99.9% |
+| 6400 | 0.05 | 0.0575 | 98.9% |
+| 6400 | 0.10 | 0.0806 | 86.2% |
+
+At 1600 detections, the 80% target is met in the example with two percentage points of uncertainty in each source fraction. Five percentage points push it below target. The threshold is based on a specific null and a first-order variance. A production analysis should fit jointly or propagate the joint covariance when f̂ itself uses the science counts. Test coverage near small f and include uncertainty in the blank-transfer model. A biased estimate of f introduces a separate systematic term through the denominator.
+
+```python
+for n in (1600, 6400):
+    for fraction_sd in (0., .02, .05, .10):
+        def contrast_variance(contrast, fraction):
+            p = .5 + fraction * contrast * gain / 2
+            return 4 * p * (1 - p) / (n * fraction**2 * gain**2) + (
+                contrast * fraction_sd / fraction
+            )**2
+
+        reference_variance = contrast_variance(.25, .5)
+        null_sd = (reference_variance + contrast_variance(.25, .6))**.5
+        alternative_sd = (reference_variance + contrast_variance(.50, .6))**.5
+        power = norm.sf((norm.ppf(.95) * null_sd - .25) / alternative_sd)
+        print(n, fraction_sd, f"{null_sd:.4f}", f"{power:.3%}")
+```
