@@ -89,3 +89,16 @@ Spend next on readout if measured read variance dominates and cadence is fixed, 
 The paired-region follow-up quantifies how finite reference counts and differential wavelength drift change power and false alarms. See the [paired spectral forecast](SPECTRAL-PAIR-FORECAST.md).
 
 The [proposed spectral bench protocol](SPECTRAL-BENCH-PROTOCOL.md) specifies acquisition controls, capture records and the held-out decision procedure.
+
+## Research handoff
+
+The next experimental decision is which optical setting and extraction to take into a held-out bench test. Start by measuring total source rate, blank rate, line shape and reference transfer in each setting. These quantities jointly determine the usable exposure and should come from the same configuration.
+
+| Decision | Evidence to collect | Forecast and protocol |
+|---|---|---|
+| Can the instrument separate the two components? | Individual source templates, wavelength reference and blind mixtures with equal totals | [Paired spectral forecast](SPECTRAL-PAIR-FORECAST.md) |
+| Does finer acquisition help at the available flux? | Raw frames, per-bin read covariance and elapsed time for physical modes | [Spectral readout information](SPECTRAL-READOUT-INFORMATION.md) |
+| Can the blank and calibration measurements transfer? | Independently reset sessions, matched and deliberately mismatched backgrounds, residual gain and centroid errors | [Spectral bench protocol](SPECTRAL-BENCH-PROTOCOL.md) |
+| When is the evidence sufficient to choose a mode? | Predictions frozen on development data, held-out false alarms, power and availability for one declared condition | [Validation sample planning](SPECTRAL-BENCH-PROTOCOL.md#planning-the-number-of-independent-trials) |
+
+Use the [two-session starter pilot](SPECTRAL-BENCH-PROTOCOL.md#first-runnable-pilot) to estimate the nuisance terms and select a confirmatory condition. Retain the full raw data so the information lost under each compression can be evaluated on the same exposure. Keep optical depth inference outside this spectral discrimination result. The projected-scene null pair remains the control for distance claims.
