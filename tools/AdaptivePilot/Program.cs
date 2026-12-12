@@ -1,0 +1,17 @@
+using AdaptivePilot;
+
+try
+{
+    switch (args)
+    {
+        case ["check"]: Checks.Run(); break;
+        case ["fixed", var output]: Evidence.Run(output, FixedStudy.Run); break;
+        default: throw new ArgumentException("Expected check or fixed NEW_DIRECTORY");
+    }
+    return 0;
+}
+catch (Exception error) when (error is ArgumentException or IOException or InvalidDataException)
+{
+    Console.Error.WriteLine(error.Message);
+    return 2;
+}
