@@ -19,7 +19,7 @@ The [frozen protocol](RESOLUTION-PROTOCOL.md) and [preview results](SPRINT-V04.m
 | C3 | Do gains survive measurement noise under fixed exposure? | [Pilot complete](NOISE-RESULTS.md) |
 | C4 | What changes when partial observations share errors? | [Pilot complete](OVERLAP-RESULTS.md) |
 | C5 | Are uncertainty intervals calibrated by scene and density? | [Pilot complete](STRATIFIED-COVERAGE-RESULTS.md) |
-| C6 | How does uncertainty grow when predicting a reference epoch? | Proposed |
+| C6 | How does uncertainty grow when predicting a reference epoch? | [Pilot complete](EPOCH-UNCERTAINTY-RESULTS.md) |
 | C7 | Which measurements offer the largest gain per unit cost? | Proposed |
 | C8 | Do results transfer to unseen scene families? | Proposed |
 

@@ -3,6 +3,7 @@
 Work from the sim directory of the DFID checkout. The user authorized this CLI research sandbox inside DFID. The parent science and evidence limits remain in force. Read README.md, ../docs/RESEARCH-PROGRAMME.md and ../docs/SIMULATOR-PLAN.md first. Scientific semantics live in ../docs/TEMPORAL-RECONSTRUCTION.md and ../docs/FINGERPRINTS.md. See ../docs/DEPENDENCIES.md and ../docs/GRAPH-PLAN.md before integration. Keep documentation and code in English. Keep the engine console-only. Do not change sibling repositories, duplicate upstream solvers or promote software checks to research gates.
 
 ## Resume here
+The [C6 epoch uncertainty pilot](../docs/EPOCH-UNCERTAINTY-RESULTS.md) propagates synthetic position, velocity and evolution variance. Replay with `python3 tests/epoch_uncertainty.py` from sim.
 The [C5 coverage audit](../docs/STRATIFIED-COVERAGE-RESULTS.md) compares pointwise intervals by scene and density. Seeds 100000–100031 are open for regression.
 The [C4 results](../docs/OVERLAP-RESULTS.md) quantify the uncertainty of a difference of two means with partially shared calibration. Replay with `python3 tests/overlap.py` from sim.
 The [C3 results](../docs/NOISE-RESULTS.md) test the C1 designs under independent noise at a fixed field budget. Replay with `python3 tests/noise.py` from sim. Seeds 82000–82031 are open for regression.
