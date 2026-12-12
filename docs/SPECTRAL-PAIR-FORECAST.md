@@ -148,3 +148,5 @@ for bound in (0, .025, .05, .1):
         )
         print(bound, separation, passing_count)
 ```
+
+The [spectral readout comparison](SPECTRAL-READOUT-INFORMATION.md) estimates how much line-shape information is retained when the raw spectrum is available.
