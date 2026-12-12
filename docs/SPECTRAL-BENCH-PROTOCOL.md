@@ -194,3 +194,29 @@ for tolerance in (.00075, .002, .005):
     count = (z / tolerance)**2
     print(ceil(count), ceil(count / 20_000), ceil(count / 5_000))
 ```
+
+## Unusable captures and abstentions
+
+Keep every scheduled evaluation comparison in the manifest. Record whether it produced a detection, a valid non-detection or an unavailable decision. Missing captures and invalid calibrations are examples of unavailable decisions. Report availability by truth class and by session. For end-to-end power, count an unavailable positive case as a missed detection. For operational false alarms, count only detections in the null class and use all scheduled null comparisons as the denominator. Also report conditional false alarms among available comparisons. For a conservative sensitivity analysis, treat every unavailable null comparison as a false alarm.
+
+For illustration, keep the 312 trials per class and thresholds of at most 8 false alarms and at least 264 detections. Assume independent outcomes, a common unavailability probability a, and false-alarm and detection probabilities of 2% and 90% among available cases. End-to-end power is 0.90(1−a). The two null analyses use rates 0.02(1−a) and a+0.02(1−a), respectively.
+
+| Unavailability | End-to-end power | Chance of passing both, operational | Chance of passing both, conservative |
+|---:|---:|---:|---:|
+| 0% | 90.00% | 82.3% | 82.3% |
+| 1% | 89.10% | 82.5% | 41.2% |
+| 2.5% | 87.75% | 80.6% | 5.9% |
+| 5% | 85.50% | 60.4% | 0.04% |
+| 10% | 81.00% | 5.1% | <0.001% |
+
+The slight improvement in operational passing chance at 1% occurs because unavailable null cases cannot fire an alarm, even as the positive detection rate falls. This is a reason to report availability explicitly. If a separate availability requirement matters for the instrument, set it before validation and include it in the sampling plan. The table assumes equal unavailability by class and does not model failures shared within a session.
+
+```python
+for unavailable in (0., .01, .025, .05, .10):
+    power = .90 * (1 - unavailable)
+    detected = binom.sf(263, 312, power)
+    false_alarm = .02 * (1 - unavailable)
+    operational = detected * binom.cdf(8, 312, false_alarm)
+    conservative = detected * binom.cdf(8, 312, false_alarm + unavailable)
+    print(f"{power:.2%}", f"{operational:.2%}", f"{conservative:.3%}")
+```
