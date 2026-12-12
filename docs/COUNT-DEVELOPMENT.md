@@ -48,6 +48,7 @@ import gzip
 root=Path("docs/evidence")
 raw=gzip.decompress((root/"F053.bin.gz").read_bytes())
 lines=(root/"F053.txt").read_text().splitlines()
+assert sha256(raw).hexdigest()=="0ea3a4a653824bf60046779f54a72d4285d374cbdb55f42d77d379c4a2e040b7"
 assert len(raw)==640000 and len(lines)==20
 for cell in range(4):
     streams=[]
@@ -56,13 +57,20 @@ for cell in range(4):
         part=raw[index*80000:(index+1)*80000]
         label,first,digest=lines[5*cell+2*j].split()
         assert int(label)==150000+index and sha256(part).hexdigest()==digest
+        path=("target","reference")[j]
+        key=sha256(f"dfid-v05/1|{cell}|{path}|{label}".encode()).digest()
+        assert sha256(key+bytes(8)).hexdigest()==first
         rows=list(iter_unpack("<4H",part))
         assert len(rows)==10000
         assert all(bg+a+b==1600 and r<=1600 for bg,a,b,r in rows)
+        totals=[sum(a+b for bg,a,b,r in rows),sum(b for bg,a,b,r in rows),sum(r for bg,a,b,r in rows)]
+        assert totals==list(map(int,lines[5*cell+2*j+1].split()[:3]))
         streams.append([r for bg,a,b,r in rows])
     counts=Counter(t-r for t,r in zip(*streams,strict=True))
     hits=sum(v for d,v in counts.items() if d>=48)
-    assert hits==int(lines[5*cell+4].split()[1])
+    name,count,passed,corr=lines[5*cell+4].split()
+    low,high=[(403,530),(7562,7817),(1489,1710),(402,530)][cell]
+    assert int(name)==cell and hits==int(count) and low<=hits<=high and passed=="True"
     print(cell,hits,[counts[d] for d in (-48,47,48,49)])
     print("strict",hits-counts[48],"absolute",sum(v for d,v in counts.items() if abs(d)>=48),
           "swapped",sum(v for d,v in counts.items() if d<=-48))
@@ -70,7 +78,7 @@ for cell in range(4):
 
 ## Full reproduction
 
-From the repository root run the following command using Python 3.13.5, NumPy 2.2.4 and SciPy 1.15.3. The first run took 16.5 s. A second run retaining the compressed records took 16.5 s and produced identical summary output. Compare the uncompressed digest because gzip headers can vary. The command creates an isolated run directory. The working tree may contain later reports, but the settings are those of b7e87f7.
+Use f90874e or later for the report and fixtures. From the repository root run the following command using Python 3.13.5, NumPy 2.2.4 and SciPy 1.15.3. The first run took 16.5 s. A second run retaining the compressed records took 16.5 s and produced identical summary output. Compare the uncompressed digest because gzip headers can vary. The command creates an isolated run directory. The working tree may contain later reports, but the settings are those of b7e87f7.
 
 ```sh
 set -e

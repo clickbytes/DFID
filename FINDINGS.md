@@ -5,7 +5,7 @@ Use the stable ID and the linked source together when compiling a report. Preser
 ## Highlights
 
 - **F054 · More photons can leave a source change unknowable.** In the [two-channel example](docs/TWO-BIN-SHIFT-LIMIT.md), independent shifts can reproduce both count distributions of a genuinely different pair.
-- **F053 · A correct sampler can reproduce an inadequate measurement.** All four [development cells](docs/COUNT-DEVELOPMENT.md) matched predictions while power and drift tolerance fell short.
+- **F053 · A sampler can pass its checks while the measurement misses its target.** All four [development cells](docs/COUNT-DEVELOPMENT.md) matched predictions while power and drift tolerance fell short.
 - **F010 · Calibration can dominate photon count.** Under the same differential wavelength error, quadrupling detections raised false alarms from 16% to 39%.
 - **F013 · The preferred physical readout changes with flux.** Four channels led at low counts and 32 at high counts in one read-noise scenario.
 - **F016 · A balanced control can miss a background error.** Include a pair with equal nonzero source contrast and unequal backgrounds.

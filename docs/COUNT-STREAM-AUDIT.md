@@ -38,11 +38,12 @@ A [binary control](STREAM-BIN-CONTROL.md) tests whether the relation survives a 
 
 ## Reproduce
 
-From the repository root at base 27f9379 use the SDK selected by the simulator (10.0.405 here). Save the following standalone diagnostic as `comparison.cs` in a fresh directory under `sim/runs`. Alternatively run the extraction command below from a checkout containing this document. The [recorded output](evidence/F051.txt) contains the runtime followed by the seeds or seed coordinates, first output per stream and both six-element hit counts for each arm in table order. The combined run took about 2.3 s including compilation.
+The experiment started at 27f9379. For the report and fixture use 328e860 or later. From the repository root use the SDK selected by the simulator (10.0.405 here). Save the following standalone diagnostic as `comparison.cs` in a fresh directory under `sim/runs`. Alternatively run the extraction command below from a checkout containing this document. The [recorded output](evidence/F051.txt) contains the runtime followed by the seeds or seed coordinates, first output per stream and both six-element hit counts for each arm in table order. The combined run took about 2.3 s including compilation.
 
 ```sh
 set -e
 cd sim
+mkdir -p runs
 d=$(mktemp -d runs/stream-audit.XXXXXX)
 sed -n '/^```csharp$/,/^```$/p' ../docs/COUNT-STREAM-AUDIT.md | sed '1d;$d' >"$d/comparison.cs"
 sdk=dotnet

@@ -24,11 +24,12 @@ For intuition, start with a uniform point U and an independent uniform step V on
 
 ## Replay
 
-From the repository root at base 328e860 use the F051 SDK and runtime. The [reference output](evidence/F052.txt) lists the generator coordinates, right counts, pair agreements and eight-way count per arm. Runtime was about 2.3 s including compilation. The prediction limits use SciPy 1.15.3.
+The experiment started at 328e860. Use e2de6c3 or later for the report and fixture. From the repository root use the F051 SDK and runtime. The [reference output](evidence/F052.txt) lists the generator coordinates, right counts, pair agreements and eight-way count per arm. Runtime was about 2.3 s including compilation. The prediction limits use SciPy 1.15.3.
 
 ```sh
 set -e
 cd sim
+mkdir -p runs
 d=$(mktemp -d runs/binary-audit.XXXXXX)
 sed -n '/^```csharp$/,/^```$/p' ../docs/STREAM-BIN-CONTROL.md | sed '1d;$d' >"$d/binary.cs"
 sdk=dotnet
