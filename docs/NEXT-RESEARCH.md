@@ -4,6 +4,8 @@ See the [proposed v0.5 console study](VIRTUAL-INSTRUMENT-PLAN.md) for the execut
 
 Start with a software comparison of two projected emission mixtures. The first decision is whether an instrument can distinguish a change in relative source contributions from changes in calibration, background and region selection. These are proposed experiments. Existing evidence is indexed in the [findings register](../FINDINGS.md). The [reference inventory](UPSTREAM-CONTRACTS.md) records optional readings. The links below pin the specific upstream revisions.
 
+The [spectral forecast guide](SPECTRAL-FORECASTS.md) links the count and calibration studies, including negative controls and a replay at a fixed revision.
+
 ## 1. Define the quantity being compared
 
 ASAP reports that weighting regions equally changed the sign of a calibration-order difference for eight of 19 PHANGS galaxies. That statistic concerns an abundance proxy. For DFID use a simpler control before interpreting a spectral comparison. [ASAP analysis](https://github.com/clickbytes/ASAP/blob/6d6c13436f10b9c886d2e9b2012d045adb5c9be1/docs/INFORMATION-DISTORTION.md)

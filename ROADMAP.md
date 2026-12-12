@@ -15,7 +15,7 @@ Now move the wavelength scale slightly on just one exposure. Two identical patch
 | Stage | Question | Evidence needed to move forward | Status |
 |---|---|---|---|
 | 1. Test the limits | Can different scenes give us the same data? | Pairs of known scenes that produce identical measurements, plus controls that can be distinguished | Demonstrated for selected [synthetic cases](FINDINGS.md#reconstruction-and-comparison) |
-| 2. Simulate an instrument | Which differences survive blur, background light and detector noise? | A graph of the smallest detectable difference against observing time for each setting | **Next** · [v0.5 plan](docs/VIRTUAL-INSTRUMENT-PLAN.md) |
+| 2. Simulate an instrument | Which differences survive blur, background light and detector noise? | A graph of the smallest detectable difference against observing time for each setting | [Model forecasts](docs/SPECTRAL-FORECASTS.md) available · [v0.5 plan](docs/VIRTUAL-INSTRUMENT-PLAN.md) |
 | 3. Check a camera | Does the model predict a new measurement after we set up the equipment again? | Measured noise, wavelength drift and results from mixtures hidden from the analysis | [Two-session pilot](docs/SPECTRAL-BENCH-PROTOCOL.md#first-runnable-pilot) designed |
 | 4. Test reliability | How often does the chosen setting miss a difference or invent one? | Independent trials with uncertainty bounds on both rates | [Validation design](docs/SPECTRAL-BENCH-PROTOCOL.md#planning-the-number-of-independent-trials) ready for pilot inputs |
 | 5. Try real observations | Do results hold across galaxies, instruments and sky conditions? | Eligible observations, matched resolution and a test on galaxies excluded from tuning | Data review can start now. [M31 candidate blocked](docs/ARCHIVE.md) |

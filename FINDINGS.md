@@ -59,6 +59,8 @@ These entries backfill the earlier studies. The [concept revision](docs/REVISION
 
 ## Exposure planning
 
+The [forecast guide](docs/SPECTRAL-FORECASTS.md) explains which results apply to each question and includes one replay command for F030–F050.
+
 | ID | Evidence | Finding and scope | Source |
 |---|---|---|---|
 | F030 | Exact count model | At D = 1 and 10 events/s, power dropped from 80.012% to 79.900% as the integer threshold increased from 390 to 391. The first crossing was 1352 s. Every tested second from 1355 through 1500 passed. | [Exposure grid](docs/SPECTRAL-PAIR-FORECAST.md#does-extra-time-always-preserve-the-first-passing-result) |
