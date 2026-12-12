@@ -81,6 +81,7 @@ These entries backfill the earlier studies. The [concept revision](docs/REVISION
 | F047 | Shift control | At opposite source shifts of ±0.10 line SD the aligned one-hour rule falsely declares an increase with probability ≥80.36% for one equal pair. Enclosing shifts up to 0.01 SD still certifies a 0.25 increase under the alternative. | [Shift robustness](docs/SHIFT-ROBUSTNESS.md#a-false-discovery-and-its-control) |
 | F048 | Four-bin score | At ±0.05 line SD, weighting the outer channels reduced the first certified difference from 0.20 to 0.10 with known shares and 0.56 to 0.49 with estimated shares under matched concentration bounds. At alignment it lost sensitivity. | [Channel weights](docs/FOUR-BIN-SCORE.md#finite-count-comparison) |
 | F049 | Offline channel design | At h = 0.05 line SD, separate edges for shift scoring and share estimation lowered the nominal sufficient contrast difference from 0.49 to 0.35. This compares one score family without read noise. | [Separate edges](docs/FOUR-BIN-SCORE.md#results-for-separate-edges) |
+| F050 | Finite spectral window | At ±4 line SD, retaining the original blank quota caps power at 3.28 × 10⁻⁷ (rounded). Updating quotas and probabilities gives a sufficient difference of 0.49 with six bins versus 0.61 with four. | [Detector window](docs/DETECTOR-WINDOW.md#results) |
 
 ## Recording and reuse
 
