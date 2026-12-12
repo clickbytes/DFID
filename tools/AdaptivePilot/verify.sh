@@ -39,6 +39,7 @@ check_run() {
 
 dotnet "$app" fixed "$work/fixed"
 check_run fixed "$adaptive"
+python3 -B "$lab/transfer_figure.py" | cmp - docs/figures/adaptive-transfer.svg
 if [[ $mode == quick ]]; then
     echo "PASS quick replay of the fixed comparison"
     exit 0

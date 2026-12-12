@@ -2,7 +2,7 @@
 
 The [one-hour study](../../docs/ADAPTIVE-RESULTS.md) compares a learned scheduler with simpler ways of allocating a fixed observing budget. A separate [feedback test](../../docs/FEEDBACK-PILOT.md) isolates the effect of seeing the penultimate exposure. The [resource study](../../docs/ADAPTIVE-BUDGET.md) varies elapsed time, count rates and background transfer. The [stability test](../../docs/ADAPTIVE-TRANSFER.md) asks when a true tie becomes a false win. All scenes are synthetic. This standalone console project has no dependency on the main simulator, submodules or external data.
 
-From the repository root on Linux, use Bash, GNU coreutils and .NET 10. The script uses `sim/.dotnet/dotnet` if installed, otherwise `dotnet` on PATH.
+From the repository root on Linux, use Bash, GNU coreutils, Python 3.11 or later and .NET 10. The script uses `sim/.dotnet/dotnet` if installed, otherwise `dotnet` on PATH.
 
 ```sh
 ./tools/AdaptivePilot/verify.sh quick
@@ -15,6 +15,8 @@ From the repository root on Linux, use Bash, GNU coreutils and .NET 10. The scri
 The reference environment is Linux x64, .NET SDK 10.0.405, runtime 10.0.16, Python 3.13.5, NumPy 2.2.4 and SciPy 1.15.3. Other numerical library versions can change the last digits of interval endpoints. Investigate any difference before changing expected outputs. No packages are installed by the script.
 
 Every invocation prints a fresh directory under `tools/AdaptivePilot/runs/`. It retains the raw transcripts there for inspection. The [pilot](../../docs/evidence/adaptive-v1/), [feedback](../../docs/evidence/feedback-v1/), [budget](../../docs/evidence/budget-v1/) and [transfer](../../docs/evidence/transfer-v1/) evidence directories contain the portable summaries and expected hashes. Replays use opened regression cases. They cannot provide another independent test or open the reserved v0.5 evaluation streams.
+
+To regenerate the [transfer figure](../../docs/figures/adaptive-transfer.svg) from its published CSV using only the Python standard library, run `python3 tools/AdaptivePilot/transfer_figure.py` and capture standard output. The quick check compares that output with the published SVG.
 
 ## Where a decision comes from
 

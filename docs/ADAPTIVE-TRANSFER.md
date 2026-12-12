@@ -47,6 +47,8 @@ There is only one crossing on each side. For |z| ≤ 0.15, twice the derivative 
 
 **At 105 minutes RatePair passed at zero and in both directions at 0.0025, 0.005 and 0.01. Both signs of 0.02 failed.** At 90 minutes even zero residual was inconclusive on fresh sessions. Neither sign of 0.0025 resolved the question, and both signs of 0.005 failed. This is a grid of fixed synthetic offsets. It does not certify a continuous tolerance or predict how often an instrument would drift that far.
 
+![Under the same synthetic drift, 105 minutes clears the success target through 0.01 line SD. Both durations fail at 0.02.](figures/adaptive-transfer.svg)
+
 Minimum correct includes unknowns in the denominator and takes the smaller value across all settings, distinct orders and signs at the indicated magnitude. The interval uses the minima of the simultaneous endpoints. Tie risk is the largest upper bound on naming a winner over the same settings and signs.
 
 | Elapsed | Absolute residual | Minimum correct | Simultaneous interval | Tie risk upper bound | Status |

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 606" role="img" aria-labelledby="title description">
+<title id="title">How much background drift can the schedule tolerate?</title>
+<desc id="description">Minimum success for the synthetic RatePair comparison with 75 and 25 percent source fractions.
+At 105 minutes, simultaneous lower bounds clear 80 percent for the four smallest tested residuals including 0.01.
+At 0.02 both schedules fall short. At 90 minutes even zero residual is inconclusive. The F078 results table gives all values.</desc>
+<rect width="980" height="606" rx="14" fill="#f7fafc"/>
+<g font-family="DejaVu Sans,sans-serif">
+<text x="27" y="40" text-anchor="start" font-size="27" font-weight="700" fill="#142e49">How much background drift can the schedule tolerate?</text>
+<text x="27" y="71" text-anchor="start" font-size="17" font-weight="400" fill="#41596d">Synthetic RatePair comparison   ·   75% and 25% source fractions   ·   16,384 sessions per cell</text>
+<text x="27" y="116" text-anchor="start" font-size="17" font-weight="700" fill="#142e49">Residual</text>
+<text x="27" y="139" text-anchor="start" font-size="16" font-weight="400" fill="#41596d">(line SD)</text>
+<text x="156" y="116" text-anchor="start" font-size="19" font-weight="700" fill="#142e49">Lowest correct ranking rate</text>
+<circle cx="804.00" cy="109" r="5.5" fill="#245d9b"/>
+<text x="804" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#245d9b">90 min</text>
+<path d="M913.00 102l7 7-7 7-7-7z" fill="#006b59"/>
+<text x="913" y="139" text-anchor="middle" font-size="17" font-weight="700" fill="#006b59">105 min</text>
+<rect x="16" y="152" width="948" height="54" rx="6" fill="#eaf1f7"/>
+<text x="27" y="185" text-anchor="start" font-size="18" font-weight="400" fill="#142e49">0</text>
+<text x="27" y="243" text-anchor="start" font-size="18" font-weight="400" fill="#142e49">0.0025</text>
+<rect x="16" y="268" width="948" height="54" rx="6" fill="#eaf1f7"/>
+<text x="27" y="301" text-anchor="start" font-size="18" font-weight="400" fill="#142e49">0.005</text>
+<text x="27" y="359" text-anchor="start" font-size="18" font-weight="400" fill="#142e49">0.01</text>
+<rect x="16" y="384" width="948" height="54" rx="6" fill="#eaf1f7"/>
+<text x="27" y="417" text-anchor="start" font-size="18" font-weight="400" fill="#142e49">0.02</text>
+<text x="27" y="475" text-anchor="start" font-size="18" font-weight="400" fill="#142e49">0.05</text>
+<path d="M156.00 151V497" stroke="#cbd8e1"/>
+<text x="156.00" y="521" text-anchor="middle" font-size="16" font-weight="400" fill="#41596d">40%</text>
+<path d="M269.00 151V497" stroke="#cbd8e1"/>
+<text x="269.00" y="521" text-anchor="middle" font-size="16" font-weight="400" fill="#41596d">50%</text>
+<path d="M382.00 151V497" stroke="#cbd8e1"/>
+<text x="382.00" y="521" text-anchor="middle" font-size="16" font-weight="400" fill="#41596d">60%</text>
+<path d="M495.00 151V497" stroke="#cbd8e1"/>
+<text x="495.00" y="521" text-anchor="middle" font-size="16" font-weight="400" fill="#41596d">70%</text>
+<path d="M608.00 151V497" stroke="#a13d19" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="608.00" y="521" text-anchor="middle" font-size="16" font-weight="700" fill="#a13d19">80%</text>
+<path d="M721.00 151V497" stroke="#cbd8e1"/>
+<text x="721.00" y="521" text-anchor="middle" font-size="16" font-weight="400" fill="#41596d">90%</text>
+<text x="608" y="137" text-anchor="middle" font-size="16" font-weight="700" fill="#a13d19">80% target</text>
+<path d="M603.99 170H631.53M603.99 164v12M631.53 164v12" stroke="#245d9b" stroke-width="2.5"/>
+<circle cx="617.99" cy="170" r="5.5" fill="#245d9b"/>
+<text x="804" y="185" text-anchor="middle" font-size="18" font-weight="700" fill="#245d9b">80.88%</text>
+<path d="M591.71 228H619.82M591.71 222v12M619.82 222v12" stroke="#245d9b" stroke-width="2.5"/>
+<circle cx="605.99" cy="228" r="5.5" fill="#245d9b"/>
+<text x="804" y="243" text-anchor="middle" font-size="18" font-weight="700" fill="#245d9b">79.82%</text>
+<path d="M571.28 286H600.27M571.28 280v12M600.27 280v12" stroke="#245d9b" stroke-width="2.5"/>
+<circle cx="585.98" cy="286" r="5.5" fill="#245d9b"/>
+<text x="804" y="301" text-anchor="middle" font-size="18" font-weight="700" fill="#245d9b">78.05%</text>
+<path d="M537.00 344H567.29M537.00 338v12M567.29 338v12" stroke="#245d9b" stroke-width="2.5"/>
+<circle cx="552.33" cy="344" r="5.5" fill="#245d9b"/>
+<text x="804" y="359" text-anchor="middle" font-size="18" font-weight="700" fill="#245d9b">75.07%</text>
+<path d="M453.28 402H486.00M453.28 396v12M486.00 396v12" stroke="#245d9b" stroke-width="2.5"/>
+<circle cx="469.77" cy="402" r="5.5" fill="#245d9b"/>
+<text x="804" y="417" text-anchor="middle" font-size="18" font-weight="700" fill="#245d9b">67.77%</text>
+<path d="M173.58 460H208.24M173.58 454v12M208.24 454v12" stroke="#245d9b" stroke-width="2.5"/>
+<circle cx="190.86" cy="460" r="5.5" fill="#245d9b"/>
+<text x="804" y="475" text-anchor="middle" font-size="18" font-weight="700" fill="#245d9b">43.08%</text>
+<path d="M676.39 188H699.87M676.39 182v12M699.87 182v12" stroke="#006b59" stroke-width="2.5"/>
+<path d="M688.40 181l7 7-7 7-7-7z" fill="#006b59"/>
+<text x="913" y="185" text-anchor="middle" font-size="18" font-weight="700" fill="#006b59">87.12%</text>
+<path d="M660.80 246H685.27M660.80 240v12M685.27 240v12" stroke="#006b59" stroke-width="2.5"/>
+<path d="M673.30 239l7 7-7 7-7-7z" fill="#006b59"/>
+<text x="913" y="243" text-anchor="middle" font-size="18" font-weight="700" fill="#006b59">85.78%</text>
+<path d="M646.45 304H671.77M646.45 298v12M671.77 298v12" stroke="#006b59" stroke-width="2.5"/>
+<path d="M659.37 297l7 7-7 7-7-7z" fill="#006b59"/>
+<text x="913" y="301" text-anchor="middle" font-size="18" font-weight="700" fill="#006b59">84.55%</text>
+<path d="M611.12 362H638.32M611.12 356v12M638.32 356v12" stroke="#006b59" stroke-width="2.5"/>
+<path d="M624.95 355l7 7-7 7-7-7z" fill="#006b59"/>
+<text x="913" y="359" text-anchor="middle" font-size="18" font-weight="700" fill="#006b59">81.50%</text>
+<path d="M539.24 420H569.45M539.24 414v12M569.45 414v12" stroke="#006b59" stroke-width="2.5"/>
+<path d="M554.53 413l7 7-7 7-7-7z" fill="#006b59"/>
+<text x="913" y="417" text-anchor="middle" font-size="18" font-weight="700" fill="#006b59">75.27%</text>
+<path d="M250.47 478H285.46M250.47 472v12M285.46 472v12" stroke="#006b59" stroke-width="2.5"/>
+<path d="M267.97 471l7 7-7 7-7-7z" fill="#006b59"/>
+<text x="913" y="475" text-anchor="middle" font-size="18" font-weight="700" fill="#006b59">49.91%</text>
+<text x="27" y="560" text-anchor="start" font-size="16" font-weight="400" fill="#41596d">Each mark shows the worst result across both candidate orders, background settings and drift signs.</text>
+<text x="27" y="584" text-anchor="start" font-size="16" font-weight="400" fill="#41596d">Bars show simultaneous 95% intervals. Unknown counts as a miss. The study also checks true ties.</text>
+</g>
+</svg>
