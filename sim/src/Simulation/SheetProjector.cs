@@ -15,12 +15,7 @@ public sealed class SheetProjector : IProjector
         for (int i = 0; i < pixels; i++) volume[offset + i] = random.Next(1, 10);
 
         var image = new int[pixels];
-        for (int i = 0; i < pixels; i++)
-        {
-            int sum = 0;
-            for (int z = 0; z < side; z++) sum += volume[z * pixels + i];
-            image[i] = sum;
-        }
+        ProjectionKernel.Project(side, volume, image);
         // Separate idealized foreground probe, outside the projection workload.
         int? probe = marker ? volume.Take(pixels).Sum() : null;
         return (new(side, image, probe), new(side, side * side * sizeof(int), side * side, side * sizeof(int)));

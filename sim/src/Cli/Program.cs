@@ -11,6 +11,7 @@ dfid observe SIDE SEED near|far image|probe NEW_DIRECTORY
 dfid reconstruct OBSERVATION
 dfid evaluate TRUTH ESTIMATE
 dfid replay TRACE MACHINE serial|des
+dfid calibrate PROTOCOL
 """;
 
 try
@@ -18,6 +19,7 @@ try
     switch (args)
     {
         case ["--help"]: Console.WriteLine(usage); break;
+        case ["calibrate", var protocol]: DFID.Sim.Cli.CalibrationCommand.Run(protocol); break;
         case ["geometry", "--scenario", var path, "--format", "json"]:
             Console.WriteLine(Json(new CalculateGeometry(StaticAlignedGeometry.Calculate).Run(Scenario(path))));
             break;
