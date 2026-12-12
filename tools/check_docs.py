@@ -19,7 +19,7 @@ def owned_files(pattern):
 for p in owned_files("*.json"):
     try: json.loads(p.read_text(encoding="utf-8"))
     except Exception as e: errors.append(f"{p}: {e}")
-for p in root.glob("assets/*.svg"):
+for p in owned_files("*.svg"):
     try:
         e=ET.parse(p).getroot()
         ns="{http://www.w3.org/2000/svg}"
