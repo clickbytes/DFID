@@ -14,6 +14,7 @@ The shared workflow applies to every agent, including [Claude Code](CLAUDE.md). 
 
 | Change | Durable record |
 |---|---|
+| Milestone or next decision changes | [Roadmap](ROADMAP.md), with the supporting result and current status |
 | New question or revised priority | [Research programme](docs/RESEARCH-PROGRAMME.md) or [next research](docs/NEXT-RESEARCH.md), linked to the study protocol |
 | Assumptions, parameter grid or decision rule | Study protocol, with a new revision for changed evaluation conditions |
 | Result, failed control, null result or reversal | Study report with reproduction evidence and a row in [FINDINGS.md](FINDINGS.md#recording-and-reuse) |

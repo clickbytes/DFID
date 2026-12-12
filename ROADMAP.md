@@ -1,0 +1,47 @@
+# DFID roadmap
+
+**Can we find regions of other galaxies that resemble the neighbourhood of the Sun?** To compare them fairly, we need to know which differences come from the regions themselves and which come from the way we observe them.
+
+**We are here — testing the measurement in software.** The console simulator has completed its first three series of synthetic studies. A separate Python calculation has checked four spectral examples. The next milestone is to reproduce those examples in the .NET simulator and map how small a difference the instrument can detect. [Current results](docs/V04-RESULTS.md) · [Count check](docs/NEXT-RESEARCH.md#independent-count-check)
+
+## What we are looking for
+
+Imagine two patches of sky with the same total brightness. In one patch, two sources contribute equally. In the other, one supplies 62.5% of the light and the other 37.5%. A single brightness reading gives the same answer for both. Splitting light by wavelength can reveal the difference if the sources have distinct spectral features.
+
+Now move the wavelength scale slightly on just one exposure. Two identical patches can appear different. Our immediate question is **how small a real difference can we distinguish from that measurement error, in a given observing time?**
+
+## From a simulated sky to an astronomical comparison
+
+| Stage | Question | Evidence needed to move forward | Status |
+|---|---|---|---|
+| 1. Test the limits | Can different scenes give us the same data? | Pairs of known scenes that produce identical measurements, plus controls that can be distinguished | Demonstrated for selected [synthetic cases](FINDINGS.md#reconstruction-and-comparison) |
+| 2. Simulate an instrument | Which differences survive blur, background light and detector noise? | A graph of the smallest detectable difference against observing time for each setting | **Next** · [v0.5 plan](docs/VIRTUAL-INSTRUMENT-PLAN.md) |
+| 3. Check a camera | Does the model predict a new measurement after we set up the equipment again? | Measured noise, wavelength drift and results from mixtures hidden from the analysis | [Two-session pilot](docs/SPECTRAL-BENCH-PROTOCOL.md#first-runnable-pilot) designed |
+| 4. Test reliability | How often does the chosen setting miss a difference or invent one? | Independent trials with uncertainty bounds on both rates | [Validation design](docs/SPECTRAL-BENCH-PROTOCOL.md#planning-the-number-of-independent-trials) ready for pilot inputs |
+| 5. Try real observations | Do results hold across galaxies, instruments and sky conditions? | Eligible observations, matched resolution and a test on galaxies excluded from tuning | Data review can start now. [M31 candidate blocked](docs/ARCHIVE.md) |
+| 6. Compare environments | Which regions resemble the Solar neighbourhood, and which properties drive that conclusion? | A ranked comparison that shows uncertainty, missing measurements and sensitivity to assumptions | [Synthetic ranking controls](docs/FINGERPRINT-EVIDENCE-PLAN.md) available |
+| 7. Study change over time | How much could the ranking change between the time the light left and a shared comparison date? | A range of model predictions that includes uncertainty in how each region evolves | [Synthetic time study](docs/EPOCH-UNCERTAINTY-RESULTS.md) available |
+
+**Computing in parallel.** We can measure memory use and execution time on the existing CPU workloads now. Once the measurement passes its accuracy tests, replay the same workload on candidate systems and include data transfer time. Choose hardware only when it preserves the scientific result and resolves a measured bottleneck. [Machine studies](FINDINGS.md#archived-controls-and-machine-results)
+
+## What could change our direction?
+
+| If we see this | What we do next |
+|---|---|
+| Identical mixtures appear different when the wavelength scale moves | Measure a reference line alongside the sources and test the correction on a new session. |
+| Faint signals get harder to recover as we read more channels | Compare grouping light before electronic readout with combining samples afterward. |
+| Two regions change rank when we change the weights | Show both comparisons. Total light gives brighter regions more influence. An average across regions gives each region an equal vote. |
+| Swapping the order of emitters leaves the spectrum identical | Report distance ordering as unknown and look for an independent distance measurement. |
+| A match disappears once we include uncertainty | Report which missing measurement could distinguish the candidates, or leave them tied. |
+
+## How to judge the next milestone
+
+The proposed screening target is to **detect at least 80 in 100 real differences** of the specified size and **raise at most 5 false alarms in 100 comparisons of equal mixtures**. These are rates we want to support with independent trials and confidence bounds. The first bench pilot estimates the noise and drift needed to plan that validation.
+
+The next report should show a detection curve, a false-alarm curve and one example where the system correctly says **unknown**. A failed test should identify which assumption broke and what measurement could resolve it. [Detailed acceptance criteria](docs/NEXT-RESEARCH.md)
+
+## Reading the results
+
+A **fingerprint** is a short list of comparable properties, such as the mix of stars, dust and gas, with uncertainty attached to each. A missing measurement stays unknown. We see each region at the time its light was emitted. Comparing regions at a common date adds assumptions about their evolution. [Fingerprint definition](docs/FINGERPRINTS.md) · [Time model](docs/TEMPORAL-RECONSTRUCTION.md)
+
+Use the [findings register](FINDINGS.md) for individual results, the [research programme](docs/RESEARCH-PROGRAMME.md) for study design and the [concept graph](docs/GRAPH-PLAN.md) for longer-term options. Update the status and evidence link here whenever a milestone changes.

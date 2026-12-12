@@ -1,5 +1,7 @@
 # DFID.Sim research programme
 
+Start with the [roadmap](../ROADMAP.md) for the current milestone and the decisions ahead.
+
 See the [prioritized experiments and evidence](NEXT-RESEARCH.md) for the next measurement decisions.
 
 See the [findings register](../FINDINGS.md) for citable results, limits and supporting reports.

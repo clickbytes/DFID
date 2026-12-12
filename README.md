@@ -6,7 +6,7 @@
 
 DFID is a conceptual computational observatory that combines calibrated astronomical measurements, time-indexed volumetric representations, physical evolution models and probabilistic inference. Its primary mission is to identify galactic environments with comparable structural, chemical, dynamical and evolutionary fingerprints, especially analogues of our Solar neighbourhood. A reference-epoch reconstruction of distant matter is a **model-conditioned forecast**, not an observation of the distant present.
 
-[Findings](FINDINGS.md) · [Research priorities](docs/NEXT-RESEARCH.md) · [Virtual instrument plan](docs/VIRTUAL-INSTRUMENT-PLAN.md)
+[Roadmap](ROADMAP.md) · [Findings](FINDINGS.md) · [Research priorities](docs/NEXT-RESEARCH.md) · [Virtual instrument plan](docs/VIRTUAL-INSTRUMENT-PLAN.md)
 
 **Concept v0.2 · 2026-12-12 · No DFID observatory has been built; no validated remote-present prediction system or new physical law is asserted.**
 
