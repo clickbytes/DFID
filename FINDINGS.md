@@ -121,6 +121,8 @@ The [forecast guide](docs/SPECTRAL-FORECASTS.md) explains which results apply to
 |---|---|---|---|
 | F064 | Synthetic fixed schedules | Under measured blank subtraction, spending longer on the higher background changed worse-order success from 46.85% to 50.54% at unequal fractions and from 89.97% to 85.67% at equal fractions. | [One-hour test](docs/ADAPTIVE-RESULTS.md#f064--paying-for-the-background) |
 | F065 | Symmetry failure | With opposite background offsets, assuming symmetry declared winners on 53.15% of true ties against 1.27% with measured blank subtraction in one unequal-share setting. | [Paired calibration](docs/ADAPTIVE-RESULTS.md#f065--the-cost-of-assuming-symmetry) |
+| F066 | Schedule equivalence | On 110,592 selection sessions the learned split matched the rate rule. Reversing the order of the same extra exposures changed no final decision under stationary prefix coupling. | [Allocation check](docs/ADAPTIVE-RESULTS.md#f066--what-the-simpler-policies-learned) |
+| F067 | Policy selection | Worst-cell success was 62.52% for Monte Carlo and 62.92% for a one-step policy. The latter was selected from 26 comparators. These are development results. | [Selection comparison](docs/ADAPTIVE-RESULTS.md#f067--does-the-second-decision-help) |
 
 ## Recording and reuse
 

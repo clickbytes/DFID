@@ -76,3 +76,44 @@ python3 -B "$lab/policy_audit.py" "$work/train"
 diff docs/evidence/adaptive-v1/train.sha256 "$work/train/SHA256SUMS"
 diff docs/evidence/adaptive-v1/policy.csv "$work/train/policy.csv"
 ```
+
+## F066 · What the simpler policies learned
+
+**Selection data.** The 27 separate cells put both rate-based allocation and learning on the same recorded inputs. The learned split chose equal time if the blank rates were close and otherwise spent more time on the higher background. It made exactly the same choices as RateSplit on all 110,592 sessions.
+
+After the two initial science exposures, RatePair made one more science measurement on each path for similar backgrounds. When the measured blank rates differed by more than 12.5 events/s it spent **both remaining slots on the brighter background path**, one on the blank and one on the region. LearnedPair chose the reverse order in all 73,728 sessions with unequal levels. Variance also changed the order relative to RatePair in 92,238 sessions. Neither changed any final decision. With stationary independent increments coupled by cumulative exposure and equal overheads, action order alone cannot improve a result computed on the same totals. The observation can matter when a policy changes the final allocation in response to it.
+
+## F067 · Does the second decision help?
+
+**Selection data.** Out of 26 comparators, Myopic had the highest minimum correct rate across the 18 unequal cells while satisfying the observed error limits. It maximises the immediate training reward conditional on the observed state. The Monte Carlo learner credits both actions with the final reward. Both use the same measured estimator. The screen selects a comparator even when all methods fall short of the desired accuracy.
+
+| Policy | Minimum correct | Mean correct | Maximum wrong | Maximum winner on tie |
+|---|---:|---:|---:|---:|
+| Equal, best fixed four-exposure split | 46.66% | 62.01% | 0% | 1.68% |
+| Fixed01, best fixed six-exposure pair | 46.56% | 62.00% | 0% | 1.68% |
+| RateSplit or LearnedSplit | 49.68% | 64.39% | 0.02% | 1.64% |
+| RatePair, LearnedPair or Variance | 62.33% | 72.23% | 0% | 1.42% |
+| Myopic | 62.92% | 72.77% | 0% | 1.61% |
+| MonteCarlo | 62.52% | 72.14% | 0% | 1.59% |
+| MonteCarlo with penalty 1 | 62.89% | 72.72% | 0% | 1.61% |
+| MonteCarlo with penalty 12 | 62.52% | 72.15% | 0% | 1.51% |
+| Independent training replicate 1 | 62.84% | 72.64% | 0% | 1.64% |
+| Independent training replicate 2 | 62.79% | 72.65% | 0% | 1.64% |
+
+The minimum counts on 4,096 sessions were 2,577 for Myopic and 2,561 for MonteCarlo. The 0.39 percentage point difference compares minima that occurred in different cells. They chose different ordered actions in 54,469 sessions but the final decisions differed in only 1,868. The mean is uniform over the 18 distinct-pair cells. Errors on ties take the maximum across the nine tie cells. All comparisons retain unknown outcomes.
+
+**Decision.** Freeze Myopic as the primary comparator and keep the original MonteCarlo policy. Include RatePair and Equal to separate the value of measuring a background again from the value of learning. No selection result counts as an independent performance claim. The exploratory comparison does not yet support replacing a simple rule with reinforcement learning.
+
+### Selection replay
+
+The policy and selection code were frozen at b472291. The [complete table](evidence/adaptive-v1/select.csv) includes all schedules and the number of sessions using each plan. Each binary row contains the 18 exposure pairs as in the fixed comparison and then two bytes per policy, plan and answer in CSV order. A plan number from 0 to 15 is four times the first action plus the second action. Numbers 16 to 18 mean equal time, A longer and B longer. The [selection hashes](evidence/adaptive-v1/select.sha256) include the policy identifier. On the same host the run took 1.61 s and the audit 0.92 s. All 3,428,352 plans and decisions and all 837 aggregates matched. Maximum absolute standardised mean and variance errors were 3.1567 and 3.4288. All sessions ran.
+
+After the [training replay](#training-record), run the following from the repository root. The summary script was added after the selection run.
+
+```sh
+dotnet "$app" select "$work/train/policy.csv" "$work/select"
+python3 -B "$lab/policy_audit.py" "$work/select"
+python3 -B "$lab/compare.py" "$work/select"
+diff docs/evidence/adaptive-v1/select.sha256 "$work/select/SHA256SUMS"
+diff docs/evidence/adaptive-v1/select.csv "$work/select/select.csv"
+```
