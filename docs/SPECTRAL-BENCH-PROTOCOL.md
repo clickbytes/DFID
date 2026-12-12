@@ -2,6 +2,24 @@
 
 Estimate how much contrast between two overlapping spectral components survives detector read noise and wavelength drift. The pilot measures three separate effects within the same apparatus. The photon-transfer acquisition measures the detector. Single-source acquisitions measure the spectral response and calibration. Known mixtures test prediction on held-out sessions. This is a draft for a future bench session.
 
+## First runnable pilot
+
+Assign the first two sessions to model development and transfer diagnosis. Use one fixed gain, one detector location pair and two optical settings. Choose actual exposure and illumination levels from the observed linear range. Record every setting as measured or proposed in the capture manifest.
+
+| Session | Block | Count |
+|---|---|---:|
+| 1 | Darks, five exposure settings and 30 frames each | 150 frames |
+| 1 | Flat pairs, 12 intensity settings and 20 pairs each | 480 frames |
+| 1 | Source A alone, source B alone, blank and reference, with four repeats in each optical setting | 32 frames |
+| 2 | Repeat the 32 spectral baseline frames under a fresh setup | 32 frames |
+| 2 | Eight zero-contrast pairs and eight shifted pairs per optical setting | 32 pairs, 64 frames |
+
+This starter version assumes the two regions in a comparison require separate frames. It uses 694 development frames and 64 scored mixture frames. Capture matched darks and extra reference frames in session two if the measured drift demands them, and account for them in elapsed time. The four baseline repeats diagnose gross deviations and leave precision calibration to the count budgets below.
+
+For the first session, estimate the count variance and spatial covariance before selecting a camera mode. For the second, freeze the detector and wavelength model from session one for the primary transfer score. Report any calibration update evaluated on the same second-session data as exploratory. Use the matched-mixture frames to track how null and alternative scores separate. Eight pairs in each truth class cannot certify the 5% false-alarm target. Even with zero false alarms the exact one-sided 95% upper bound is about 31%. Use the resulting measurements to set the budget for a separate validation.
+
+Calculate the schedule using the measured exposure durations, dead time and switching costs. For example, 150 darks at an average 2 s live time, 480 flats at 0.2 s, 128 spectral and mixture frames at 5 s, and 0.5 s of read overhead per frame give approximately 23.6 minutes across the two sessions before optical changes and settling. This is a timing illustration. Faint or strongly attenuated settings can require much longer exposures.
+
 ## Acquisition order
 
 | Stage | Capture | Result |
