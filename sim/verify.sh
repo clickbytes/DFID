@@ -42,3 +42,4 @@ python3 tests/noise.py
 python3 tests/overlap.py
 python3 tests/stratified_coverage.py
 python3 tests/epoch_uncertainty.py
+python3 -B tests/cost_frontier.py
