@@ -373,3 +373,34 @@ for gain_error in (0., .00075, .002, .005):
     time = z**2 * 4.5 / (delta - 2 * rate_bound)**2
     print(gain_error, rate_bound, round(time))
 ```
+
+## Spectral channel leakage
+
+Suppose each detected event has independent probability ε of being assigned to the other wavelength bin after the ideal split. The recorded right rate fraction becomes q = ε + (1−2ε)p. Photon totals are conserved. This model applies to photon redistribution or randomized classification. Electronic coupling between simultaneous pixel readouts instead calls for a separate signal and covariance model.
+
+Use the fixed-time Skellam comparison with D = 2, two total events per second per aperture, a residual shift bound of 0.025 line SD and the original contrast. The symmetric leakage leaves the aligned reference fraction at one half and shrinks both the contrast and the response to calibration drift.
+
+| Misclassification probability ε | First passing live time | Increase over no leakage |
+|---:|---:|---:|
+| 0% | 1160 s | — |
+| 2.5% | 1280 s | 10% |
+| 5% | 1431 s | 23% |
+| 10% | 1806 s | 56% |
+
+The normal approximation predicts a time multiplier of 1/(1−2ε)². This gives a screening estimate before running the exact count test. If the two leakage probabilities differ, use q = εₗᵣ + (1−εₗᵣ−εᵣₗ)p. Even with p = 0.5 the bin difference can move. A difference of that directional asymmetry between apertures can consume the differential bias budget, in addition to the loss of contrast.
+
+Acquire each spectral source alone at each position to estimate empirical response columns. A measurement of the actual line wings and optical blur is part of each column. To attribute an extra leakage term, compare with a separately characterized direct extraction or a narrower wavelength reference. Use the measured response directly when predicting held-out mixtures. Avoid applying the same optical blur both in the templates and as an additional leakage correction.
+
+```python
+seconds = np.arange(1, 2001)
+for leakage in (0., .025, .05, .10):
+    def redistributed_counts(contrast, offset):
+        p = right_probability(2, contrast, offset)
+        q = leakage + (1 - 2 * leakage) * p
+        return skellam(2 * seconds * (q + .5), 2 * seconds * (1.5 - q))
+
+    threshold = redistributed_counts(0, .025).isf(.05) + 1
+    power = redistributed_counts(.25, -.025).sf(threshold - 1)
+    first = np.flatnonzero(power >= .8)[0]
+    print(leakage, seconds[first])
+```
