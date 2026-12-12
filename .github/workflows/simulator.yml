@@ -15,6 +15,7 @@ jobs:
       - run: python3 tools/check_references.py
       - run: ./sim/verify.sh
       - run: python3 tools/check_depth_channel_design.py --simulate --cli ./sim/dfid
+      - run: python3 tools/check_fingerprint_covariance.py
       - run: ./sim/volume.sh runs/volumes
       - run: ./sim/depth.sh runs/depth
       - run: ./sim/research.sh development runs/ci
