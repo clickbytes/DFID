@@ -220,3 +220,32 @@ for unavailable in (0., .01, .025, .05, .10):
     conservative = detected * binom.cdf(8, 312, false_alarm + unavailable)
     print(f"{power:.2%}", f"{operational:.2%}", f"{conservative:.3%}")
 ```
+
+## Selection among readout and optical modes
+
+Use the starter sessions to compare optical settings and offline channel groupings. Then freeze the choice of one confirmatory condition before acquiring its validation data. Offline groupings of the same raw frames are paired treatments. Do not select the best observed validation condition and reuse its unadjusted confidence bounds.
+
+If the study needs simultaneous claims for M conditions, allocate 0.05/(2M) to each one-sided bound. The union bound holds even if modes share raw captures. The following sensitivity calculation assumes independent null and alternative comparisons within each condition and true rates of 2% false alarms and 90% power. It targets at least 80% chance that an individual condition passes both of its adjusted bounds.
+
+| Confirmatory conditions M | Trials per class per condition | Maximum false alarms | Minimum detections | Per-condition chance to pass |
+|---:|---:|---:|---:|---:|
+| 1 | 312 | 8 | 264 | 82.3% |
+| 2 | 363 | 9 | 308 | 80.4% |
+| 6 | 484 | 12 | 411 | 82.3% |
+| 12 | 536 | 13 | 456 | 80.8% |
+
+For two optical settings and three offline groupings per setting, the six-condition option requires 484 comparisons per class per optical setting if all three groupings can reuse each setting's frames. The sample size applies to the marginal chance to pass in a single condition. The probability that all conditions pass depends on their joint outcomes. If that is the objective, design the study to that joint target.
+
+```python
+for modes in (1, 2, 6, 12):
+    alpha = .05 / (2 * modes)
+    for n in range(1, 5000):
+        maximum_false = int(binom.ppf(alpha, n, .05))
+        if binom.cdf(maximum_false, n, .05) > alpha:
+            maximum_false -= 1
+        minimum_true = int(binom.isf(alpha, n, .80)) + 1
+        chance = binom.cdf(maximum_false, n, .02) * binom.sf(minimum_true - 1, n, .90)
+        if chance >= .8:
+            print(modes, n, maximum_false, minimum_true, f"{chance:.1%}")
+            break
+```
