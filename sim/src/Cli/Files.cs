@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using DFID.Sim.Core;
@@ -25,6 +26,9 @@ internal static class Files
     public static T Parse<T>(byte[] bytes) =>
         JsonSerializer.Deserialize<T>(bytes, Options) ?? throw new JsonException("Null input.");
     public static string Json<T>(T value) => JsonSerializer.Serialize(value, Options);
+
+    public static string JsonDigest<T>(T value) =>
+        Convert.ToHexStringLower(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(value, Options)));
 
     private record Fixture(string Schema, bool Synthetic, string Frame, double SideLy, double CenterDistanceLy,
         double ReceptionYear, double ReferenceCoordinateYear)

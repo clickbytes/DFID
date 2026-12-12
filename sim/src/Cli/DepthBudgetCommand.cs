@@ -3,7 +3,6 @@ using DFID.Sim.Simulation;
 using System.Diagnostics;
 using System.Globalization;
 using System.Security.Cryptography;
-using System.Text;
 
 namespace DFID.Sim.Cli;
 
@@ -60,17 +59,15 @@ internal static class DepthBudgetCommand
                     int k = arm.Slabs;
                     double sd = arm.NoiseSd;
                     var observed = VolumeGenerator.Observe(truth, p.Side, k, seed, sd, 0);
-                    static string Hash(double?[] values) =>
-                        Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(Files.Json(values))));
-                    var hash = Hash(observed);
+                    var hash = Files.JsonDigest(observed);
                     baselineTime.Start();
                     var baseline = VolumeInference.Infer(p.Side, k, observed, sd);
                     baselineTime.Stop();
-                    if (Hash(observed) != hash) throw new InvalidOperationException("Baseline changed observations.");
+                    if (Files.JsonDigest(observed) != hash) throw new InvalidOperationException("Baseline changed observations.");
                     sparseTime.Start();
                     var fit = SparseInference.Infer(p.Side, k, observed, sd);
                     sparseTime.Stop();
-                    if (Hash(observed) != hash) throw new InvalidOperationException("Sparse fit changed observations.");
+                    if (Files.JsonDigest(observed) != hash) throw new InvalidOperationException("Sparse fit changed observations.");
                     rows.Add(new(seed, scene, name, k, sd, hash,
                         fit.Weight ?? throw new InvalidOperationException("Missing fit."), fit.Iterations,
                         DepthScore.Evaluate(p.Side, k, truth, baseline),

@@ -17,6 +17,7 @@ internal static class ExperimentCommands
         dfid experiment sparse OBSERVATIONS
         dfid experiment allocation REFERENCE_SD SETUP READ_FRACTION BUDGET
         dfid experiment global PROTOCOL NEW_DIRECTORY
+        dfid experiment curve PROTOCOL NEW_DIRECTORY
         dfid experiment budget PROTOCOL NEW_DIRECTORY
         dfid experiment host-locality PROTOCOL
         dfid experiment host-locality-check
@@ -39,6 +40,7 @@ internal static class ExperimentCommands
             case ["experiment","allocation", var sd, var setup, var fraction, var budget]:
                 DepthBudgetCommand.Preview(sd, setup, fraction, budget); break;
             case ["experiment","global", var globalSource, var globalResult]: GlobalCalibrationCommand.Run(globalSource, globalResult); break;
+            case ["experiment","curve", var curveFile, var curveDir]: BudgetCurveCommand.Run(curveFile, curveDir); break;
             case ["experiment","budget", var source, var folder]:
                 DepthBudgetCommand.Run(source, folder); break;
             case ["experiment","host-locality", var locality]: HostLocalityCommand.Run(locality); break;

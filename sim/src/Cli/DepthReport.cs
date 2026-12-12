@@ -37,6 +37,21 @@ internal static class DepthReport
         foreach (var s in new[] { c.Column, c.Four })
             yield return FormattableString.Invariant($"| {c.Name} | {s.Slabs} | {s.MeanWeight:F5} | {Gain(s.StructuredGain)} | {Percent(s.Baseline.Low)} | {Percent(s.Sparse.Low)} | {Percent(s.Baseline.Other)} | {Percent(s.Sparse.Other)} |");
         yield return "";
+        yield return "## Matched four-layer diagnostics";
+        yield return "";
+        yield return "| Scene | Uniform RMSE | Sparse RMSE |";
+        yield return "|---|---:|---:|";
+        foreach (var pair in primary.Baseline.RmseByScene)
+            yield return FormattableString.Invariant($"| {pair.Key} | {pair.Value:F6} | {primary.Sparse.RmseByScene[pair.Key]:F6} |");
+        yield return "";
+        yield return "Mean interval scores combine width and a penalty for misses. Lower is better.";
+        yield return "";
+        yield return "| True mean | Uniform score | Sparse score |";
+        yield return "|---|---:|---:|";
+        static string Score(IntervalScore s) => s.MeanScore?.ToString("F6", CultureInfo.InvariantCulture) ?? "UNKNOWN";
+        yield return $"| Below 0.01 | {Score(primary.Baseline.Low)} | {Score(primary.Sparse.Low)} |";
+        yield return $"| At least 0.01 | {Score(primary.Baseline.Other)} | {Score(primary.Sparse.Other)} |";
+        yield return "";
         yield return "## Exploratory depth contrasts";
         yield return "";
         yield return "Positive gain favors four layers over one for the same estimator. The extra condition spends four times as much on four layers. " +

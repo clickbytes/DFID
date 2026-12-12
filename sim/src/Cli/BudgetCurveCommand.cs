@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Security.Cryptography;
-using System.Text;
 using DFID.Sim.Application;
 using DFID.Sim.Simulation;
 
@@ -18,9 +17,7 @@ internal static class BudgetCurveCommand
         var protocol = Files.Parse<BudgetCurveProtocol>(raw);
         RunDirectory.Stage(destination, path =>
         {
-            static string Hash(double?[] values) =>
-                Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(Files.Json(values))));
-            var rows = BudgetCurveCases.Generate(protocol, Hash).ToArray();
+            var rows = BudgetCurveCases.Generate(protocol, Files.JsonDigest).ToArray();
             var result = BudgetCurveStudy.Review(protocol, rows);
             var output = new RunDirectory(path);
             output.Save("experiment", new { protocol, protocolSha256 = Digest, provenance = VolumeProvenance.Capture(),

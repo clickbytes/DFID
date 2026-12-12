@@ -1,7 +1,6 @@
 using DFID.Sim.Application;
 using DFID.Sim.Simulation;
 using System.Security.Cryptography;
-using System.Text;
 
 namespace DFID.Sim.Cli;
 
@@ -31,11 +30,9 @@ internal static class GlobalCalibrationCommand
 
     private static GlobalCase Score(int side, GlobalExposure e)
     {
-        static string Hash(double?[] data) =>
-            Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(Files.Json(data))));
-        string digest = Hash(e.Readings);
+        string digest = Files.JsonDigest(e.Readings);
         var estimate = GlobalInference.Infer(side, e.Slabs, e.Readings, e.IndependentSd, e.OffsetSd);
-        if (Hash(e.Readings) != digest) throw new InvalidOperationException("Measurement mutation.");
+        if (Files.JsonDigest(e.Readings) != digest) throw new InvalidOperationException("Measurement mutation.");
         return new(e.Seed, e.Scene, e.Slabs, e.IndependentSd, e.OffsetSd, e.Truth, digest, estimate);
     }
 

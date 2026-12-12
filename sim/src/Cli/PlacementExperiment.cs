@@ -1,5 +1,3 @@
-using System.Security.Cryptography;
-using System.Text;
 using DFID.Sim.Machine;
 
 namespace DFID.Sim.Cli;
@@ -42,7 +40,7 @@ internal static class PlacementExperiment
         var trials = variants.Select(variant =>
         {
             var result = new PlacementStudy(variant.Parameters).Run(trace);
-            string hash = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(Files.Json(trace))));
+            string hash = Files.JsonDigest(trace);
             return new Replay(variant.Resource, hash, result);
         }).ToArray();
         if (trials.Any(t => t.TraceSha256 != trials[0].TraceSha256 ||
