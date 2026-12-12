@@ -14,7 +14,6 @@ public static class VolumeInference
             throw new ArgumentException("Expected 1 or 4 equal slabs, a matching array and finite nonnegative SD.");
 
         int count = observations.Length;
-        int area = side * side;
         var estimate = new VolumeEstimate(new double?[count], new double?[count], new double?[count],
             new double?[count], new string[count]);
         for (int i = 0; i < count; i++)
@@ -42,19 +41,23 @@ public static class VolumeInference
             }
         }
 
-        // Equal thickness cancels. Normalize posterior expected intensities only on complete rays.
-        if (slabs > 1)
-        {
-            for (int ray = 0; ray < area; ray++)
-            {
-                double? total = 0;
-                for (int j = ray; j < count; j += area) total += estimate.Mean[j];
-                if (total is > 0)
-                    for (int j = ray; j < count; j += area)
-                        estimate.NearProbability[j] = estimate.Mean[j] / total;
-            }
-        }
+        NormalizeShares(side, slabs, estimate);
         return estimate;
+    }
+
+    // Equal thickness cancels. Normalize posterior expected intensities only on complete rays.
+    internal static void NormalizeShares(int side, int slabs, VolumeEstimate estimate)
+    {
+        if (slabs == 1) return;
+        int area = side * side, count = estimate.Mean.Length;
+        for (int ray = 0; ray < area; ray++)
+        {
+            double? total = 0;
+            for (int j = ray; j < count; j += area) total += estimate.Mean[j];
+            if (total is > 0)
+                for (int j = ray; j < count; j += area)
+                    estimate.NearProbability[j] = estimate.Mean[j] / total;
+        }
     }
 
     /// <summary>Opposite extreme allocations along one slab, ordered from near to far.</summary>
