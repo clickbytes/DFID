@@ -1,0 +1,6 @@
+{
+  "device": {"name":"synthetic-cpu","bytes_per_ns":32,"latency_ns":80,"ops_per_ns":4,"launch_ns":10,"lanes":4},
+  "read_capacity": 4,
+  "write_capacity": 2,
+  "banks": 2
+}

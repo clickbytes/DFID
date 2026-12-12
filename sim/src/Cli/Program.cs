@@ -17,6 +17,7 @@ try
 {
     switch (args)
     {
+        case ["machine", ..]: DFID.Sim.Cli.MachineCommands.Run(args); break;
         case ["--help"]: Console.WriteLine(usage); break;
         case ["geometry", "--scenario", var path, "--format", "json"]:
             Console.WriteLine(Json(new CalculateGeometry(StaticAlignedGeometry.Calculate).Run(Scenario(path))));
