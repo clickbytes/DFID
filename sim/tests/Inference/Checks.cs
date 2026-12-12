@@ -98,3 +98,48 @@ Reject(() => VolumeInference.Infer(1, 1, [-0.01], 0));
 Reject(() => VolumeInference.Alternatives(0, 0));
 Reject(() => VolumeInference.Alternatives(1, double.NaN));
 Console.WriteLine("PASS slab posterior, tail limits, missingness, normalized shares and ambiguous allocations");
+
+const double sd = 0.1, radius = 1.959963984540054 * sd;
+var central = MeasurementInterval.From(0.5, sd);
+Close(central.Lower, 0.3040036015459946);
+Close(central.Upper, 0.6959963984540054);
+Require(central.Contains(0.5 - radius) == true && central.Contains(0.5 + radius) == true,
+    "The confidence set includes both endpoints.");
+var tail = MeasurementInterval.From(-0.1, sd);
+var reflected = MeasurementInterval.From(1.1, sd);
+Close(tail.Lower, 0);
+Close(tail.Upper, radius - 0.1);
+Close(reflected.Lower, 1 - tail.Upper!.Value);
+Close(reflected.Upper, 1);
+Require(tail.Contains(0) == true && tail.Contains(0.1) == false && reflected.Contains(1) == true,
+    "Partial overlap preserves boundary means.");
+Require(MeasurementInterval.From(-radius, sd) == new MeasurementInterval("INTERVAL", 0, 0),
+    "Touching the support is a singleton.");
+var empty = MeasurementInterval.From(Math.BitDecrement(-radius), sd);
+var absent = MeasurementInterval.From(null, sd);
+Require(empty == new MeasurementInterval("EMPTY", null, null) && empty.Contains(0) == false,
+    "A disjoint interval contributes a miss.");
+Require(absent == new MeasurementInterval("MISSING", null, null) && absent.Contains(0) is null,
+    "A missing reading has no coverage event.");
+Close(new[] { absent, tail, empty }.Select(c => c.Contains(0))
+    .Average(hit => hit.HasValue ? (hit.Value ? 1d : 0d) : (double?)null), 0.5);
+foreach (double x in new[] { 0, 0.25, 1 })
+{
+    var point = MeasurementInterval.From(x, 0);
+    Require(point == new MeasurementInterval("EXACT", x, x) && point.Contains(x) == true,
+        "Noiseless reading determines the mean.");
+}
+Require(MeasurementInterval.From(2, 0).Contains(1) == false, "Impossible noiseless reading.");
+Require(MeasurementInterval.From(double.MaxValue, double.MaxValue) == new MeasurementInterval("INTERVAL", 0, 1),
+    "Overflowing radius covers the full support.");
+Require(MeasurementInterval.From(-double.MaxValue, double.Epsilon).Contains(0) == false,
+    "Extreme finite reading with tiny SD.");
+Reject(() => MeasurementInterval.From(null, double.NaN));
+Reject(() => MeasurementInterval.From(0, -sd));
+Reject(() => MeasurementInterval.From(double.PositiveInfinity, sd));
+Reject(() => MeasurementInterval.From(double.NaN, sd));
+Reject(() => MeasurementInterval.From(0, double.PositiveInfinity));
+Reject(() => central.Contains(double.NaN));
+Reject(() => absent.Contains(-1));
+Reject(() => empty.Contains(1.01));
+Console.WriteLine("PASS bounded confidence sets, endpoint symmetry, missing denominators and extremes");
