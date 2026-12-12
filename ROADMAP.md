@@ -32,7 +32,7 @@ The [first contrast curve](docs/INTRINSIC-RECOVERY.md#contrast-against-science-a
 
 | If we see this | What we do next |
 |---|---|
-| Identical mixtures appear different when the wavelength scale moves | Measure a reference line alongside the sources and test the correction on a new session. |
+| Identical mixtures appear different when the wavelength scale moves | Measure a reference line alongside the sources and [allow for the remaining shift](docs/SHIFT-ROBUSTNESS.md) when testing a new session. |
 | Background light has a different spectrum in each path | [Measure both backgrounds](docs/SOURCE-CONTRAST-BOUNDS.md#when-both-apertures-see-the-same-background) with the sources off. Include the remaining uncertainty when deciding whether the regions differ. |
 | We collect slightly fewer photons than planned | [Choose a precomputed count budget from the totals](docs/SCIENCE-BLANK-TIME.md#protecting-the-comparison-against-rate-errors) before inspecting the wavelengths. Check whether the loss changed the spectrum. |
 | Faint signals get harder to recover as we read more channels | Compare grouping light before electronic readout with combining samples afterward. |

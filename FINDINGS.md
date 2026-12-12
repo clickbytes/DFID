@@ -78,6 +78,7 @@ These entries backfill the earlier studies. The [concept revision](docs/REVISION
 | F044 | Count forecast | At 102400 science events per path the first certified contrast difference on a 0.01 grid fell from 0.42 to 0.19 when blanks increased from 3000 to 30000. This bound assumes stable calibration. | [Contrast curve](docs/INTRINSIC-RECOVERY.md#contrast-against-science-and-blank-counts) |
 | F045 | Elapsed-time model | At illustrative science rates of 100 events/s, four sequential exposures in one hour certified a difference of 0.18 at 25–40% blank time on a five-point grid, versus 0.19 for equal time. | [Time split](docs/SCIENCE-BLANK-TIME.md#results) |
 | F046 | Rate stress test | A 0.5% loss in all rates caps fixed-quota power at 58.06% in the one-hour example. Selecting once by totals retains ≥80.36% power at contrast difference 0.18 for unchanged spectral shapes. | [Rate protection](docs/SCIENCE-BLANK-TIME.md#protecting-the-comparison-against-rate-errors) |
+| F047 | Shift control | At opposite source shifts of ±0.10 line SD the aligned one-hour rule falsely declares an increase with probability ≥80.36% for one equal pair. Enclosing shifts up to 0.01 SD still certifies a 0.25 increase under the alternative. | [Shift robustness](docs/SHIFT-ROBUSTNESS.md#a-false-discovery-and-its-control) |
 
 ## Recording and reuse
 
