@@ -19,6 +19,10 @@ Use reference SD 0.02, setup 0.05 per reading and read fraction 0.25. For detect
 | 8192 | 32 | 1.9500 | 0.0472 | 0.0944 | 0.1888 | 0.4720 |
 | 8192 | 64 | 0.4500 | 0.1198 | 0.2396 | 0.4792 | 1.1979 |
 
+![Minimum depth contrast curves by field budget, with infeasible contrasts shaded](figures/depth-channel-power.svg)
+
+Regenerate the figure with `python3 -B tools/plot_depth_channel_design.py` using Matplotlib. The table above provides the sampled values.
+
 Recompute the table from the checkout root with `python3 tools/check_depth_channel_design.py`. The check also evaluates power at each displayed design before rounding.
 
 The table shows why retaining rank alone is an insufficient design criterion. The contrast can be identifiable in the mean operator while the fixed exposure provides little power. The equal-readout assumption also differs from the Poisson and gain model in S04. These values are analytical sensitivities for a hypothetical operator.
