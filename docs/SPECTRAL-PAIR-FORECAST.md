@@ -321,3 +321,31 @@ for blanks, correlation in ((4, 0), (4, .10), (4, .20), (8, .20)):
           *(round(z**2 * noise / (delta - 2 * u)**2) for u in (0, .002, .005)))
 print((delta - z * (4.5 / 1352)**.5) / 2)
 ```
+
+## Read noise when swapping detector positions
+
+An ABBA block exchanges the inputs between detector positions to cancel a detector-fixed background offset. Compare four equal subexposures against one fixed-position exposure. Assume that each exposure reads four independent aperture-bin values with common RMS read noise r. The variance from L exposures is 2(S+B)T + 4Lr². Use the same normal approximation and the worst-case mean gap T(Δ−2u), with u the residual differential background bound. Solve the resulting quadratic for live time.
+
+| Read RMS per aperture-bin value | Fixed routing, u = 0.002 e⁻/s | ABBA, u = 0 | Maximum extra ABBA overhead |
+|---:|---:|---:|---:|
+| 0 e⁻ | 1219 s | 1153 s | 66 s |
+| 3 e⁻ | 1228 s | 1188 s | 40 s |
+| 6 e⁻ | 1254 s | 1283 s | −29 s |
+| 12 e⁻ | 1349 s | 1575 s | −226 s |
+
+Hold D = 2, S = B = 1 e⁻/s and the wavelength drift bound of 0.025 line SD fixed. Assume the ABBA block removes all residual differential background bias. At read RMS 3 e⁻ it can absorb roughly 40 s of additional elapsed overhead. At 6 e⁻ it loses even before adding transition time. If ABBA leaves the differential bias unchanged, it takes about 1254 s at 3 e⁻, exceeding fixed routing by 26 s before overhead. The read noise here is for the extracted bin value including all contributing detector pixels. For correlated read noise substitute the variance of the signed sum from its measured covariance.
+
+```python
+from math import sqrt
+
+def live_time(read_rms, reads, residual):
+    square_gap = (delta - 2 * residual)**2
+    linear = 4 * z**2
+    constant = 4 * reads * read_rms**2 * z**2
+    return (linear + sqrt(linear**2 + 4 * square_gap * constant)) / (2 * square_gap)
+
+for read_rms in (0, 3, 6, 12):
+    fixed = live_time(read_rms, 1, .002)
+    exchanged = live_time(read_rms, 4, 0)
+    print(read_rms, round(fixed), round(exchanged), round(fixed - exchanged))
+```
