@@ -15,6 +15,10 @@ Choose detector geometry jointly with exposure and expected scene structure. The
 
 Use the [console instructions](../sim/README.md) to build the simulator. Run the study commands with new output directories, then use the corresponding audit from each report. The repository verifiers repeat every C-series pilot. The outputs retain the original protocol and build revisions.
 
+## Linux x64 replay with CPU features disabled
+
+The published preview 2 executable replayed all seven commands on the reference host with `DOTNET_EnableHWIntrinsic=0` and `GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2,-FMA,-AVX`. Relative to the default run, the largest absolute difference across numerical output fields was 1.11 × 10⁻¹⁶, in the C4 patch means. All integer counts, decisions, witness strings and other nonfloating fields matched. C1–C2 validation and C4 and C6 summaries were byte-identical. The replay used the same physical host and does not qualify performance or portability to other machines.
+
 ## Evidence and source provenance
 
 | Pilot | Frozen protocol | Original run build | Evidence and checksums | CLI experiment |
