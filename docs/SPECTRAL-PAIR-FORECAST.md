@@ -150,3 +150,22 @@ for bound in (0, .025, .05, .1):
 ```
 
 The [spectral readout comparison](SPECTRAL-READOUT-INFORMATION.md) estimates how much line-shape information is retained when the raw spectrum is available.
+
+## Elapsed-time budget for the resolution comparison
+
+Let R be the usable event rate in the D = 1 arm, qR the rate in the D = 2 arm, and O₁ and O₂ their respective elapsed overheads per comparison. Use the first passing grid counts N₁ and N₂ as exposure settings. The D = 2 arm is faster when
+
+    O₂ − O₁ < (N₁ − N₂/q) / R.
+
+Both rates must include the same source-to-background ratio used in the conditional forecast. Include calibration, settling and readout time in the overhead. Measure the live duration and each overhead separately. In a paired observation with both apertures read simultaneously, apply the count budgets per aperture. For separate sequential captures, apply their respective rates and add both exposure durations.
+
+The table assumes simultaneous acquisition of both apertures and a hypothetical reference rate R = 10 events/s per aperture. Each entry is the maximum additional overhead the higher-resolution arm can incur while tying elapsed time. Negative entries mean it must save overhead elsewhere to tie.
+
+| Residual drift in line SD | D = 2 relative rate q = 0.20 | q = 0.25 | q = 0.50 |
+|---:|---:|---:|---:|
+| 0 | −360 s | −180 s | 180 s |
+| 0.025 | 160 s | 400 s | 880 s |
+
+At q = 0.20 and drift bound 0.025, the live times are 1360 s for D = 1 and 1200 s for D = 2. A D = 2 calibration duty of 15% of total elapsed time, with no D = 1 overhead, would extend the higher-resolution elapsed time to approximately 1412 s and reverse the ranking. With other overheads absent, that arm can devote at most 160/1360 ≈ 11.8% of its elapsed time to calibration and still tie. The objective here is time to nominal counts. A fixed elapsed test still needs the distribution of delivered counts and realized calibration errors.
+
+In the lab, log the rates and duty cycle together with the achieved residual drift for each arm. Changing calibration duty can change the drift bound and therefore the required count. Recompute the count target for the measured operating point before choosing an acquisition mode.
