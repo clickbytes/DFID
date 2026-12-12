@@ -10,6 +10,12 @@ DFID compares galactic environments on declared support, at matched resolution a
 | C5 · The pointwise measurement set passed all supported synthetic cells. Posterior intervals undercovered at low density. | Test coverage on matched controls by tracer and support. Track joint coverage separately. |
 | C6 · The specified evolution variance dominated the long-horizon tracer interval. | Start with OBS. For REF and TRAJ require a declared target epoch and independently checked evolution model within the tested horizon. |
 
+## Before a spectral feature enters the ranking
+
+The [one-feature control](SPECTRAL-RANK-CONTROL.md) tests the missing step between a spectrum and a feature table. A measured right fraction can be compared on matched observational support. Using it to rank intrinsic source mixtures needs evidence that the instrument distinguishes the relevant contrasts. F059 gives the same count law for opposite winners. Leave the intrinsic rank unknown in that case.
+
+For a proposed synthetic comparison, carry the calibrated feature interval, support, calibration IDs and covariance into the [S06 audit](EVALUATION.md). Perturb the allowed shifts, source shares and common calibration together. If supported interpretations exchange the winner, report the ambiguity and the measurement that could resolve it. A stable ranking of supplied point values cannot establish that the source features were recoverable. The one-feature control uses a known template and does not exercise the full S06 scorer.
+
 ## Input checklist for an OBS dry run
 
 1. Name the reference and candidate supports in the same frame and length convention. GERG defines SOL-500 as a sphere of radius 500 ly. Its approximate 81 arcsecond angular diameter at the working M31 distance describes the footprint. Line-of-sight depth requires its own evidence. The 1 ly simulator cube is an independent teaching example.

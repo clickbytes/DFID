@@ -16,6 +16,16 @@ Now move the wavelength scale slightly on just one exposure. Two identical patch
 
 With 10,000 synthetic comparisons per case, shifting only the target spectrum produced **1,549 false alarms**. With both spectra aligned there were 473. The test detected 7,651 of 10,000 real changes in the simulated mixtures. That falls short of our target of 8,000. [How to read the uncertainty bars](docs/COUNT-DEVELOPMENT.md#what-the-rates-support)
 
+## What to do next
+
+**Can we choose the closer region, and can we tell when the data leave us guessing?** In a [one-feature example](docs/SPECTRAL-RANK-CONTROL.md), two regions look identical to a simple detector even when we swap which one is closer to the template. Keeping four wavelength bands separates that pair under ideal conditions. Background light can still reverse the choice.
+
+1. **Check the software.** Reproduce the [eight development streams and 40,000 paired decisions](docs/COUNT-DEVELOPMENT.md) in the .NET console. Review the sampling path before running fresh evaluation trials. A faithful replay should reproduce even the false alarms.
+2. **Check the decision.** Test the swapped pair and a genuine tie. Require an unknown answer when either winner fits the same data. With four bands, measure how often the system chooses correctly, chooses wrongly or abstains. Keep every abstention in the denominator.
+3. **Decide how to spend one hour of observing time.** [Compare equal and background-aware exposure times](docs/NEXT-RESEARCH.md#next-decision-after-the-count-replay) while charging for calibration. In one example with exact source shares, reallocating the same number of detections raised correct choices from 66.77% to 79.00%. That still misses 80%, and measuring those shares takes time.
+
+The first step is the next proposed software change. The most useful research question is whether the gain from longer exposures on one path survives imperfect calibration. We can choose a camera and compare computing hardware once we have measured costs and a reliable way to rank candidates.
+
 ## From a simulated sky to an astronomical comparison
 
 | Stage | Question | Evidence needed to move forward | Status |
@@ -50,7 +60,7 @@ In the [hardware comparison](docs/REGISTRATION-CHOICE.md#sensitivity-to-the-anal
 | Swapping the order of emitters leaves the spectrum identical | Report distance ordering as unknown and look for an independent distance measurement. |
 | A match disappears once we include uncertainty | Report which missing measurement could distinguish the candidates, or leave them tied. |
 
-## How to judge the next milestone
+## How to judge the measurement after software replication
 
 The proposed screening target is to **detect at least 80 in 100 real differences** of the specified size and **raise at most 5 false alarms in 100 comparisons of equal mixtures**. These are rates we want to support with independent trials and confidence bounds. The first bench pilot estimates the noise and drift needed to plan that validation.
 

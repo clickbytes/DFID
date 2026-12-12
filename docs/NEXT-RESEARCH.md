@@ -6,6 +6,22 @@ Start with a software comparison of two projected emission mixtures. The first d
 
 The [spectral forecast guide](SPECTRAL-FORECASTS.md) links the count and calibration studies, including negative controls and a replay at a fixed revision.
 
+## Next decision after the count replay
+
+**Which observation most improves the chance of choosing the closer candidate within one hour?** The [development replay](COUNT-DEVELOPMENT.md) checks sampling. [F059–F061](SPECTRAL-RANK-CONTROL.md) connect count ambiguity, calibration and ranking. Correct software can encounter an impossible choice, and a detector that distinguishes the candidates can still rank them incorrectly if the assumed source shares are wrong.
+
+First follow the [console handoff](VIRTUAL-INSTRUMENT-PLAN.md#first-implementation-milestone). Keep the original four cells and the 0.25 detection target unchanged. Then use the following proposed software comparison to select the next measurement. It needs a separate protocol before evaluation. No new holdouts are assigned here.
+
+| Question | Comparison | Decision |
+|---|---|---|
+| Can the measurements support a ranking? | Repeat the [swapped pair and tie](SPECTRAL-RANK-CONTROL.md#when-the-correct-winner-changes-but-the-data-do-not) on the same simulated wavelengths grouped into two and four bands. Include perfect registration as a diagnostic. | Stop intrinsic ranking on indistinguishable inputs. Preserve the observed fractions and an unknown rank. |
+| Is the bottleneck background calibration or exposure allocation? | Hold the four bands fixed. Compare exact shares, deliberately incorrect shares and estimates from independent blank exposures. For each, compare equal science time with more time on the background-dominated path. | If only exact shares work, improve the background measurement. If both allocations work within uncertainty, retain the simpler equal split. |
+| Does the preferred design transfer? | Repeat on independent sessions with the candidates exchanged between paths, a true tie and a second background shape. Then compare a calibrated two-bin design with the four-band design at matched elapsed cost. | If the winner follows the detector position, revisit calibration. If the ordering changes with read covariance or throughput, measure those quantities before selecting a camera. |
+
+**Suggested first budget.** Use the [F045 timing convention](SCIENCE-BLANK-TIME.md#exploratory-protocol) with 3,600 s, four sequential exposures and 5 s overhead each. Reserve 30% of the 3,580 live seconds for two equal blanks of 537 s each. Compare science times of 1,253 + 1,253 s with 626.5 + 1,879.5 s. This isolates allocation on one four-band instrument. Use the same science rate of 100 events/s per path as an illustration. The F061 shares imply blank rates of 25 and 75 events/s if background light transfers unchanged. Take the scheduled blanks first. Under the equal-rate assumption, give the longer science exposure to the path with the higher measured blank rate. Split equally if tied. Freeze the allocation before observing the candidates and propagate the uncertainty from using the same blanks for this choice and the source correction. Include any extra exposure and switching costs within the same hour. The free-calibration cases are diagnostic only. This is a new scenario, so the F045 performance figures do not transfer.
+
+**Proposed ranking screen.** Use the known zero template and contrast gap of 0.125 from F059. Freeze the rule before examining new trials. Require simultaneous 95% confidence bounds supporting ≥80% correct and ≤5% wrong on each ordering, plus ≤5% chance of naming any winner on ties. Count unknowns as missed decisions when scoring correct choices. Report wrong selections and unknowns separately for every setting. Group shared calibration by session. If the screen passes, test an uncertain reference and [shared feature covariance](FINGERPRINT-EVIDENCE-PLAN.md#sensitivity-to-shared-calibration) before extending to multiple features. The [archive eligibility review](ARCHIVE.md) can proceed independently.
+
 ## 1. Define the quantity being compared
 
 ASAP reports that weighting regions equally changed the sign of a calibration-order difference for eight of 19 PHANGS galaxies. That statistic concerns an abundance proxy. For DFID use a simpler control before interpreting a spectral comparison. [ASAP analysis](https://github.com/clickbytes/ASAP/blob/6d6c13436f10b9c886d2e9b2012d045adb5c9be1/docs/INFORMATION-DISTORTION.md)

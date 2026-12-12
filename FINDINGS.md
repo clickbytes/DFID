@@ -105,6 +105,14 @@ The [forecast guide](docs/SPECTRAL-FORECASTS.md) explains which results apply to
 | F056 | Analysis sensitivity | At perfect transfer and equal rates a tighter four-bin bound cut the calibrated advantage from 5186 to 70 mean event intervals per path. A small edge change reversed the ordering. | [Response range](docs/REGISTRATION-CHOICE.md#sensitivity-to-the-analysis-and-the-channel-edges) |
 | F057 | Read-noise forecast | At 16 reads and 3 electrons RMS, two physical channels cost 95 fewer event intervals than the weighted four-bin candidate. Grouping four channels after readout cost 176 more. Fixed-RMS correlation of 0.5 reversed the ordering. An independent count monitor is assumed. | [Readout control](docs/REGISTRATION-READOUT.md#results) |
 
+## From spectra to a candidate ranking
+
+| ID | Evidence | Finding and scope | Source |
+|---|---|---|---|
+| F059 | Exact ambiguity | In a one-feature comparison, swapping two candidates changes the true winner and preserves the entire left/right count law. A tie can produce that same law. | [Swapped candidates](docs/SPECTRAL-RANK-CONTROL.md#when-the-correct-winner-changes-but-the-data-do-not) |
+| F060 | Analytical control | With known 50% source shares, four bands distinguished the F059 pair with 97.62% correct and 2.38% unknown at 102,400 detections per candidate. | [Outer bands](docs/SPECTRAL-RANK-CONTROL.md#results-with-equal-source-shares) |
+| F061 | Calibration failure | At 75% and 25% source shares, the uncorrected rule chose a winner on 94.78% of ties. Swapping the pair moved success from <0.001% to >99.99%. With exact shares, reallocating 204,800 events raised the worse success rate from 66.77% to 79.00%. | [Unequal shares](docs/SPECTRAL-RANK-CONTROL.md#results-with-unequal-source-shares) |
+
 ## Recording and reuse
 
 Append a row for each new material result, including null results, failed controls and reversals. Allocate the next unused F number. Keep old IDs stable. For corrections, link the superseding entry from the original row. Include the evidence type, conditions, outcome, limitation and a relative link to the reproducible report or archived run. Cite the register revision when exporting a document. Keep experimental proposals in the [research programme](docs/RESEARCH-PROGRAMME.md) or [bench protocol](docs/SPECTRAL-BENCH-PROTOCOL.md) until results exist.
