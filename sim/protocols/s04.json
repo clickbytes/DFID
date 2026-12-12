@@ -1,0 +1,13 @@
+{
+  "schema": "dfid-s04/1",
+  "side": 32,
+  "first_seed": 42,
+  "pairs": 16,
+  "frame_interval_ns": 50000,
+  "psf_wing_fraction": 0.4,
+  "bin": 2,
+  "electrons_per_unit": 2,
+  "read_sd": 1.5,
+  "missing_fraction": 0.1,
+  "end_gain": 1.05
+}
