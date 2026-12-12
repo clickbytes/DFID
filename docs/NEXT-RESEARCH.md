@@ -1,0 +1,82 @@
+# DFID research priorities
+
+Start with a software comparison of two projected emission mixtures. The first decision is whether an instrument can distinguish a change in relative source contributions from changes in calibration, background and region selection. These are proposed experiments. Existing evidence is indexed in the [findings register](../FINDINGS.md). The [reference inventory](UPSTREAM-CONTRACTS.md) records optional readings. The links below pin the specific upstream revisions.
+
+## 1. Define the quantity being compared
+
+ASAP reports that weighting regions equally changed the sign of a calibration-order difference for eight of 19 PHANGS galaxies. That statistic concerns an abundance proxy. For DFID use a simpler control before interpreting a spectral comparison. [ASAP analysis](https://github.com/clickbytes/ASAP/blob/6d6c13436f10b9c886d2e9b2012d045adb5c9be1/docs/INFORMATION-DISTORTION.md)
+
+For a region with positive total source flux F = A+B define c = (B−A)/F. The contrast of summed fluxes is ΣFc/ΣF. The average regional contrast is Σc/n. In a toy field with (F,c) pairs (9,0.2) and (1,−0.6) the former equals +0.12 and the latter −0.20. Both reverse their relative ordering against a zero-contrast reference. With zero total source flux, contrast is unknown.
+
+Use the flux-weighted quantity as the primary integrated-light target. Report the region-weighted value separately. Test the same masks with equal flux, unequal flux and missing faint regions. Store mask, units, weights and support in each result. Require agreement with both analytical values before adding noise. Reject comparisons across unmatched supports. [DFID fingerprint controls](FINGERPRINT-EVIDENCE-PLAN.md)
+
+## 2. Establish what the observations can identify
+
+PRISM distinguishes local rank from global ambiguity. Beaumont and colleagues compared synthetic molecular-cloud spectra with simulated spatial structures, providing a precedent for testing projection effects directly. [PRISM mathematics](https://github.com/clickbytes/PRISM/blob/0e1f9429df6359a77e59238c7598cd3512f067af/docs/MATHEMATICS.md) · [Beaumont et al.](https://arxiv.org/abs/1310.1929)
+
+Swap the order of two optically thin emitters at fixed apparent fluxes and line profiles. Require identical expected spectra and unknown depth ordering. Then vary contrast and wavelength shift independently at D = 1 and 2 observed line SD. Compare two bins, 16 bins and continuous profiles using noise-weighted derivatives, followed by finite perturbations along nearly degenerate directions. Record the singular values, nuisance parameters and indistinguishable scene pairs. A depth score on the identical pair triggers a leakage investigation. [Spectral information](SPECTRAL-READOUT-INFORMATION.md)
+
+## 3. Validate one virtual instrument against the analytical forecasts
+
+STScI Pandeia models pixel effects including correlated noise, saturation and inter-pixel capacitance. Use its list of effects to prioritize additions to the existing DFID detector path. [Pandeia overview](https://outerspace.stsci.edu/spaces/PEN/overview) · [DFID detector](INSTRUMENT.md)
+
+Start with D = 2 and 1600 detections per aperture including 50% background. Use the fixed rejection threshold of 48 for the difference in right counts. Draw independent reference and target counts for 10,000 trials per cell. Compare aligned null, aligned contrast 0.25, target-only +0.1 SD null shift and common +0.1 SD null shift against 4.65%, 76.91%, 15.98% and 4.65%. Recompute unrounded probabilities from the report. Use simultaneous 99% binomial prediction bounds with tail probability 0.01/8 per endpoint across four cells. Investigate outliers before fitting new thresholds. [Exact paired model](SPECTRAL-PAIR-FORECAST.md#model-and-test)
+
+Next switch to fixed duration and Poisson totals. Compare equal elapsed time with measured overhead, blank sampling, independent and correlated reads and saturation. Preserve raw frames and all failed trials. Test native coarse readout separately from aggregation of 32 recorded channels. Deliver a per-condition table of power, false alarms, bias, interval coverage, availability and time. Select a mode only on development data.
+
+### Independent count check
+
+A Python reference run with NumPy 2.2.4 produced the following results in the four-cell order above. Columns give the exact probability, simulated rejections among 10,000 pairs and lower and upper prediction limits in counts. This checks sampling against the two-bin calculation. The .NET detector replay remains a proposed experiment.
+
+```text
+4.653% 456 403 530
+76.906% 7665 7562 7817
+15.984% 1638 1489 1710
+4.648% 488 402 530
+```
+
+```python
+import numpy as np
+from scipy.stats import binom, norm
+
+def probability(c, shift):
+    return .25 + .25 * ((1+c)*norm.cdf(1+shift) + (1-c)*norm.cdf(-1+shift))
+
+rng = np.random.default_rng(20261212)
+counts = np.arange(1601)
+for c, target_shift, reference_shift in [(0,0,0), (.25,0,0), (0,.1,0), (0,.1,.1)]:
+    p = probability(c, target_shift)
+    q = probability(0, reference_shift)
+    exact = binom.pmf(counts,1600,q) @ binom.sf(counts+47,1600,p)
+    difference = rng.binomial(1600,p,10000) - rng.binomial(1600,q,10000)
+    hits = np.count_nonzero(difference >= 48)
+    low, high = binom.ppf([.00125,.99875],10000,exact).astype(int)
+    print(f"{exact:.3%}", hits, low, high)
+    assert low <= hits <= high
+```
+
+## 4. Measure the sensor and calibration transfer
+
+TRUTH provides optical hardware context. EMVA 1288 Linear describes photon transfer and the response range in which gain estimation applies. Use the reference procedure to design the measurement. [TRUTH hardware](https://github.com/clickbytes/TRUTH/blob/fd136de73c56f5c652c0d8c9f3189bf4a91003b5/docs/HARDWARE.md) · [EMVA 1288 Linear](https://www.emva.org/wp-content/uploads/EMVA1288Linear_4.0Release.pdf)
+
+Use the proposed 758-frame two-session pilot. Estimate gain, dark current, read covariance and clipping from darks and flat pairs. Measure each source alone, the wavelength reference and blank in both positions. Freeze the calibration and predict the second session. Add a matched nonzero-contrast pair with deliberately different backgrounds as an extra block beyond the starter count. Record residuals by field position, intensity and temperature. If a null result moves with detector position, test ABBA routing and include switching and read noise in its cost. Select hardware using measured residuals and elapsed time. [Bench protocol](SPECTRAL-BENCH-PROTOCOL.md)
+
+## 5. Confirm the selected measurement on independent data
+
+The C5 pilot found undercoverage near zero. For posterior methods, simulation-based calibration checks ranks under draws from the assumed generative model. Also test fixed scenes and deliberately misspecified backgrounds to measure sensitivity to model error. [C5](STRATIFIED-COVERAGE-RESULTS.md) · [Talts et al.](https://arxiv.org/abs/1804.06788)
+
+Freeze one primary acquisition and scoring rule. Hold out complete sessions. Use the 312 trials per class example only if independence and the assumed operating rates are defensible. Recalculate for session dependence and unavailable trials. Require simultaneous confidence bounds supporting false alarms at most 5% and power at least 80% for the declared contrast. Report an inconclusive outcome if the bounds miss either target. [Validation budget](SPECTRAL-BENCH-PROTOCOL.md#planning-the-number-of-independent-trials)
+
+## 6. Check transfer to astronomical observations
+
+GERG defines neighbourhood comparisons using complementary tracers. ESO provides PHANGS–MUSE region masks for an initial selection-bias audit. The existing M31 candidate has unresolved S07 eligibility. [GERG programme](https://github.com/clickbytes/GERG/blob/fb958865da5adeff6cd497fa44f8e31014bd3939/docs/PROGRAMME-WINDOW.md) · [ESO data release](https://www.eso.org/cms/eso-archive-news/first-data-release-of-the-phangs-muse-nebular-catalogue.html) · [S07](ARCHIVE.md)
+
+Begin the metadata audit in parallel with step 1. Document permissions, checksums, units, spatial and spectral response and independent exposure lineage. After eligibility review, inject known mixtures into matched backgrounds, degrade resolution and hold out entire galaxies. Compare with a total-flux baseline and shuffled controls. Publish support-specific recovery and uncertainty, leaving unmeasured features unknown. A catalogue derived from the same cube supplies region definitions only for this check.
+
+## 7. Profile the computation on a qualified workload
+
+MOSAIC frames architecture as a trade-off across compute, memory and interconnect. Roofline relates throughput to arithmetic intensity and bandwidth. [MOSAIC](https://github.com/clickbytes/MOSAIC/blob/f60a9ca472b1fc8933517e81327eaaad5b92ad79/README.md) · [Berkeley Lab Roofline](https://amcr.lbl.gov/departments/computer-science-department/ppan/roofline-performance-model/)
+
+Replay a frozen workload with the same inference tolerance, input hashes and precision. Time acquisition modelling, calibration, fitting and scoring separately. Measure peak memory and bytes transferred, including accelerator copies. Compare repeated CPU runs with GPU when available. Require equivalent scientific decisions and report timing dispersion before selecting an architecture. Reserve near-memory or QPU experiments for a measured bottleneck. [Host timing precedent](HOST-TILING.md)
+
+For each completed study, preserve evidence and revisions using the [MATTER record approach](https://github.com/clickbytes/MATTER/blob/4c7fbd0b5ddc7f50d860aff07a456f9bc0b302e7/README.md). Add the outcome and its scope to FINDINGS.md with the run or report link.

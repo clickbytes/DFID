@@ -38,6 +38,8 @@ These forecasts compare projected emission components. D denotes line separation
 | F016 | Exact count model | At equal intrinsic contrast 0.25 and D = 2, changing one source fraction from 0.5 to 0.6 raised false alarms from 4.9% to 24.5% at 6400 counts per region. A zero-contrast pair misses this effect. | [Dilution](docs/SPECTRAL-PAIR-FORECAST.md#background-dilution-can-mimic-a-contrast-difference) |
 | F017 | Approximation | For 1200 s the optimal sequential blank share rose from 12.2% for dilution alone to 40.8% with spectral asymmetry correction. Predicted power fell from 88.1% to 60.2%. | [Time allocation](docs/SPECTRAL-PAIR-FORECAST.md#split-a-fixed-elapsed-budget-between-science-and-blank) |
 | F018 | Design calculation | The 2% false-alarm and 90% power scenario required 312 independent trials per class. With 13 trials per session and assumed correlation 0.10 the model required 650 per class. | [Validation](docs/SPECTRAL-BENCH-PROTOCOL.md#sensitivity-to-shared-session-conditions) |
+| F019 | Analytical control | For two regions with fluxes 9 and 1 and contrasts +0.2 and −0.6, integrated contrast is +0.12 while mean regional contrast is −0.20. The weighting changes the sign relative to zero. | [Aggregation](docs/NEXT-RESEARCH.md#1-define-the-quantity-being-compared) |
+| F020 | Monte Carlo control | All four 10,000-pair spectral cells fell inside simultaneous 99% prediction bounds. Target-only drift gave 1638 false alarms versus 456 when aligned. | [Count check](docs/NEXT-RESEARCH.md#independent-count-check) |
 
 ## Recording and reuse
 
