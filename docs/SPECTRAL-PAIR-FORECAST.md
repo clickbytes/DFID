@@ -572,3 +572,41 @@ for total_seconds in (800, 1200, 1600):
           f"{allocated_power(allocation, total_seconds):.1%}",
           f"{allocated_power(.5, total_seconds):.1%}")
 ```
+
+## Split time when blank data must also correct spectral asymmetry
+
+When the background difference between the two bins must be estimated, use the signed difference after blank subtraction as the numerator and the total source rate after blank subtraction as the denominator. The estimator is ĉ = (science difference − blank difference)/(g × estimated source rate). Joint propagation must include the covariance between each sum and difference.
+
+For a symmetric true background, write k = cg, R = S+B and let Tₛ and Tᵦ be the science and blank times. Independent Poisson bins give the following first-order variance:
+
+    Var(ĉ) ≈ [(R(1+k²)−2Sk²)/Tₛ + B(1+k²)/Tᵦ] / (gS)².
+
+The science covariance contributes the −2Sk² term. Unlike the fraction-only calculation, the blank adds variance to the numerator even at c = 0. Keep the prior scenario and optimize with this variance under the null and alternative.
+
+| Total exposure | Optimal blank share | Approximate power | Power with 12.2% blank time |
+|---:|---:|---:|---:|
+| 800 s | 40.7% | 46.4% | 32.0% |
+| 1200 s | 40.8% | 60.2% | 41.8% |
+| 1600 s | 40.9% | 71.0% | 50.5% |
+
+A sequential blank that must correct the spectral asymmetry changes the optimal exposure split substantially. None of these three time budgets reaches 80% in the example. Concurrent blank apertures or a separately verified stable asymmetry calibration can change the result. The estimate assumes matched blank response and first-order propagation at positive source rates.
+
+```python
+def variance(contrast, fraction, blank_share, total_seconds):
+    rate = 2.
+    source = rate * fraction
+    background = rate - source
+    k = contrast * gain
+    science_term = (rate * (1 + k**2) - 2 * source * k**2) / (1 - blank_share)
+    blank_term = background * (1 + k**2) / blank_share
+    return (science_term + blank_term) / (total_seconds * (gain * source)**2)
+
+for total_seconds in (800, 1200, 1600):
+    allocation = minimize_scalar(
+        lambda a: -allocated_power(a, total_seconds),
+        bounds=(.0001, .9999), method="bounded",
+    ).x
+    print(total_seconds, f"{allocation:.1%}",
+          f"{allocated_power(allocation, total_seconds):.1%}",
+          f"{allocated_power(.122, total_seconds):.1%}")
+```
