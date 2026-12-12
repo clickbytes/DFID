@@ -28,3 +28,16 @@ Require every check for each geometry separately.
 - For each challenged seed compute aware hit minus naive hit. Its mean must have a lower 95% bootstrap endpoint strictly above 0.10. Resample 600 whole seed clusters with replacement 4,000 times using seeded .NET Random with seed 71999. Reuse the index sequence across geometries. Interpolate the 2.5% and 97.5% percentiles at fractional ranks p × 3999. Initial scene counts are fixed. Bootstrap draws sample clusters together across the six families without enforcing those counts, since the analytical error law does not depend on the scene.
 
 At 95% coverage the binomial standard error across 600 independent exposures is about 0.009. The acceptance windows are engineering checks on the declared measurement process, without population-level or simultaneous confidence claims. The four cells per seed share evidence and cannot be counted as independent replications. Preserve failures, unknowns and the original thresholds. Use a fresh protocol for later tuning.
+
+## Reproduction and scope
+
+The [generator](../sim/src/Simulation/GlobalExposures.cs) releases measured values while retaining the shared draw internally. The [estimator](../sim/src/Application/GlobalInference.cs) consumes one complete array and its noise parameters. The [evaluator](../sim/src/Application/GlobalStudy.cs) joins truth and estimated intervals, checks pairing and computes the criteria above. Observation hashes protect the handoff within the run. Only summaries and digests are retained.
+
+Run these deterministic development controls from sim with .NET 10 and Python 3 on PATH. The small test uses seeds 700–705. Its six clusters cannot resolve the frozen coverage window. Passing the software tests therefore includes checking a negative screen.
+
+```sh
+dotnet run --project tests/Global -c Release
+dotnet run --no-build --project tests/Global -c Release -- --json | python3 -B tests/global_calibration.py --development
+```
+
+The full capture command is `./dfid experiment global protocols/global-calibration-v1.json runs/global-v1`. Repeating a previously opened experiment reproduces its evidence. It does not create a new holdout. Use `python3 -B tests/global_calibration.py runs/global-v1` to audit the saved files. The [Python oracle](../sim/tests/global_calibration.py) independently reconstructs additive errors from the SHA-256, SplitMix64 and Box–Muller streams, sums the diagonal and off-diagonal covariance terms, checks confidence limits, coverage and paired bootstrap decisions, and recomputes aggregate errors. It uses saved signal means and posterior estimates and does not reconstruct the underlying fields or posterior fits.
