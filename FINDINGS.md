@@ -132,6 +132,8 @@ The [forecast guide](docs/SPECTRAL-FORECASTS.md) explains which results apply to
 | F074 | Duration grid | With exact transfer, 90 minutes was the first tested time when all four policies met the joint criteria at 75% and 25% source fractions. The grid step was five minutes. | [Time sweep](docs/ADAPTIVE-BUDGET.md#f074--the-first-supported-time-on-this-grid) |
 | F075 | Usable count rates | In one simulated hour tripling the science rate passed for all four policies. Tripling only the blank rate left minimum correct below 80%. Rates and transfer were assumed known. | [Rate sweep](docs/ADAPTIVE-BUDGET.md#f075--which-counts-to-increase) |
 | F076 | Transfer failure | At 90 minutes opposite residual shifts of 0.05 line SD in the science backgrounds reduced the minimum correct rates to 42.44–44.21% across directions and policies. | [Stress test](docs/ADAPTIVE-BUDGET.md#f076--what-if-the-background-changes) |
+| F077 | Analytical limit | At a persistent residual of +0.05 line SD on A and −0.05 on B, the fixed rule's probability of falsely choosing A on the specified tie tends to one as exposure grows. Reversing the shifts favours B. | [Transfer bias](docs/ADAPTIVE-TRANSFER.md#f077--why-more-time-can-break-a-tie) |
+| F078 | Transfer grid | On fresh draws RatePair at 90 minutes was inconclusive even at zero residual. At 105 minutes it passed the tested offsets through ±0.01 line SD but failed at ±0.02. | [Residual sweep](docs/ADAPTIVE-TRANSFER.md#f078--how-far-the-repeat-held-up) |
 
 ## Recording and reuse
 

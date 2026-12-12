@@ -57,7 +57,7 @@ At 90 minutes a +0.05 line SD shift of the science background on A and −0.05 o
 
 **Decision.** Test transfer between background and science measurements. Longer exposure reduced counting uncertainty when the assumed transfer held. None of the frozen schedulers corrected the imposed systematic offset. These are separate synthetic conditions. A measured drift distribution, overheads, throughput, read noise and repeatability would be needed before applying the numbers to an instrument.
 
-The [transfer study](ADAPTIVE-TRANSFER.md) asks how small a residual can cause a failure and what happens as exposure grows.
+In the [fresh RatePair test](ADAPTIVE-TRANSFER.md#f078--how-far-the-repeat-held-up), 90 minutes at zero residual was inconclusive. The 105-minute plan passed the tested offsets through ±0.01 line SD and failed at ±0.02.
 
 ## Evidence and replay
 

@@ -13,6 +13,7 @@ lab=tools/AdaptivePilot
 adaptive=docs/evidence/adaptive-v1
 feedback=docs/evidence/feedback-v1
 budget=docs/evidence/budget-v1
+transfer=docs/evidence/transfer-v1
 if [[ -x sim/.dotnet/dotnet ]]; then export PATH="$PWD/sim/.dotnet:$PATH"; fi
 if [[ $mode == full ]]; then
     python3 -B -c 'import numpy, scipy, sys
@@ -77,4 +78,9 @@ dotnet "$app" budget "$policy" "$planning" "$work/budget"
 check_run budget "$budget"
 python3 -B "$lab/budget_audit.py" "$work/budget" "$work/budget-intervals.csv"
 cmp "$budget/intervals.csv" "$work/budget-intervals.csv"
-echo "PASS full replay of adaptive, feedback and budget studies"
+
+dotnet "$app" transfer "$work/transfer"
+check_run transfer "$transfer"
+python3 -B "$lab/transfer_audit.py" "$work/transfer" "$work/transfer-intervals.csv"
+cmp "$transfer/intervals.csv" "$work/transfer-intervals.csv"
+echo "PASS full replay of adaptive, feedback, budget and transfer studies"
