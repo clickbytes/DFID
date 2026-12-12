@@ -1,0 +1,10 @@
+{
+  "schema": "dfid-s03/1",
+  "sides": [8, 32, 64],
+  "noise_sd": [0.1, 0.5, 1, 2],
+  "primary_sd": 0.5,
+  "development": {"first":0, "count":100, "noise_seed":935431, "shuffle_seed":691177, "bootstrap_seed":478399},
+  "holdout": {"first":100, "count":200, "noise_seed":842359, "shuffle_seed":523309, "bootstrap_seed":241363},
+  "resamples": 2000,
+  "target_half_width": 0.015
+}

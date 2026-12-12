@@ -1,4 +1,6 @@
 using System.Text.Json;
+using System.Globalization;
+using DFID.Sim.Cli;
 using DFID.Sim.Core;
 using DFID.Sim.Application;
 using DFID.Sim.Simulation;
@@ -8,6 +10,8 @@ using static DFID.Sim.Cli.Files;
 const string usage = """
 dfid geometry --scenario FILE --format json
 dfid observe SIDE SEED near|far image|probe NEW_DIRECTORY
+dfid noisy SIDE SEED near|far NOISE_SEED SD NEW_DIRECTORY
+dfid study development|holdout PROTOCOL NEW_DIRECTORY
 dfid reconstruct OBSERVATION
 dfid evaluate TRUTH ESTIMATE
 dfid replay TRACE MACHINE serial|des
@@ -16,6 +20,7 @@ dfid calibrate PROTOCOL
 
 try
 {
+    var observe = new Observe(new SheetProjector());
     switch (args)
     {
         case ["machine", ..]: DFID.Sim.Cli.MachineCommands.Run(args); break;
@@ -26,15 +31,23 @@ try
             Console.WriteLine(Json(new CalculateGeometry(StaticAlignedGeometry.Calculate).Run(Scenario(path))));
             break;
         case ["observe", var size, var seed, var sheet, "image" or "probe", var dir]:
-            var run = new Observe(new SheetProjector()).Run(int.Parse(size), int.Parse(seed), sheet, args[4] == "probe");
-            Save(dir, run.Data, run.Trace, sheet, int.Parse(seed));
-            Console.WriteLine(Json(new { directory = dir, synthetic = true }));
+            Console.WriteLine(SheetCommands.Generate(observe, int.Parse(size), int.Parse(seed),
+                sheet, args[4] == "probe", dir));
+            break;
+        case ["noisy", var size, var seed, var sheet, var noise, var sd, var dir]:
+            int noiseSeed = int.Parse(noise);
+            var probe = new GaussianProbe(new Random(noiseSeed));
+            Console.WriteLine(SheetCommands.Noisy(observe, int.Parse(size), int.Parse(seed), sheet, noiseSeed,
+                double.Parse(sd, NumberStyles.Float, CultureInfo.InvariantCulture), probe.Measure, dir));
+            break;
+        case ["study", "development" or "holdout", var protocol, var dir]:
+            Console.WriteLine(StudyCommand.Run(observe, args[1], protocol, dir));
             break;
         case ["reconstruct", var input]:
-            Console.WriteLine(Json(BlindInference.Run(Read<Observation>(input))));
+            Console.WriteLine(SheetCommands.Reconstruct(input));
             break;
         case ["evaluate", var truth, var estimate]:
-            Console.WriteLine(Json(new { correct = Evaluation.Correct(Read<string>(truth), Read<Estimate>(estimate)) }));
+            Console.WriteLine(SheetCommands.Evaluate(truth, estimate));
             break;
         case ["replay", var trace, var profile, "serial" or "des"]:
             var machine = Read<Profile>(profile);
@@ -56,23 +69,4 @@ catch (Exception e)
 {
     Console.Error.WriteLine(e.Message);
     return 1;
-}
-
-static void Save(string dir, Observation observation, Workload trace, string sheet, int seed)
-{
-    if (Directory.Exists(dir)) throw new ArgumentException("Choose a new output directory.");
-    string target = Path.TrimEndingDirectorySeparator(Path.GetFullPath(dir));
-    string temp = target + "." + Guid.NewGuid().ToString("N");
-    Directory.CreateDirectory(temp);
-    try
-    {
-        void Write<T>(string name, T data) => File.WriteAllText(Path.Combine(temp, name + ".json"), Json(data));
-        Write("truth", sheet);
-        Write("observation", observation);
-        Write("trace", trace);
-        Write("manifest", new { model = "static-sheet-v1", seed, observation.Side,
-            probe = observation.NearColumnSum.HasValue, runtime = Environment.Version.ToString() });
-        Directory.Move(temp, target);
-    }
-    finally { if (Directory.Exists(temp)) Directory.Delete(temp, true); }
 }
