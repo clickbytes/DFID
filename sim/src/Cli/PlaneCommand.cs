@@ -21,7 +21,7 @@ internal sealed record PlaneSettings(string Schema, int Side, string[] Scenes, i
 
 internal sealed record PlaneArm(string ObservationSha256, double Weight, int Iterations, PlaneResult Result);
 internal sealed record PlaneRow(string Scene, string DensitySha256, string ReplaySha256, PlaneArm Column, PlaneArm Four);
-internal sealed record PlaneTimes(string Scene, long ProjectionBytes, double ProjectionMs, double InferenceMs, double ValidationMs);
+internal sealed record PlaneTimes(string Scene, long ProjectionBytes, double ProjectionMs, long InferenceBytes, double InferenceMs, double ValidationMs);
 
 internal static class PlaneCommand
 {
@@ -55,7 +55,7 @@ internal static class PlaneCommand
             output.Save("performance", new
             {
                 peakBytes = process.PeakWorkingSet64, scenes = times, denseBytes,
-                scope = "host peak through scene evaluation. Projection bytes count current thread allocations from source setup to noiseless means including density hash."
+                scope = "host peak through scene evaluation. Projection bytes count current thread allocations from source setup to noiseless means including density hash. Inference includes observations, hashes, posterior and mean scoring. Validation includes replay and voxel scoring."
             });
             output.Save("experiment", new { protocol = p, protocolSha256 = Convert.ToHexStringLower(SHA256.HashData(raw)),
                 provenance = VolumeProvenance.Capture(), column, four });
@@ -67,10 +67,9 @@ internal static class PlaneCommand
         Console.WriteLine(Files.Json(new { directory = destination }));
     }
 
-    private sealed record Channel(string Digest, SparseFit Fit, PlaneAudit Audit)
+    private sealed record Channel(string Digest, double Weight, int Iterations, PlaneAudit Audit)
     {
-        public PlaneArm Finish() => new(Digest, Fit.Weight ?? throw new InvalidOperationException("No fit."),
-            Fit.Iterations, Audit.Finish());
+        public PlaneArm Finish() => new(Digest, Weight, Iterations, Audit.Finish());
     }
 
     private static string Digest(double?[] observed)
@@ -103,17 +102,18 @@ internal static class PlaneCommand
         double projectionMs = timer.Elapsed.TotalMilliseconds;
         long projectionBytes = GC.GetAllocatedBytesForCurrentThread() - allocated;
         timer.Restart();
+        allocated = GC.GetAllocatedBytesForCurrentThread();
         Channel Infer(double[] means, BudgetAllocation a)
         {
             double sd = a.NoiseSd;
             int k = a.Slabs;
             var observed = VolumeGenerator.ReadMeans(means, n, k, p.Seed, sd, 0);
-            var baseline = VolumeInference.Infer(n, k, observed, sd);
-            var fit = SparseInference.Infer(n, k, observed, sd);
-            return new(Digest(observed), fit, new(n, k, means, observed, sd, baseline, fit.Estimate));
+            var fit = new PlaneEstimates(n, k, observed, sd);
+            return new(Digest(observed), fit.Weight, fit.Iterations, new(means, fit));
         }
         var a = Infer(projected.Columns, column);
         var b = Infer(projected.Slabs, four);
+        long inferenceBytes = GC.GetAllocatedBytesForCurrentThread() - allocated;
         double inferenceMs = timer.Elapsed.TotalMilliseconds;
         timer.Restart();
         string replay = PlaneProjection.Visit(n, generator, (z, plane) =>
@@ -122,6 +122,6 @@ internal static class PlaneCommand
             b.Audit.Add(z, plane);
         });
         var row = new PlaneRow(scene, projected.DensitySha256, replay, a.Finish(), b.Finish());
-        return (row, new(scene, projectionBytes, projectionMs, inferenceMs, timer.Elapsed.TotalMilliseconds));
+        return (row, new(scene, projectionBytes, projectionMs, inferenceBytes, inferenceMs, timer.Elapsed.TotalMilliseconds));
     }
 }

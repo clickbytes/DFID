@@ -13,13 +13,18 @@ public sealed record MeasurementInterval(string Status, double? Lower, double? U
         if (!double.IsFinite(x))
             throw new ArgumentOutOfRangeException(nameof(observed), "Expected a finite reading or null.");
 
+        var (lower, upper) = Bounds(x, noise);
+        if (lower > upper) return new("EMPTY", null, null);
+        return new(noise == 0 ? "EXACT" : "INTERVAL", lower, upper);
+    }
+
+    // Complete inputs validated by the caller. A reversed pair denotes an empty set.
+    internal static (double Lower, double Upper) Bounds(double x, double noise)
+    {
         // Intersect the interval with the support. Clamping both endpoints would turn
         // a disjoint interval into a spurious point estimate at zero or one.
         double radius = Z975 * noise;
-        double lower = Math.Max(0, x - radius);
-        double upper = Math.Min(1, x + radius);
-        if (lower > upper) return new("EMPTY", null, null);
-        return new(noise == 0 ? "EXACT" : "INTERVAL", lower, upper);
+        return (Math.Max(0, x - radius), Math.Min(1, x + radius));
     }
 
     public bool? Contains(double mean)

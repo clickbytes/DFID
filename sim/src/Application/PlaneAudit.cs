@@ -15,47 +15,43 @@ public sealed record PlaneResult(int Slabs, int Count, double OracleMse, int Con
 public sealed class PlaneAudit
 {
     private readonly double[] targets;
-    private readonly double?[] baseline, sparse;
+    private readonly double[] baseline, sparse;
     private readonly int side, slabs, thickness, baselineHits, sparseHits, confidenceHits, empty;
     private readonly double baselineMeanMse, sparseMeanMse;
     private double oracleSum, baselineSum, sparseSum;
     private int next;
 
-    public PlaneAudit(int side, int slabs, double[] targets, double?[] observed, double sd,
-        VolumeEstimate baselineFit, VolumeEstimate sparseFit)
+    public PlaneAudit(double[] targets, PlaneEstimates estimates)
     {
-        if (side is < 1 or > 256 || slabs is not (1 or 4) || side % slabs != 0 ||
-            targets.Length != side * side * slabs || observed.Length != targets.Length)
-            throw new ArgumentException("Expected full planes and one or four depth averages.");
-        this.side = side;
-        this.slabs = slabs;
+        side = estimates.Side;
+        slabs = estimates.Slabs;
+        if (targets.Length != side * side * slabs)
+            throw new ArgumentException("Expected a target for each measurement.");
         this.targets = targets;
         thickness = side / slabs;
-        baseline = baselineFit.Mean;
-        sparse = sparseFit.Mean;
-        (baselineMeanMse, baselineHits) = MeasureMeans(baselineFit);
-        (sparseMeanMse, sparseHits) = MeasureMeans(sparseFit);
+        baseline = new double[targets.Length];
+        sparse = new double[targets.Length];
+        (baselineMeanMse, baselineHits) = MeasureMeans(estimates, false, baseline);
+        (sparseMeanMse, sparseHits) = MeasureMeans(estimates, true, sparse);
         for (int j = 0; j < targets.Length; j++)
         {
-            var set = MeasurementInterval.From(observed[j], sd);
-            if (set.Status == "MISSING") throw new ArgumentException("Incomplete plane measurement.");
-            if (set.Status == "EMPTY") empty++;
-            if (set.Contains(targets[j]) == true) confidenceHits++;
+            var (lo, hi) = estimates.Confidence(j);
+            if (lo > hi) empty++;
+            if (lo <= targets[j] && targets[j] <= hi) confidenceHits++;
         }
     }
 
-    private (double Mse, int Hits) MeasureMeans(VolumeEstimate fit)
+    private (double Mse, int Hits) MeasureMeans(PlaneEstimates estimates, bool useSparse, double[] means)
     {
-        if (fit.Mean.Length != targets.Length || fit.Lower95.Length != targets.Length ||
-            fit.Upper95.Length != targets.Length) throw new ArgumentException("Mismatched plane estimate.");
         int hits = 0;
         double squared = 0;
         for (int j = 0; j < targets.Length; j++)
         {
-            if (targets[j] is not (>= 0 and <= 1) || fit.Mean[j] is not double value ||
-                value is not (>= 0 and <= 1) || fit.Lower95[j] is not double lo ||
-                fit.Upper95[j] is not double hi || !(0 <= lo && lo <= hi && hi <= 1))
+            var (value, lo, hi) = estimates.Posterior(j, useSparse);
+            if (targets[j] is not (>= 0 and <= 1) || value is not (>= 0 and <= 1) ||
+                !(0 <= lo && lo <= hi && hi <= 1))
                 throw new ArgumentException("Invalid plane estimate or target.");
+            means[j] = value;
             if (lo <= targets[j] && targets[j] <= hi) hits++;
             squared += (targets[j] - value) * (targets[j] - value);
         }
@@ -73,7 +69,7 @@ public sealed class PlaneAudit
             double x = plane[i];
             if (x is not (>= 0 and <= 1)) throw new ArgumentException("Invalid density.");
             int j = start + i;
-            double a = x - targets[j], b = x - baseline[j]!.Value, c = x - sparse[j]!.Value;
+            double a = x - targets[j], b = x - baseline[j], c = x - sparse[j];
             oracle += a*a;
             uniform += b*b;
             mixture += c*c;

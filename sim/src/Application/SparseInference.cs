@@ -11,6 +11,31 @@ public static class SparseInference
     public static SparseFit Infer(int side, int slabs, double?[] observations, double noise)
     {
         if (noise == 0) return new(VolumeInference.Infer(side, slabs, observations, noise), null, 0);
+        var fitted = FitPrior(side, slabs, observations, noise);
+        if (fitted is null || fitted.Weight == 0)
+            return new(VolumeInference.Infer(side, slabs, observations, noise), fitted?.Weight, 0);
+
+        int n = observations.Length;
+        var result = new VolumeEstimate(new double?[n], new double?[n], new double?[n],
+            new double?[n], new string[n]);
+        for (int i = 0; i < n; i++)
+        {
+            if (observations[i] is not double x)
+            {
+                result.Status[i] = "MISSING";
+                continue;
+            }
+
+            (result.Mean[i], result.Lower95[i], result.Upper95[i]) = fitted.Posterior(x);
+            result.Status[i] = side == slabs ? "INFERRED" : "INFERRED_DEPTH_UNRESOLVED";
+        }
+
+        VolumeInference.NormalizeShares(side, slabs, result);
+        return new(result, fitted.Weight, fitted.Iterations);
+    }
+
+    internal static Prior? FitPrior(int side, int slabs, double?[] observations, double noise)
+    {
         if (side <= 0 || slabs is not (1 or 4) || side % slabs != 0 ||
             observations is null || observations.LongLength != (long)side * side * slabs ||
             !(noise is >= 0.025 and <= 0.25))
@@ -27,38 +52,28 @@ public static class SparseInference
             // Ratio of the marginal densities under U[0,Cut] and U[0,1].
             ratios[measured++] = Fraction(low.LogMass, high.LogMass) / Cut;
         }
-        if (measured == 0) return new(VolumeInference.Infer(side, slabs, observations, noise), null, 0);
+        if (measured == 0) return null;
         var (weight, iterations) = Fit(ratios.AsSpan(0, measured));
-        if (weight == 0) return new(VolumeInference.Infer(side, slabs, observations, noise), 0, 0);
+        return new(weight, iterations, noise);
+    }
 
-        int n = observations.Length;
-        var result = new VolumeEstimate(new double?[n], new double?[n], new double?[n],
-            new double?[n], new string[n]);
-        double logLow = Math.Log((1 - weight) + weight / Cut);
-        double logHigh = Math.Log(1 - weight);
-        for (int i = 0; i < n; i++)
+    // One fit per arm. Full exports and the compact scorer share the same scalar posterior.
+    internal sealed record Prior(double Weight, int Iterations, double Noise)
+    {
+        private readonly double logLow = Math.Log((1 - Weight) + Weight / Cut);
+        private readonly double logHigh = Math.Log(1 - Weight);
+
+        internal (double Mean, double Low, double High) Posterior(double x)
         {
-            if (observations[i] is not double x)
-            {
-                result.Status[i] = "MISSING";
-                continue;
-            }
-
-            var low = new SparseSegment(x, noise, 0, Cut);
-            var high = new SparseSegment(x, noise, Cut, 1);
+            if (Weight == 0) return BoundedGaussian.Posterior(x, Noise);
+            var low = new SparseSegment(x, Noise, 0, Cut);
+            var high = new SparseSegment(x, Noise, Cut, 1);
             double mass = Fraction(low.LogMass + logLow, high.LogMass + logHigh);
-            result.Mean[i] = mass * low.Mean + (1 - mass) * high.Mean;
-            result.Lower95[i] = Quantile(0.025);
-            result.Upper95[i] = Quantile(0.975);
-            result.Status[i] = side == slabs ? "INFERRED" : "INFERRED_DEPTH_UNRESOLVED";
-
             double Quantile(double p) => p <= mass
                 ? low.Quantile(p / mass)
                 : high.Quantile((p - mass) / (1 - mass));
+            return (mass * low.Mean + (1 - mass) * high.Mean, Quantile(0.025), Quantile(0.975));
         }
-
-        VolumeInference.NormalizeShares(side, slabs, result);
-        return new(result, weight, iterations);
     }
 
     private static double Fraction(double logLow, double logHigh)
