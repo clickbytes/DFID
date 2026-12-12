@@ -37,7 +37,7 @@ sealed class Poisson
 
     public Poisson(double mean)
     {
-        if (!(mean >= 50 && mean <= 100_000)) throw new ArgumentOutOfRangeException(nameof(mean));
+        if (!(mean >= 50 && mean <= 140_000)) throw new ArgumentOutOfRangeException(nameof(mean));
         int radius = (int)Math.Ceiling(16 * Math.Sqrt(mean) + 32);
         int mode = (int)mean;
         start = Math.Max(0, mode - radius);

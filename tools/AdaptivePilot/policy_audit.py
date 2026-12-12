@@ -42,14 +42,14 @@ def preferred(table):
     return np.argmax(returns / visits, axis=1)
 
 
-def observe(y, actions):
+def observe(y, actions, science_scale=1, blank_scale=1):
     # Rebuild prefixes by counting visits to each action. No action order logic
     # or index function is shared with the research executable.
     stats, rates, reductions = [], [], []
     for side in range(2):
         science_steps = actions.count(side)
         blank_steps = actions.count(side+2)
-        s, b = 624 * (1+science_steps), 537 + 624 * blank_steps
+        s, b = 624 * (1+science_steps) * science_scale, (537 + 624 * blank_steps) * blank_scale
         science = y[:, side, 2*science_steps]
         blank = y[:, side, 6+blank_steps]
         m, v = estimate(science, blank, s, b, "Measured", None)

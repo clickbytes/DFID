@@ -85,7 +85,7 @@ This comparison isolates a particular change in allocation under stationary cond
 
 For every coupled observation history, success of any feasible scheduler implies that at least one of the recorded terminal decisions is correct. The frequency of that event bounds what a scheduler can achieve in this model, including schedules selected using the intermediate readings. This argument depends on stationary independent increments, the frozen estimator and the specified action menu. It does not bound all possible instruments, estimators or observation times.
 
-All eight tested policies cleared the joint success and error criteria in the other 15 settings. All failed in the six settings with 75% and 25% source fractions. The largest upper bounds on wrong decisions and on winners on ties were below 0.034% and 1.69% respectively. The missed decisions reflect abstention. For the six difficult settings, test a change in measurement resources or in the estimator before investing in a larger learning model.
+All eight tested policies cleared the joint success and error criteria in the other 15 settings. All failed in the six settings with 75% and 25% source fractions. The largest upper bounds on wrong decisions and on winners on ties were below 0.034% and 1.69% respectively. The missed decisions reflect abstention. For the six difficult settings, the [resource study](ADAPTIVE-BUDGET.md) compares longer observation with collecting more science or background counts.
 
 ## Assessment replay and evidence
 

@@ -59,9 +59,9 @@ def increments(data):
     return counts
 
 
-def audit_draws(data, cell, phase, broad=False):
+def audit_draws(data, cell, phase, broad=False, model=None):
     samples = increments(data)
-    expected = means(cell, broad)
+    expected = means(cell, broad) if model is None else model
     if phase == "ambiguous":
         expected = np.tile(TIMES[:, None] * np.array([[.5319134937672008, .4680865062327992]]), (2, 1, 1))
         expected[:, 6:] = TIMES[6:, None] * .25

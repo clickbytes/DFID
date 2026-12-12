@@ -5,6 +5,9 @@ try
     switch (args)
     {
         case ["check"]: Checks.Run(); break;
+        case ["budget", var baseline, var planner, var study]:
+            BudgetStudy.Run(baseline, planner, study);
+            break;
         case ["feedback", var original, var fitted, var fresh]:
             FeedbackStudy.Run(original, fitted, fresh);
             break;
@@ -13,7 +16,7 @@ try
         case ["select", var policy, var selection]: Comparison.Select(policy, selection); break;
         case ["train", var training]: Evidence.Run(training, Training.Run); break;
         case ["fixed", var output]: Evidence.Run(output, FixedStudy.Run); break;
-        default: throw new ArgumentException("Expected check, plan NEW_DIRECTORY, train NEW_DIRECTORY, fixed NEW_DIRECTORY select|assess POLICY_CSV NEW_DIRECTORY or feedback POLICY_CSV PLANNING_CSV NEW_DIRECTORY");
+        default: throw new ArgumentException("Expected check, plan NEW_DIRECTORY, train NEW_DIRECTORY, fixed NEW_DIRECTORY select|assess POLICY_CSV NEW_DIRECTORY or feedback|budget POLICY_CSV PLANNING_CSV NEW_DIRECTORY");
     }
     return 0;
 }

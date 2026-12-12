@@ -68,7 +68,24 @@ static class Checks
             int pair = Decisions.RatePair(group);
             Require(pair / 4 == new[] {0, 2, 3}[group] && pair % 4 == new[] {1, 0, 1}[group], "pair rule");
         }
-        Console.WriteLine("PASS costs, prefixes, order, isolation, state fallback, rewards and ties");
+        var reference = Resources.Scenario(0);
+        Require(reference.Normalize(initial) == initial, "nominal rates");
+        for (int i = 0; i < 18; i++)
+        {
+            var resource = Resources.Scenario(i);
+            var shot = resource.Normalize(initial);
+            double clock = 2 * shot.A.Blank.Seconds / resource.Blank +
+                4 * shot.A.Science.Seconds / resource.Science + 6*5;
+            Require(Math.Abs(clock - 60 * resource.Minutes) < 1e-8, "budget calibration");
+            for (int id = 9; id < 27; id++)
+            {
+                var scene = Scene.FromId(id);
+                var (x, y) = resource.Background(scene);
+                Require(Math.Abs(x + y - 1) < 1e-12 && (resource.Drift == 0 ? x == scene.BlankA :
+                    (x - scene.BlankA) * resource.Drift < 0), "background transfer");
+            }
+        }
+        Console.WriteLine("PASS costs, prefixes, order, isolation, state fallback, rewards, ties and resources");
     }
 
     static bool RejectsExtraExposure(Instrument test, Readings full)

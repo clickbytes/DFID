@@ -38,11 +38,14 @@ sealed class Instrument
     readonly Readout readout = Readout.FoldedBands;
     readonly Exposure[] cumulative = new Exposure[18];
 
-    public Instrument(string phase, Scene scene)
+    public Instrument(string phase, Scene scene) : this(phase, scene, 1, 1, scene.BlankA, scene.BlankB) { }
+
+    public Instrument(string phase, Scene scene, double scienceScale, double blankScale,
+        double scienceBackgroundA, double scienceBackgroundB)
     {
         stream = new Draws($"dfid-schedule/1|{phase}|{scene.Id}");
-        SetPath(0, scene.FractionA, scene.SourceA, scene.BlankA);
-        SetPath(9, scene.FractionB, scene.SourceB, scene.BlankB);
+        SetPath(0, scene.FractionA, scene.SourceA, scene.BlankA, scienceScale, blankScale, scienceBackgroundA);
+        SetPath(9, scene.FractionB, scene.SourceB, scene.BlankB, scienceScale, blankScale, scienceBackgroundB);
     }
 
     // Dedicated branch for the F059 ambiguity check. It has no scene labels.
@@ -56,15 +59,18 @@ sealed class Instrument
 
     public static Instrument Ambiguous() => new("ambiguous", 2 * (.5319134937672008 - .25));
 
-    void SetPath(int path, double f, double signal, double background)
+    void SetPath(int path, double f, double signal, double background,
+        double scienceScale = 1, double blankScale = 1, double? scienceBackground = null)
     {
         for (int i = 0; i < Intervals.Length; i++)
         {
             double sourceRate = i < 6 ? 100 * f : 0;
             double blankRate = 100 * (1 - f);
-            double plus = sourceRate * signal + blankRate * background;
-            quantiles[(path + i) * 2] = new(Intervals[i] * plus);
-            quantiles[(path + i) * 2 + 1] = new(Intervals[i] * (sourceRate + blankRate - plus));
+            double effective = Intervals[i] * (i < 6 ? scienceScale : blankScale);
+            double bg = i < 6 ? scienceBackground ?? background : background;
+            double plus = sourceRate * signal + blankRate * bg;
+            quantiles[(path + i) * 2] = new(effective * plus);
+            quantiles[(path + i) * 2 + 1] = new(effective * (sourceRate + blankRate - plus));
         }
     }
 
