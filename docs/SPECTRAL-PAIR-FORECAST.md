@@ -526,3 +526,49 @@ for precision in (.02, .05):
         measured_rate = blank_term / (precision**2 - science_term)
         print(blank_rate, precision, ceil(known_rate), ceil(measured_rate))
 ```
+
+## Split a fixed elapsed budget between science and blank
+
+When the blank needs a separate acquisition, let a be the fraction of total exposure time allocated to it. Substitute Tᵦ = aT and Tₛ = (1−a)T into the source-fraction variance. Substitute N = RTₛ into the contrast variance. Optimize the resulting power, using the null variance to set the threshold and the alternative variance to score detection.
+
+Use total rate R = 2 e⁻/s in both apertures, source fractions 0.5 and 0.6, and the same contrasts as in the corrected dilution example. The two apertures are measured concurrently within each acquisition. The calculation uses stable symmetric background, independent Poisson science and blank captures and the first-order covariance model. At fixed science parameters, the bin fraction and total count have zero first-order covariance. Switching overhead is omitted.
+
+| Total exposure | Optimal blank share | Approximate power | Power for equal science and blank time |
+|---:|---:|---:|---:|
+| 800 s | 11.7% | 75.0% | 57.9% |
+| 1200 s | 12.2% | 88.1% | 73.0% |
+| 1600 s | 12.5% | 94.6% | 83.1% |
+
+At 1200 s the selected allocation is about 146 s for the blank and 1054 s for science. The science noise in this example makes it preferable to tolerate more uncertainty in the source fraction than to aim for the separate 0.02 SD target. A blank also used to remove spectral asymmetry may require additional counts. Optimize again using the complete measurement model and any measured overhead.
+
+```python
+from scipy.optimize import minimize_scalar
+
+def variance(contrast, fraction, blank_share, total_seconds):
+    rate = 2.
+    background = rate * (1 - fraction)
+    science = (1 - blank_share) * total_seconds
+    blank = blank_share * total_seconds
+    p = .5 + fraction * contrast * gain / 2
+    fraction_variance = background / (rate**2 * blank) + (
+        background**2 / (rate**3 * science)
+    )
+    return 4 * p * (1 - p) / (rate * science * fraction**2 * gain**2) + (
+        (contrast / fraction)**2 * fraction_variance
+    )
+
+def allocated_power(blank_share, total_seconds):
+    reference = variance(.25, .5, blank_share, total_seconds)
+    null_sd = (reference + variance(.25, .6, blank_share, total_seconds))**.5
+    alternative_sd = (reference + variance(.50, .6, blank_share, total_seconds))**.5
+    return norm.sf((norm.ppf(.95) * null_sd - .25) / alternative_sd)
+
+for total_seconds in (800, 1200, 1600):
+    allocation = minimize_scalar(
+        lambda a: -allocated_power(a, total_seconds),
+        bounds=(.0001, .9999), method="bounded",
+    ).x
+    print(total_seconds, f"{allocation:.1%}",
+          f"{allocated_power(allocation, total_seconds):.1%}",
+          f"{allocated_power(.5, total_seconds):.1%}")
+```
