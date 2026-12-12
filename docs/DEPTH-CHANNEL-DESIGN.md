@@ -23,6 +23,12 @@ Recompute the table from the checkout root with `python3 tools/check_depth_chann
 
 The table shows why retaining rank alone is an insufficient design criterion. The contrast can be identifiable in the mean operator while the fixed exposure provides little power. The equal-readout assumption also differs from the Poisson and gain model in S04. These values are analytical sensitivities for a hypothetical operator.
 
+## Numerical check of the operator
+
+Run `python3 tools/check_depth_channel_design.py --simulate` to apply the mixing operator to two opposite half-full profiles and simulate the prespecified contrast test. At full mixing both profiles give four exact means of 0.5. At zero mixing both input profiles are preserved.
+
+The simulation uses 50,000 fixed-seed Gaussian noise pairs reused across 30 conditions. For each of the 24 table entries, it tests the contrast required for 80% power, capped at the largest feasible contrast of 1. Six full-mixing controls use contrast 1. The largest absolute deviation from analytic power was 0.00307, within the numerical check tolerance of 0.01. Eighteen table entries reached the 80% target within the allowed contrast range. Reusing draws makes the checks paired across conditions. This is a numerical verification of the Gaussian calculation and operator endpoints.
+
 ## Proposed validation sequence
 
 1. Reproduce C7 at a = 0 and use the exact ambiguous C2 pair as the rank-one control at a = 1.
