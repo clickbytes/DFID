@@ -18,6 +18,8 @@ For the projected source share use the lower science central limit, upper blank 
 
 For a power bound first enclose the generating probabilities over the full shift range, then use the low endpoint for the lower count quantile and the high endpoint for the upper. Binomial counts increase stochastically with success probability. This encloses the 82% joint prediction event for each fixed pair of shifts. Apply the protected inference to that outer box. As in F045 the quota probability gives an unconditional power floor of 80.36% wherever the contrast margin is positive. All bounds assume a deterministic shift limit. Estimating h from noisy calibration needs its own error allowance.
 
+A [four-channel score](FOUR-BIN-SCORE.md) tests whether the same readout can reduce sensitivity to this shift.
+
 ## A false discovery and its control
 
 **F047 · Analytical bound.** Both sources have contrast 0.25 under the null. The apparent values below follow from inserting the shifted marginal probabilities into the aligned equations. The last two columns instead evaluate the protected procedure over the entire shift interval for each aperture.
