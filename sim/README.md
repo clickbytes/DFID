@@ -117,3 +117,7 @@ For side 64 and seed 42 the control results are UNKNOWN twice without a probe an
 | local | 162432 | 29440 |
 
 All rates are invented scenario parameters. Each profile uses the same abstract resources. These numbers convey no measured hardware performance or advantage. No CUDA, bank-level memory, quantum processor, physical sensor or validated evolution solver is implemented.
+
+## Build the standalone Linux x64 package
+
+Run `./sim/publish-linux.sh runs/DFID` from the checkout root on Linux x64. This requires the SDK, Python and GNU command-line tools. The first restore may need network access for the runtime pack. The target must be new. The package includes runtime notices and [operating instructions](DISTRIBUTION.md). The published CLI runs independently of the SDK and the study archives.
