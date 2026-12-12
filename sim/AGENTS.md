@@ -11,6 +11,8 @@ python3 ../tools/check_depth_channel_design.py --simulate --cli ./dfid
 python3 ../tools/check_fingerprint_covariance.py
 ```
 
+For the proposed v0.5 spectral replication, read the [count protocol](../docs/SPECTRAL-COUNT-PROTOCOL.md) and [development stream audit](../docs/COUNT-STREAM-AUDIT.md). Use only labels 150000–150007 for development. Reserve 151000–151007 for the reviewed evaluation path. Never inspect their stream prefixes during development. Existing C-series studies remain separate.
+
 All C-series cases have been opened. Use these ranges for regression only.
 
 | Study | Seed range | Additional replay |

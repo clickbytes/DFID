@@ -85,6 +85,12 @@ The [forecast guide](docs/SPECTRAL-FORECASTS.md) explains which results apply to
 | F049 | Offline channel design | At h = 0.05 line SD, separate edges for shift scoring and share estimation lowered the nominal sufficient contrast difference from 0.49 to 0.35. This compares one score family without read noise. | [Separate edges](docs/FOUR-BIN-SCORE.md#results-for-separate-edges) |
 | F050 | Finite spectral window | At ±4 line SD, retaining the original blank quota caps power at 3.28 × 10⁻⁷ (rounded). Updating quotas and probabilities gives a sufficient difference of 0.49 with six bins versus 0.61 with four. | [Detector window](docs/DETECTOR-WINDOW.md#results) |
 
+## Sampling diagnostics
+
+| ID | Evidence | Finding and scope | Source |
+|---|---|---|---|
+| F051 | .NET development check | With adjacent labels 60000 of 60000 triples satisfied a modular relation. Hashing only the seed left 571 matches in a seed-dependent check. A full key and counter yielded none on these draws. | [Stream audit](docs/COUNT-STREAM-AUDIT.md#results) |
+
 ## Recording and reuse
 
 Append a row for each new material result, including null results, failed controls and reversals. Allocate the next unused F number. Keep old IDs stable. For corrections, link the superseding entry from the original row. Include the evidence type, conditions, outcome, limitation and a relative link to the reproducible report or archived run. Cite the register revision when exporting a document. Keep experimental proposals in the [research programme](docs/RESEARCH-PROGRAMME.md) or [bench protocol](docs/SPECTRAL-BENCH-PROTOCOL.md) until results exist.

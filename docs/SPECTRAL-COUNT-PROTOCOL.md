@@ -2,6 +2,8 @@
 
 This preregistered software replication uses the published [F019 and F020 examples](NEXT-RESEARCH.md). The reference predictions and Python outcomes were already public at revision ba7690a. The new random draws test implementation agreement. Physical transfer and the scientific gates remain open.
 
+**Pre-evaluation review.** [F051](COUNT-STREAM-AUDIT.md) detected structure across development streams. Keep the table below frozen. Resolve generator and sampling details in a reviewed addendum before opening evaluation streams. Do not pass the labels directly to System.Random.
+
 ## Question and controls
 
 Does a second sampling path reproduce the expected alarm rates for a coherent wavelength error and a differential error? Can it distinguish an integrated-light contrast from a mean over regions?
