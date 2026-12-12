@@ -29,4 +29,20 @@ Central portfolio [index](https://github.com/clickbytes/clickbytes), [cross-prog
 DFID owns architecture diagrams, interface mappings, reference design scenarios, limitations and presentation. A new measurement method belongs to TRUTH/ASAP/GERG/PRISM, state solver to BABE/FRACTALS, physical representation to MATTER, compute to NOVA-X/MOSAIC/SENSILICA. Propose upstream work separately; don't silently modify or fork. A source change must not upgrade the evidence class without review.
 
 ## v0.2 clarification
-GERG's primary mission is inherited as a reference: its [Window programme](https://github.com/clickbytes/GERG/blob/main/docs/PROGRAMME-WINDOW.md) and [C-0003](https://github.com/clickbytes/GERG/blob/main/claims/C-0003.md) identify SOL-500 as a sphere of radius 500 ly. A 1 ly cube is a separate illustrative support. Rechecked FRACTALS state, TRUTH register, ASAP distortion, PRISM mathematics, NOVA-X PCA/Architect, BABE state and MATTER context during this revision; their previous recorded blob IDs still match (apart from files not rechecked). No sibling edits or submodules. The FTL aspiration in historical TRUTH records is outside DFID's mission; leave upstream unchanged. Context only: [half-life-3](https://github.com/clickbytes/half-life-3), [fate-of-carbon](https://github.com/clickbytes/fate-of-carbon), [recurrent-abiogenesis](https://github.com/clickbytes/recurrent-abiogenesis) require separate interface audit before quantitative use. No inference of life. [References](REFERENCES.md) distinguishes established context and proposed integration.
+GERG's primary mission is inherited as a reference: its [Window programme](https://github.com/clickbytes/GERG/blob/main/docs/PROGRAMME-WINDOW.md) and [C-0003](https://github.com/clickbytes/GERG/blob/main/claims/C-0003.md) identify SOL-500 as a sphere of radius 500 ly. A 1 ly cube is a separate illustrative support. Rechecked FRACTALS state, TRUTH register, ASAP distortion, PRISM mathematics, NOVA-X PCA/Architect, BABE state and MATTER context during this revision; their previous recorded blob IDs still match (apart from files not rechecked). This historical review predates the optional checkouts below. The FTL aspiration in historical TRUTH records is outside DFID's mission; leave upstream unchanged. Context only: [half-life-3](https://github.com/clickbytes/half-life-3), [fate-of-carbon](https://github.com/clickbytes/fate-of-carbon), [recurrent-abiogenesis](https://github.com/clickbytes/recurrent-abiogenesis) require separate interface audit before quantitative use. No inference of life. [References](REFERENCES.md) distinguishes established context and proposed integration.
+
+## Optional research checkouts
+
+From the DFID root, fetch only the references needed for the task.
+
+```sh
+git submodule update --init --depth 1 -- references/GERG references/NOVA-X
+git submodule status
+```
+
+| Path | Pinned commit | Read first | DFID question |
+|---|---|---|---|
+| `references/GERG` | [fb958865](https://github.com/clickbytes/GERG/tree/fb958865da5adeff6cd497fa44f8e31014bd3939) | `FINDINGS.md`, `docs/PROGRAMME-WINDOW.md`, `claims/C-0003.md` | S04 and S06 depth ambiguity, comparable support and SOL-500 constraints |
+| `references/NOVA-X` | [f2c50b3f](https://github.com/clickbytes/NOVA-X/tree/f2c50b3fffe6aeeb2ae7e6bfbdfccd20eefacfac) | `research/pca/README.md`, `research/pca/ACTIVE_MEMORY.md`, `research/pca/architect/README.md` | M05 and M07 operation accounting, locality and negative controls |
+
+Both checkout roots declare CC0 1.0. Review asset-specific provenance before any import. Use these as read-only context. The gitlinks pin the source revisions. Do not follow remote HEAD automatically. Review changes in evidence, licenses and interfaces before updating a pin. No upstream executable, data or nested submodule is required by the CLI or tests.

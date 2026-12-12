@@ -1,4 +1,7 @@
 # Concept graph and decision gates
+
+See the [implementation and research flow](IMPLEMENTATION-FLOW.md) for the executable simulator, parallel tasks and evidence decisions.
+
 This is a presentation roadmap, not a research-progress percentage or a commitment to manufacture hardware. P00–P02 define the initial concept. Other gates are optional and have not been executed. Keep work within DFID unless an upstream owner accepts a separate task.
 
 ```mermaid
@@ -40,3 +43,7 @@ No gate asserts FTL communication, true 8-dimensional spacetime, or exact voxel 
 
 ## v0.2 documentation DAG (separate from P00–P11)
 D0 scope → D1 upstream contracts → D2 geometry and D3 state contract → D4 temporal model → D5 fingerprint and D6 atmosphere → D7 hardware mapping → D8 figures → D9 README/docs → D10 checks → D11 publication. See [graph.json](graph.json). These are documentation tasks only. Optional P gates remain unexecuted except documented design contracts; no archival replay, remote prediction or hardware validation performed by publication. D10 structural/numeric checks are distinct from visual review and physical validation. Future optional research: known-truth synthetic case → archive replay → suitable epoch-holdout hindcast → persistence vs physics → identifiability and uncertainty → CPU/GPU baseline → optional near-memory / QPU comparisons. A remote present after 1000 years cannot be directly verified now.
+
+See the [proposed console simulator design](SIMULATOR-PLAN.md) for software boundaries and acceptance tests.
+
+The [research programme](RESEARCH-PROGRAMME.md) separates scientific controls, machine calibration and handoff criteria.

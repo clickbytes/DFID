@@ -1,0 +1,4 @@
+#!/bin/sh
+local_sdk="$(dirname "$0")/.dotnet"
+if [ -x "$local_sdk/dotnet" ]; then export PATH="$(cd "$local_sdk" && pwd):$PATH"; fi
+exec dotnet "$(dirname "$0")/src/Cli/bin/Release/net10.0/dfid.dll" "$@"

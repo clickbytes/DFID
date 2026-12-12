@@ -1,0 +1,1 @@
+{"name":"illustrative-offload","bytes_per_ns":16,"latency_ns":200,"ops_per_ns":256,"launch_ns":5000,"lanes":8}

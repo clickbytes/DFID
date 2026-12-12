@@ -1,12 +1,22 @@
 """DFID concept structural checks, standard library only. Not a physics or rendering test."""
 from pathlib import Path
-import json, math, re, sys, xml.etree.ElementTree as ET
+import graphlib, json, math, re, sys, xml.etree.ElementTree as ET
 root = Path(__file__).resolve().parents[1]
 errors=[]
 def check(ok, msg):
     if not ok: errors.append(msg)
 def load(p): return json.loads((root/p).read_text(encoding="utf-8"))
-for p in root.rglob("*.json"):
+def owned_files(pattern):
+    """External Git checkouts and generated simulator outputs have independent lifecycles."""
+    for path in root.rglob(pattern):
+        parts = path.relative_to(root).parts
+        if parts[0] in {"references", ".git"}:
+            continue
+        if parts[0] == "sim" and set(parts) & {"bin", "obj", "runs", ".dotnet"}:
+            continue
+        yield path
+
+for p in owned_files("*.json"):
     try: json.loads(p.read_text(encoding="utf-8"))
     except Exception as e: errors.append(f"{p}: {e}")
 for p in root.glob("assets/*.svg"):
@@ -17,7 +27,7 @@ for p in root.glob("assets/*.svg"):
         check(e.find(ns+"title") is not None and e.find(ns+"desc") is not None, f"{p}: accessibility")
         check(not any(x.tag in (ns+"script",ns+"foreignObject") for x in e.iter()), f"{p}: script/foreignObject")
     except Exception as e: errors.append(f"{p}: {e}")
-for p in root.rglob("*.md"):
+for p in owned_files("*.md"):
     txt=p.read_text(encoding="utf-8")
     for href in re.findall(r"\]\(([^)]+)\)",txt):
         if href.startswith(("http://","https://","mailto:","#")): continue
@@ -42,6 +52,26 @@ for nodes in (g["nodes"],g["documentation"]["nodes"]):
     try:
         for k in deps: visit(k)
     except ValueError as e: errors.append(str(e))
+# The decision diagram intentionally has feedback. Only work dependencies form a DAG.
+flow=(root/"docs/IMPLEMENTATION-FLOW.md").read_text(encoding="utf-8")
+charts=re.findall(r"```mermaid\n(.*?)```",flow,re.S)
+check(len(charts)==4,"expected decision, delivery, science and machine flowcharts")
+programme=(root/"docs/RESEARCH-PROGRAMME.md").read_text(encoding="utf-8")
+work=graphlib.TopologicalSorter()
+for prefix, count, chart in zip("ISM",(9,7,10),charts[1:]):
+    expected={f"{prefix}{n:02}" for n in range(1,count+1)}
+    ids=set(re.findall(r"^ +([ISM]\d{2})\[",chart,re.M))
+    check(ids==expected | ({"S04"} if prefix=="M" else set()),f"{prefix} flow nodes")
+    table=flow if prefix=="I" else programme
+    check(set(re.findall(rf"^\| ({prefix}\d{{2}}) ",table,re.M))==expected,f"{prefix} task rows")
+    edges=re.findall(r"([ISM]\d{2})(?:\[.*?\])? (?:-->|-\.->)(?:\|.*?\|)? ([ISM]\d{2})",chart)
+    check({n for pair in edges for n in pair}==ids,f"{prefix} disconnected or unknown task")
+    for before, after in edges:
+        work.add(after,before)
+try:
+    tuple(work.static_order())
+except graphlib.CycleError as e:
+    errors.append(f"work dependency cycle {e}")
 c=load("examples/cube-scenario.json")
 check(c["near_face_center_ly"]==c["center_distance_ly"]-c["side_ly"]/2,"near geometry")
 check(c["far_face_center_ly"]==c["center_distance_ly"]+c["side_ly"]/2,"far geometry")
@@ -58,4 +88,4 @@ check(set(load("examples/voxel.json")["domains"])==set("GCQPMITKF"),"8D+F")
 check(math.isclose(1.22*550e-9/2*180/math.pi*3600,.0692,rel_tol=.01),"Rayleigh angle")
 if errors:
     print("\n".join(errors));sys.exit(1)
-print("DFID concept checks passed: XML/JSON, relative file links, 14 sections, 13 primary/16 total SVGs, DAG, geometry, decay, 8D+F and fingerprint boundary.")
+print("DFID concept checks passed: XML/JSON, relative file links, 14 sections, 13 primary/16 total SVGs, DAG, implementation and research flows, geometry, decay, 8D+F and fingerprint boundary.")

@@ -1,0 +1,6 @@
+[submodule "references/NOVA-X"]
+	path = references/NOVA-X
+	url = https://github.com/clickbytes/NOVA-X.git
+[submodule "references/GERG"]
+	path = references/GERG
+	url = https://github.com/clickbytes/GERG.git

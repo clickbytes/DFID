@@ -1,0 +1,34 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using DFID.Sim.Core;
+
+namespace DFID.Sim.Cli;
+
+internal static class Files
+{
+    private static readonly JsonSerializerOptions Options = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
+        RespectRequiredConstructorParameters = true,
+        UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
+        AllowDuplicateProperties = false
+    };
+
+    public static T Read<T>(string path) =>
+        JsonSerializer.Deserialize<T>(File.ReadAllBytes(path), Options) ?? throw new JsonException("Null input.");
+    public static string Json<T>(T value) => JsonSerializer.Serialize(value, Options);
+
+    private record Fixture(string Schema, bool Synthetic, string Frame, double SideLy, double CenterDistanceLy,
+        double ReceptionYear, double ReferenceCoordinateYear)
+    {
+        [JsonExtensionData] public Dictionary<string, JsonElement>? Annotations { get; set; }
+    }
+
+    public static Cube Scenario(string path)
+    {
+        var f = Read<Fixture>(path);
+        if (!f.Synthetic || f.Schema != "dfid-cube-example/0.2" || f.Frame != Cube.Frame)
+            throw new ArgumentException("Unsupported scenario schema or frame.");
+        return new(f.SideLy, f.CenterDistanceLy, f.ReceptionYear, f.ReferenceCoordinateYear);
+    }
+}

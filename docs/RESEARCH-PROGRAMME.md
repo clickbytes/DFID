@@ -1,0 +1,68 @@
+# DFID.Sim research programme
+
+Follow the [implementation and research flow](IMPLEMENTATION-FLOW.md) for delivery order, prerequisites and stop decisions.
+
+**Decision to support.** Which observations improve comparisons of galactic environments, how far can their evolution be inferred, and what machine resources would those inferences need at a fixed quality? A useful outcome may be an unidentifiable variable, an inconclusive ranking or a rejected hardware design.
+
+**Starting point.** The [DFID.Sim console module](../sim/README.md) contains a geometry check, a two-case static synthetic instrument, blind inference, scoring and a discrete-event cost model. It includes an [agent brief](../sim/AGENTS.md), reproducible pilot and tests. The concept repository retains the [software design](SIMULATOR-PLAN.md) and [ownership map](DEPENDENCIES.md). All research decisions below remain open. No P03–P11 gate is closed by the pilot.
+
+## Evidence and experiment design
+
+Maintain two separate records per run. One records what can be learned about the scene. The other records the resources required for that workload. A correct timing estimate cannot establish scientific validity. Faster execution of a biased reconstruction confers no scientific advantage.
+
+1. Before running a study, freeze the question, target population, comparison scale, observation operator, input hashes, parameter grid, excluded cases, scoring rule, decision threshold and resource budget. Version every change. Keep exploratory runs separate.
+2. Split by independent scene or sky region before tuning. Hold out complete histories, including all their projections. Share random seeds across paired methods. Reserve a second generator with different geometry, discretization and nuisance parameters. Only the evaluator can read the hidden truth. Remove truth-bearing filenames and metadata from inputs.
+3. Save native RAW and calibrated OBS separately when real acquisition is introduced. Record instrument response, calibration IDs, units, masks, covariance and provenance. Distinguish past-light-cone constraints LC, reference distributions REF, histories HIST, forecasts FORE and derived features FP. Field status is independent of epoch. Preserve unknowns and measured zeroes.
+4. Save the code revision or archive digest, runtime, host, model versions, commands, seeds, profile and full results including failures. Hash artifacts. Report sample sizes, exclusions, abstention rate and conditional errors together. Use paired scene-level intervals, grouping shared observations. Never count pixels as independent experiments.
+5. Freeze the evaluation set until the pipeline passes synthetic controls. Repeat with independent seeds and alternate assumptions. Publish failed replications. A change to the test set creates a new study.
+
+## Science work packages
+
+| ID | Question and control | Deliverable and decision |
+|---|---|---|
+| S01 | Does static geometry preserve emission times under a reference-epoch change? Vary side, reception and distance. | Compare analytic face centres and angle with independent calculations. Reject frame ambiguity, nonphysical input or answer leakage. |
+| S02 | Can the image distinguish equal columns at different depths? Pair near and far sheets at identical brightness. | Require identical noiseless images and abstention for every ambiguous pair. An ideal foreground probe is a positive control. Any leak stops the study. |
+| S03 | Does a noisy distance constraint improve depth inference? Compare image alone, image plus probe and shuffled probe. | Save probabilities, Brier scores, coverage, abstentions and paired intervals under the protocol below. Restrict conclusions to simulated conditions. |
+| S04 | Which effects survive realistic acquisition? Add one of PSF, sampling, Poisson counts, read noise, missing channels or calibration drift per ablation, then combine. | Check flux accounting, empirical noise variance and residuals. Use competing geometries and independent tracers. Retain multiple admissible depths when unresolved. |
+| S05 | How long is a forecast informative for each variable? Compare persistence, a simple baseline and approved upstream transitions. | Withhold epochs, test conservation and uncertainty coverage. Report error and proper score by horizon. End the supported interval at the first failed horizon. Leave unsupported horizons unknown. |
+| S06 | Can environmental analogues be recovered? Use matched supports, planted analogues, unrelated decoys and shuffled labels. | Report top-k recall, false matches and rank stability under missingness, shared calibration, selection and prior changes. Compare OBS, REF and trajectories separately. Abstain without compatible features and covariance. |
+| S07 | Do synthetic findings survive archival replay? Audit an upstream-approved dataset such as NGC 628 before import. | Pin license, version, calibration and shared data lineage. Compare withheld tracers and documented baselines. Suspend transfer claims on domain shift or missing provenance. |
+
+Use the [time contract](TEMPORAL-RECONSTRUCTION.md) for coupled evolution and [feature contract](FINGERPRINTS.md) for comparisons. The fictional 1 ly cube at 1000 ly tests geometry. The GERG SOL-500 reference has radius 500 ly. Never rank one against the other. Hindcasts cannot directly validate a remote present.
+
+### Next study S03
+
+Use a balanced two-sheet population. Normalize the ideal near-plane sum by total column brightness. Let the observed probe be that fraction plus zero-mean Gaussian noise of known standard deviation in {0.1, 0.5, 1, 2}. Keep the image exact initially. Use equal prior odds and the two Gaussian likelihoods. Treat the absent probe separately with probability 0.5 and UNKNOWN depth. Compute the probability of near with a stable logistic function of (probe − 0.5) / variance. No thresholded depth is required for scoring.
+
+Proposed pilot design uses sides 8, 32 and 64, seeds 0–99 for development and 100–299 for held-out pairs, fresh noise per sheet and a separate recorded permutation seed. Pair bootstrap by seed across sizes using 2000 resamples. Primary endpoint is mean Brier improvement over 0.25 at standard deviation 0.5, averaged over sizes within seed. Require the lower percentile bound of a two-sided 95% interval above zero and no significant improvement for the shuffled negative control. Treat other noise levels as exploratory. Revisit sample size using development variance before freezing the study. Noisy probes, probabilities and bootstrap are future work.
+
+## Machine work packages
+
+Keep physical coordinate years, virtual machine nanoseconds and host elapsed time separate. Functional CPU work supplies a trace. Analytical serial accounting and event replay consume the same trace. Hybrid studies must validate trace completeness before making predictions.
+
+| ID | Experiment | Acceptance evidence |
+|---|---|---|
+| M01 | Deterministic virtual clock and simultaneous events | Stable time and sequence order, no reversal, checked overflow and repeatable output |
+| M02 | Shared read/write link, then bounded buffering, banks and contention | Exact hand schedules, byte conservation, backpressure and queue saturation tests |
+| M03 | CPU lanes, then dependency chains and cache sensitivity | Single-lane reference, independent tasks, no execution before dependency completion |
+| M04 | Accelerator offload with separate host link, device memory and launch costs | Compare resident and streamed inputs, include upload and return traffic, verify output against CPU |
+| M05 | Record and replay batches from projection and reconstruction | Check counts against instrumented kernels. Distinguish logical bytes, cache traffic and device transfers. |
+| M06 | Calibrate CPU first, then available GPU | Fit independent microbenchmarks, predict withheld sizes, report residuals and uncertainty per resource |
+| M07 | Optional NOVA-X near-memory placement | Charge bank conflicts, movement, metadata, coherence and commits. Compare optimized incremental CPU/GPU at equal quality. |
+| M08 | Optional MOSAIC scheduling | Compare fixed and adaptive placement on the same dependency traces including communication overhead |
+| M09 | Integrate acquisition, computation and storage | Bound queues, measure dropped frames and completion latency under bursts and failure injection |
+| M10 | Sweep architectures with frozen scientific outputs | Publish latency, memory, cost and uncertainty. Report energy only with calibrated evidence. Retain dominated designs and failure reasons. |
+
+Current replay covers a minimal M01–M03 model and one logical M05 workload. The offload and local profiles vary generic rates only. M04 and M06–M10 require additional work. QPU experiments remain conditional on a measured classical bottleneck and must include preparation, transfer, sampling and decoding. Quantum optical links are a separate instrument study.
+
+### Calibration protocol M06
+
+Start with sizes 16, 32, 64 and 128. Hold back 48 and 96. Use Release builds, document CPU affinity, runtime, power policy and warmup. Time the projection kernel separately from allocation, generation, serialization and process startup. Record at least 30 timed repetitions per size after warmup and peak resident memory. Fit transfer and compute rates on separate kernels. Check the actual execution schedule against replay before fitting. The pilot CPU loop is sequential.
+
+Proposed screening rule requires median absolute percentage error at most 20% on each withheld size and no unexplained ordering reversal beyond repeat variability. Freeze the rule before measuring. If it fails, localize residuals by stage, add the missing resource and reserve new holdouts. Do not rank hypothetical devices from uncalibrated profile times.
+
+## Handoff and dependencies
+
+Run S01 and S02 controls before S03. S04 precedes S07. S05 and S06 require approved model and data contracts. M01–M05 precede M06, which precedes architecture comparisons. M09 combines S04 and calibrated traces. M10 requires a fixed scientific workload and explicit quality criteria.
+
+Deliver each work package with a runnable command, immutable inputs, tests, machine-readable results, a short interpretation and a list of unresolved questions. Record software status separately from evidence status. Follow the [decision graph](GRAPH-PLAN.md) before extending physical research or touching upstream code.
