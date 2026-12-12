@@ -1,0 +1,15 @@
+{
+  "schema": "dfid-review/1",
+  "revision": "939a3750778c04aa5ca8479619162305c82b30d2",
+  "worktree_changes": false,
+  "archive": "NO_GO",
+  "timing_source": "8a7da39",
+  "placement": "WITHHELD",
+  "split": "holdout",
+  "science": true,
+  "instrument": true,
+  "cpu_screen": true,
+  "cpu_replay": "CPU_KERNEL_ONLY",
+  "hardware_ranking": null,
+  "reason": "No second calibrated platform or measured storage costs"
+}

@@ -13,3 +13,4 @@ python3 tests/stream.py
 python3 tests/placement.py
 python3 tests/archive.py
 python3 tests/evaluation.py
+python3 tests/evidence.py
