@@ -1,0 +1,21 @@
+{
+  "schema": "dfid-depth-budget/1",
+  "side": 32,
+  "scenes": ["uniform", "gaussian-cloud", "filaments", "overlapping-clouds", "moving-cloud", "multi-component"],
+  "first_seed": 62000,
+  "count": 32,
+  "distance_ly": 1000,
+  "reception_year": 0,
+  "reference_sd": 0.05,
+  "conditions": [
+    {"name":"matched","setup":0,"read_fraction":0,"one_budget":1,"four_budget":1},
+    {"name":"setup","setup":0.05,"read_fraction":0,"one_budget":1,"four_budget":1},
+    {"name":"read","setup":0.05,"read_fraction":0.25,"one_budget":1,"four_budget":1},
+    {"name":"extra","setup":0,"read_fraction":0,"one_budget":1,"four_budget":4}
+  ],
+  "bootstrap_seed": 711039,
+  "resamples": 4000,
+  "coverage_floor": 0.90,
+  "coverage_ceiling": 0.99,
+  "uniform_margin": 0.002
+}
