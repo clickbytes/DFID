@@ -10,6 +10,12 @@ Imagine two patches of sky with the same total brightness. In one patch, two sou
 
 Now move the wavelength scale slightly on just one exposure. Two identical patches can appear different. Our immediate question is **how small a real difference can we distinguish from that measurement error, in a given observing time?**
 
+## First result in numbers
+
+![The target-only shift raises false alarms to 15.49%. A real change is detected 76.51% of the time.](docs/figures/spectral-development.svg)
+
+With 10,000 synthetic comparisons per case, shifting only the target spectrum produced **1,549 false alarms**. With both spectra aligned there were 473. The test detected 7,651 of 10,000 real changes in the simulated mixtures. That falls short of our target of 8,000. [How to read the uncertainty bars](docs/COUNT-DEVELOPMENT.md#what-the-rates-support)
+
 ## From a simulated sky to an astronomical comparison
 
 | Stage | Question | Evidence needed to move forward | Status |

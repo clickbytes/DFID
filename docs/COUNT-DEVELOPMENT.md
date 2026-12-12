@@ -15,6 +15,31 @@ All four counts fall in the original prediction intervals and all 24 development
 
 Independent review reconstructed all eight streams in reverse block and word order using 17-trial groups and again in forward 63-trial batches. Both paths matched every record hash from the 100-trial replay. The reviewer recomputed thresholds at 92 decimal digits using mpmath 1.3.0 and checked all marginal intervals. The two independent passes together took 34.5 s. These checks use the same SHA-256 primitive and Python environment. Cross-runtime agreement remains open.
 
+## What the rates support
+
+**F058 · Exploratory uncertainty check.** The protocol prediction intervals answer whether the counts agree with the specified simulator. A confidence interval instead describes rates consistent with the observed counts under a sampling model. Calculate equal-tailed exact binomial limits and allocate 0.05/8 to each tail across four cells. Under independent trials within each cell, joint coverage is at least 95% by the union bound. The development streams are deterministic. These limits illustrate sampling precision under the model and omit any hardware, calibration and session uncertainty.
+
+![False alarms of 4.73%, 4.57% and 15.49% and detection of 76.51%, with simultaneous intervals.](figures/spectral-development.svg)
+
+| Case | Observed | Simultaneous interval | What the development sample supports |
+|---|---:|---:|---|
+| Aligned equal mixtures | 4.73% | 4.22–5.29% | Limit of 5% unresolved |
+| Both shifted | 4.57% | 4.06–5.12% | Limit of 5% unresolved |
+| Only target shifted | 15.49% | 14.60–16.41% | Entire interval above 5% |
+| Contrast +0.25 | 76.51% | 75.43–77.56% | Entire interval below 80% |
+
+Values are rounded to the nearest 0.01 percentage point. The analytical model already specifies its probabilities. These intervals ask what we could infer from samples alone. Keep the four protocol prediction bands unchanged. For field validation, repeated exposures sharing a calibration can violate the independent-trial assumption.
+
+Run with `python3 -` from the repository root at base 9a26269 using SciPy 1.15.3. All four cells took about 0.3 s using the F053 tallies and no extra draws.
+
+```python
+from scipy.stats import beta
+for x in (473,7651,1549,457):
+    lo=beta.ppf(.05/8,x,10001-x)
+    hi=beta.isf(.05/8,x+1,10000-x)
+    print(x,lo,hi)
+```
+
 ### Decision boundary check
 
 Re-reading the recorded counts with intentionally incorrect decision rules exposes two errors that can hide in an aggregate check. These are exploratory mutations of the scoring rule on existing development data.

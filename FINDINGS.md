@@ -94,6 +94,7 @@ The [forecast guide](docs/SPECTRAL-FORECASTS.md) explains which results apply to
 | F051 | .NET development check | With adjacent labels 60000 of 60000 triples satisfied a modular relation. Hashing only the seed left 571 matches in a seed-dependent check. A full key and counter yielded none on these draws. | [Stream audit](docs/COUNT-STREAM-AUDIT.md#results) |
 | F052 | Binary diagnostic | Direct streams agreed on the same side 768 times in 10000 positions versus an independent prediction interval of 48–112. All designated pair summaries passed. | [Binary control](docs/STREAM-BIN-CONTROL.md#results) |
 | F053 | Development replay | The eight development streams reproduced all four count intervals. Only 76.51% of true changes were detected. Target-only drift gave 15.49% false alarms. A strict cutoff missed 306 boundary cases. | [Development evidence](docs/COUNT-DEVELOPMENT.md) |
+| F058 | Development uncertainty | Simultaneous 95% intervals from F053 cross 5% for both aligned and common-shift nulls. The target-only interval lies above 5% and the detection interval below 80% under independent trials. | [Interval check](docs/COUNT-DEVELOPMENT.md#what-the-rates-support) |
 
 ## Intrinsic comparison limits
 

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 546" role="img" aria-labelledby="title description">
+<title id="title">When one spectrum moves, false alarms rise</title>
+<desc id="description">Synthetic development counts. Aligned false alarms were 4.73 percent, both spectra shifted 4.57 percent and target alone shifted 15.49 percent. Only the target shift interval lies wholly above the 5 percent limit. Detection at contrast 0.25 was 76.51 percent and its entire interval lies below the 80 percent goal. The two panels use separate percentage scales.</desc>
+<rect width="980" height="546" rx="14" fill="#f7fafc"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#142e49">
+<text x="30" y="40" text-anchor="start" font-size="28" fill="#142e49" font-weight="700">When one spectrum moves, false alarms rise</text>
+<text x="30" y="71" text-anchor="start" font-size="17" fill="#142e49" font-weight="400">Synthetic development replay   ·   10,000 pairs per case   ·   1,600 detections per region</text>
+<text x="30" y="116" text-anchor="start" font-size="21" fill="#142e49" font-weight="700">False alarms for equal mixtures</text>
+<text x="950" y="116" text-anchor="end" font-size="18" fill="#006955" font-weight="700">Goal ≤ 5%</text>
+<text x="30" y="346" text-anchor="start" font-size="21" fill="#142e49" font-weight="700">Detection of a real contrast difference</text>
+<text x="950" y="346" text-anchor="end" font-size="18" fill="#006955" font-weight="700">Goal ≥ 80%</text>
+<path d="M293.0 135L293.0 270" stroke="#ced8e1" stroke-width="1" />
+<text x="293.0" y="293" text-anchor="middle" font-size="16" fill="#455d72" font-weight="400">0%</text>
+<path d="M423.5 135L423.5 270" stroke="#006955" stroke-width="2.4" stroke-dasharray="6 4"/>
+<text x="423.5" y="293" text-anchor="middle" font-size="16" fill="#006955" font-weight="400">5%</text>
+<path d="M554.0 135L554.0 270" stroke="#ced8e1" stroke-width="1" />
+<text x="554.0" y="293" text-anchor="middle" font-size="16" fill="#455d72" font-weight="400">10%</text>
+<path d="M684.5 135L684.5 270" stroke="#ced8e1" stroke-width="1" />
+<text x="684.5" y="293" text-anchor="middle" font-size="16" fill="#455d72" font-weight="400">15%</text>
+<path d="M815.0 135L815.0 270" stroke="#ced8e1" stroke-width="1" />
+<text x="815.0" y="293" text-anchor="middle" font-size="16" fill="#455d72" font-weight="400">20%</text>
+<text x="30" y="163" text-anchor="start" font-size="17" fill="#142e49" font-weight="400">Aligned</text>
+<path d="M403.02 157L430.96 157" stroke="#205990" stroke-width="3" />
+<path d="M403.02 150L403.02 164" stroke="#205990" stroke-width="2" />
+<path d="M430.96 150L430.96 164" stroke="#205990" stroke-width="2" />
+<circle cx="416.45" cy="157" r="6" fill="#205990"/>
+<text x="950" y="163" text-anchor="end" font-size="19" fill="#205990" font-weight="700">4.73%</text>
+<text x="30" y="208" text-anchor="start" font-size="17" fill="#142e49" font-weight="400">Both spectra shifted</text>
+<path d="M399.07 202L426.56 202" stroke="#205990" stroke-width="3" />
+<path d="M399.07 195L399.07 209" stroke="#205990" stroke-width="2" />
+<path d="M426.56 195L426.56 209" stroke="#205990" stroke-width="2" />
+<circle cx="412.28" cy="202" r="6" fill="#205990"/>
+<text x="950" y="208" text-anchor="end" font-size="19" fill="#205990" font-weight="700">4.57%</text>
+<text x="30" y="253" text-anchor="start" font-size="17" fill="#142e49" font-weight="400">Only target shifted</text>
+<path d="M673.98 247L721.41 247" stroke="#995019" stroke-width="3" />
+<path d="M673.98 240L673.98 254" stroke="#995019" stroke-width="2" />
+<path d="M721.41 240L721.41 254" stroke="#995019" stroke-width="2" />
+<circle cx="697.29" cy="247" r="6" fill="#995019"/>
+<text x="950" y="253" text-anchor="end" font-size="19" fill="#995019" font-weight="700">15.49%</text>
+<path d="M293.0 368L293.0 418" stroke="#ced8e1" stroke-width="1" />
+<text x="293.0" y="441" text-anchor="middle" font-size="16" fill="#455d72" font-weight="400">70%</text>
+<path d="M423.5 368L423.5 418" stroke="#ced8e1" stroke-width="1" />
+<text x="423.5" y="441" text-anchor="middle" font-size="16" fill="#455d72" font-weight="400">75%</text>
+<path d="M554.0 368L554.0 418" stroke="#006955" stroke-width="2.4" stroke-dasharray="6 4"/>
+<text x="554.0" y="441" text-anchor="middle" font-size="16" fill="#006955" font-weight="400">80%</text>
+<path d="M684.5 368L684.5 418" stroke="#ced8e1" stroke-width="1" />
+<text x="684.5" y="441" text-anchor="middle" font-size="16" fill="#455d72" font-weight="400">85%</text>
+<path d="M815.0 368L815.0 418" stroke="#ced8e1" stroke-width="1" />
+<text x="815.0" y="441" text-anchor="middle" font-size="16" fill="#455d72" font-weight="400">90%</text>
+<text x="30" y="399" text-anchor="start" font-size="17" fill="#142e49" font-weight="400">Contrast change of 0.25</text>
+<path d="M434.84 393L490.36 393" stroke="#995019" stroke-width="3" />
+<path d="M434.84 386L434.84 400" stroke="#995019" stroke-width="2" />
+<path d="M490.36 386L490.36 400" stroke="#995019" stroke-width="2" />
+<circle cx="462.91" cy="393" r="6" fill="#995019"/>
+<text x="950" y="399" text-anchor="end" font-size="19" fill="#995019" font-weight="700">76.51%</text>
+<path d="M30 467L950 467" stroke="#ced8e1" stroke-width="1" />
+<text x="30" y="498" text-anchor="start" font-size="17" fill="#142e49" font-weight="400">Dots show observed rates. Bars show simultaneous 95% intervals under independent trials.</text>
+<text x="30" y="524" text-anchor="start" font-size="16" fill="#455d72" font-weight="400">Each shift is +0.1 line standard deviations relative to a centred background.</text>
+</g></svg>
