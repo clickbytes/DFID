@@ -28,6 +28,8 @@ Re-reading the recorded counts with intentionally incorrect decision rules expos
 
 A strict cutoff loses 306 detections in total but still passes both aligned and common-shift prediction intervals. A two-sided cutoff leaves the contrast cell inside its interval but roughly doubles the aligned alarm count. Require exact pair-level agreement, including sign and equality at the boundary.
 
+A [separate bound](TWO-BIN-SHIFT-LIMIT.md) asks whether another two-bin decision could overcome unknown shifts with more counts.
+
 ## Evidence and quick retally
 
 The [summary](evidence/F053.txt) records five lines per cell. For each of its two streams it gives the label, first block digest and SHA-256 of the entire record sequence, followed by totals for source, B and right events and the sample variance of source counts. The fifth line gives cell index, rejections, interval status and correlation.

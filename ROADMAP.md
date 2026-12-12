@@ -28,6 +28,8 @@ A [worked example](docs/SOURCE-CONTRAST-BOUNDS.md#breaking-the-ambiguity-with-a-
 
 The [first contrast curve](docs/INTRINSIC-RECOVERY.md#contrast-against-science-and-blank-counts) shows why we need to budget time for background measurements. In one idealized comparison, 102400 detections per region plus 30000 background detections were enough to support a contrast change of 0.25. With only 3000 background detections, even four times as many science detections left the answer uncertain under the same test. An [illustrative time budget](docs/SCIENCE-BLANK-TIME.md) includes four exposures. Predicting a real observation requires measured rates and overhead.
 
+A [two-channel limit](docs/TWO-BIN-SHIFT-LIMIT.md#results) shows when to stop increasing exposure. If the two wavelength scales can each move independently by 0.09 of a line width (one standard deviation), identical mixtures can look exactly like mixtures whose contrasts differ by 0.25. We need an independent wavelength reference or more spectral information to distinguish those cases.
+
 ## What could change our direction?
 
 | If we see this | What we do next |

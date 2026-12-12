@@ -4,6 +4,8 @@ Use the stable ID and the linked source together when compiling a report. Preser
 
 ## Highlights
 
+- **F054 · More photons can leave a source change unknowable.** In the [two-channel example](docs/TWO-BIN-SHIFT-LIMIT.md), independent shifts can reproduce both count distributions of a genuinely different pair.
+- **F053 · A correct sampler can reproduce an inadequate measurement.** All four [development cells](docs/COUNT-DEVELOPMENT.md) matched predictions while power and drift tolerance fell short.
 - **F010 · Calibration can dominate photon count.** Under the same differential wavelength error, quadrupling detections raised false alarms from 16% to 39%.
 - **F013 · The preferred physical readout changes with flux.** Four channels led at low counts and 32 at high counts in one read-noise scenario.
 - **F016 · A balanced control can miss a background error.** Include a pair with equal nonzero source contrast and unequal backgrounds.
@@ -92,6 +94,12 @@ The [forecast guide](docs/SPECTRAL-FORECASTS.md) explains which results apply to
 | F051 | .NET development check | With adjacent labels 60000 of 60000 triples satisfied a modular relation. Hashing only the seed left 571 matches in a seed-dependent check. A full key and counter yielded none on these draws. | [Stream audit](docs/COUNT-STREAM-AUDIT.md#results) |
 | F052 | Binary diagnostic | Direct streams agreed on the same side 768 times in 10000 positions versus an independent prediction interval of 48–112. All designated pair summaries passed. | [Binary control](docs/STREAM-BIN-CONTROL.md#results) |
 | F053 | Development replay | The eight development streams reproduced all four count intervals. Only 76.51% of true changes were detected. Target-only drift gave 15.49% false alarms. A strict cutoff missed 306 boundary cases. | [Development evidence](docs/COUNT-DEVELOPMENT.md) |
+
+## Intrinsic comparison limits
+
+| ID | Evidence | Finding and scope | Source |
+|---|---|---|---|
+| F054 | Exact two-bin ambiguity | At independent shift bounds of at least 0.0879266851 line SD, equal contrasts of 0.125 and unequal contrasts of 0.25 and 0 can have identical count laws with source shares of one half. | [Shift limit](docs/TWO-BIN-SHIFT-LIMIT.md#results) |
 
 ## Recording and reuse
 
