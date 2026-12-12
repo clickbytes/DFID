@@ -33,3 +33,4 @@ python3 -B tests/plane_cli.py evidence/planes-v1
 python3 -B tests/host_locality.py evidence/host-locality-v1/capture.json
 dotnet run --project tests/Global -c Release
 python3 -B tests/global_calibration.py evidence/global-calibration-v1
+python3 -B tests/plane_memory.py audit evidence/plane-memory-v1/capture.json

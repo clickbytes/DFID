@@ -1,0 +1,7 @@
+# The simulator hashes the exact bytes of protocols, fixtures and archived evidence.
+sim/protocols/** text eol=lf
+sim/evidence/** text eol=lf
+sim/evidence/**/*.gz binary
+sim/tests/**/*.sha256 text eol=lf
+sim/*.sh text eol=lf
+sim/dfid text eol=lf
