@@ -10,7 +10,7 @@ Follow the [implementation and research flow](IMPLEMENTATION-FLOW.md) for delive
 
 ## v0.4 · Information recovery
 
-The [frozen protocol](RESOLUTION-PROTOCOL.md) and [preview results](SPRINT-V04.md) cover C1 and C2. Later studies each need a separate protocol, new evaluation cases and a decision rule before execution.
+The [preview 2 synthesis](V04-RESULTS.md) links all eight pilot reports. Each pilot uses a frozen protocol, evaluation cases and a decision rule.
 
 | Study | Question | Status |
 |---|---|---|

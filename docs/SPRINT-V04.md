@@ -59,4 +59,4 @@ The [independent audit](../sim/tests/resolution.py) checks all keys and decision
 
 ## Next decision
 
-Freeze C3 before opening new cases. Vary noise under a fixed total exposure, retain the single-column baseline, and test whether the small C1 gains survive. Reserve fresh scenes and evaluate interval coverage separately by density and scene. C3–C8 remain open. No astronomical observation, hardware comparison or physical feasibility gate was tested.
+The [preview 2 synthesis](V04-RESULTS.md) covers the subsequent C3–C8 experiments. This C1 and C2 report records the original preview 1 measurements.

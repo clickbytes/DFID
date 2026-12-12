@@ -2,7 +2,8 @@
 
 Read [AGENTS.md](AGENTS.md) to continue development and the [research programme](../docs/RESEARCH-PROGRAMME.md) for experimental decisions. This module is part of the [DFID checkout](../README.md). It shares the parent examples and research documents.
 
-## Quick start for 0.4.0-preview.1
+## Quick start for 0.4.0-preview.2
+See the [C1–C8 results](../docs/V04-RESULTS.md) for all pilot commands and audits.
 
 The [C3 noise pilot](../docs/NOISE-RESULTS.md) runs with a fixed field budget. The [resolution pilot](../docs/SPRINT-V04.md) runs C1 and C2 together. The stable 0.3.0 binary predates this command.
 

@@ -1,4 +1,4 @@
-# DFID.Sim 0.4.0-preview.1 for Linux x64
+# DFID.Sim 0.4.0-preview.2 for Linux x64
 
 Extract the entire archive and open a terminal in the DFID directory. This package includes the .NET runtime. Run on a compatible x86-64 Linux distribution with glibc. A .NET SDK, Git checkout and Python are unnecessary for these commands.
 
@@ -15,6 +15,8 @@ cat pilot/validation.json
 cat results/REPORT.md
 (cd results && sha256sum --quiet -c SHA256SUMS)
 ```
+
+The preview also supports `experiment noise`, `experiment overlap`, `experiment stratified-coverage`, `experiment epoch-uncertainty`, `experiment cost-frontier` and `experiment scene-transfer`. Each takes `--output NEW_DIRECTORY`. See docs/V04-RESULTS.md in the source distribution.
 
 Choose a fresh output directory for each run. Try `--universe all` for six synthetic scenes or `--bank-bytes 128` to force a virtual local-capacity failure. Repeat only the science calculation using `./dfid experiment planes results/config.json replay`. Compare replay/scores.json and results/scores.json. For raw data and missing measurements use `./dfid experiment run --grid 64 --missing 0.2 --output dense` and pass dense/observations.json alone to `experiment infer` or `experiment sparse`.
 
