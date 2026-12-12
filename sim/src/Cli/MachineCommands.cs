@@ -6,7 +6,7 @@ namespace DFID.Sim.Cli;
 
 internal static class MachineCommands
 {
-    public const string Usage = "dfid machine trace SIDE SEED | dfid machine replay TRACE PROFILE";
+    public const string Usage = "dfid machine trace SIDE SEED | dfid machine replay TRACE PROFILE | dfid machine placement TRACE PROTOCOL";
 
     public static void Run(string[] args)
     {
@@ -18,6 +18,10 @@ internal static class MachineCommands
                 var tiles = batches.Select((batch, id) => new Tile(id, batch.ReadBytes, batch.Operations,
                     batch.WriteBytes, id == side ? Enumerable.Range(0, side).ToArray() : [])).ToArray();
                 Console.WriteLine(Json(new MachineTrace(MachineTrace.Version, tiles)));
+                break;
+            case ["machine", "placement", var source, var protocol]:
+                var study = new PlacementStudy(Read<PlacementProtocol>(protocol));
+                Console.WriteLine(Json(study.Run(Read<MachineTrace>(source))));
                 break;
             case ["machine", "replay", var file, var profile]:
                 var replay = new BoundedReplay(Read<BoundedProfile>(profile));
