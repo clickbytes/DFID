@@ -1,0 +1,9 @@
+{
+  "device": {"name":"synthetic-accelerator","bytes_per_ns":128,"latency_ns":30,"ops_per_ns":64,"launch_ns":5000,"lanes":8},
+  "read_capacity": 6,
+  "write_capacity": 4,
+  "banks": 2,
+  "link_bytes_per_ns": 16,
+  "link_latency_ns": 200,
+  "resident": false
+}

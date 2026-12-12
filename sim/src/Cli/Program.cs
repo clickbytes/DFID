@@ -18,6 +18,7 @@ try
 {
     switch (args)
     {
+        case ["machine", ..]: DFID.Sim.Cli.MachineCommands.Run(args); break;
         case ["--help"]: Console.WriteLine(usage); break;
         case ["calibrate", var protocol]: DFID.Sim.Cli.CalibrationCommand.Run(protocol); break;
         case ["geometry", "--scenario", var path, "--format", "json"]:
