@@ -1,0 +1,9 @@
+# Static scalar inversion: transfer boundary to DFID
+
+2026-12-15 · External exploratory research intake. No native claim ID, release, preregistration, or accepted solver is asserted. [Canonical hypothesis and limits](https://github.com/clickbytes/OBJECTIVITY/blob/main/docs/middle-ground.md) · [Raw evidence and replay](https://github.com/clickbytes/HARMONY/tree/main/research/experiments) · [Lab coordination](https://github.com/clickbytes/clickbytes/blob/main/physics/MIDDLE_GROUND_HANDOFF.md).
+
+Use P-05/P-06 and N-08/N-09 as synthetic inversion patterns only. Full quadratic gradient fit across two planes reduced median centre error for 30° tilt from 62.556% R to 0.634% R; 100 random orientations 0.895% R. Third-plane residual >1° flags 77/100 cases at 1.5R and 100/100 at 1.75R, but 0/100 at R. Three-axis local gradients with artificial ±0.01% readout noise are not remotely observed radiometric gradients. DFID must establish independent observation operators: line-of-sight projection, PSF, propagation, spectral model, emission epochs, nuisance, covariances and missing data; compare held-out observables with forward model. Do not interpret projection as three-dimensional pressure or assume a direct vacuum-pressure sensor. Retain RAW/OBS/LC/REF/HIST/FORE/FP semantics and light cone causality; no FTL, universal decay or unique reconstruction. Next: synthetic observation forward model with known truth, compare single vs independent view and misspecified geometry; use fresh protocol and findings only for actual DFID work. Priority 8/10.
+
+## Integration gate
+
+Preserve original findings, nulls and evidence lineage. Imported IDs refer to the dated handoff, not this repo's registry. Native tests/build, allocation of IDs and fresh frozen protocol are pending; do not promote or change existing status until those gates and review pass. No code, generated registers, pins, or release versions changed by this intake.

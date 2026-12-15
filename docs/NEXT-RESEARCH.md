@@ -119,3 +119,7 @@ MOSAIC frames architecture as a trade-off across compute, memory and interconnec
 Replay a frozen workload with the same inference tolerance, input hashes and precision. Time acquisition modelling, calibration, fitting and scoring separately. Measure peak memory and bytes transferred, including accelerator copies. Compare repeated CPU runs with GPU when available. Require equivalent scientific decisions and report timing dispersion before selecting an architecture. Reserve near-memory or QPU experiments for a measured bottleneck. [Host timing precedent](HOST-TILING.md)
 
 For each completed study, preserve evidence and revisions using the [MATTER record approach](https://github.com/clickbytes/MATTER/blob/4c7fbd0b5ddc7f50d860aff07a456f9bc0b302e7/README.md). Add the outcome and its scope to FINDINGS.md with the run or report link.
+
+### Related external research intake (2026-12-15)
+
+[Middle Ground / Pressure research note](STATIC-SCALAR-INVERSION.md): exploratory external evidence, constraints, negative results and proposed follow-up; no new native claim or completed gate.
