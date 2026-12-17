@@ -290,3 +290,7 @@ The **concept and figure atlas** now include a synthetic CLI pilot for geometry,
 [Implementation and research flow](docs/IMPLEMENTATION-FLOW.md) · [CLI simulator](sim/README.md) · [Research programme](docs/RESEARCH-PROGRAMME.md) · [Graph plan](docs/GRAPH-PLAN.md) · [Temporal reconstruction](docs/TEMPORAL-RECONSTRUCTION.md) · [Scenarios](docs/SCENARIOS.md) · [References](docs/REFERENCES.md) · [Figure gallery](assets/README.md) · [Agent handoff](AGENTS.md)
 
 **DFID seeks not to see beyond the light cone, but to reason responsibly from the light that has arrived.**
+
+## Related research proposal
+
+[Material time — light-cone timing controls](docs/material-time.md) describes the proposed comparison and its limits.
